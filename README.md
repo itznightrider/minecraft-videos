@@ -3,16 +3,17 @@
 Automated short-form Minecraft advertising video pipeline built for **CPVP Network** (`cpvpnetwork.net`, Bedrock port `19132`, `discord.gg/cpvpnetwork`) — and structured so a friend + any AI assistant (Antigravity, Claude Code, Cursor, Codex) can clone it, spin up a 5-agent swarm (`researcher → scripter → filmer → editor → reviewer`), and produce viral vertical 9:16 TikTok/Shorts/Reels ads.
 
 ## What's Inside
-- **Remotion Video Factory (`src/`)**: 1080×1920 30fps vertical templates (`Video01Ad`, `HowToJoinAd`, `TierListAd`, `ProgressionAd`, and JSON-driven `CustomScriptAd`) with word-synced TikTok-safe captions, `HookBadge`, `CrossplayBadges`, `SceneTransition`, animated server-join UI, S-to-F tier list drag, ELO/money counters, and End-Crystal branding.
+- **Remotion Video Factory (`src/`)**: 1080×1920 30fps vertical templates (`Video02Ad`, `Video01Ad`, `HowToJoinAd`, `TierListAd`, `ProgressionAd`, and JSON-driven `CustomScriptAd`) with locally bundled `Montserrat` captions (`public/fonts/`), authentic Minecraft GUI framing (`MinecraftGuiScene`), clean minimal CTAs (`CleanCtaOverlay`), animated server-join UI, ELO/money counters, and End-Crystal branding.
 - **Voiceover, BGM & SFX Generators (`scripts/`)**:
-  - `scripts/generate-voice.mjs`: Auto-uses local **VoiceStudio** (`http://127.0.0.1:3900`) if running, or falls back seamlessly to free `msedge-tts`, outputting audio + exact word-boundary timestamps (`.timings.json`).
+  - `scripts/generate-voice.mjs`: Auto-uses local **VoiceStudio CLI** (`voicestudio.exe`, defaulting to `"The Neighbor"` + `faster-whisper` word timestamps) or HTTP (`127.0.0.1:3900`), falling back to free `msedge-tts`.
   - `scripts/generate-bgm.mjs`: Synthesizes a `128 BPM` electronic trap-lite background track (`public/audio/bgm-128.mp3`).
   - `scripts/generate-sfx.mjs`: Synthesizes impact, UI click, key typing, whoosh, pop, and chime SFX using FFmpeg.
-- **One-Command Setup (`scripts/setup.ps1`)**: Installs FFmpeg + Prism Launcher, downloads the Minecraft 26.3 Fabric mod stack (`fabric-api`, `flashback`, `sodium`, `iris`, `flashback-director-mcp`, `mcpfabric`), installs npm packages, generates SFX + BGM, and prints your exact MCP config.
-- **AI Skills & Onboarding (`AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `.agents/skills/cpvp-ad-factory/SKILL.md`)**: Teaches any AI agent the full solo-only filming loop, viral cinematography & audio tuning, and 5-agent swarm SOP immediately.
-- **Obsidian Vault (`vault/`)**: Open `vault/` in Obsidian for hooks, Flashback camera recipes, Video 01 reference brief/shotlist/review (`53.0/60`), multi-instance scaling, and [10-Lessons-Learned.md](vault/10-Lessons-Learned.md).
+- **Selective AI Update Sync (`UPDATES.md`, `scripts/sync-updates.ps1`)**: Lets any AI check what changed (`-Check`) and pull **only important files** (skills, Obsidian vault, rules, scripts, `src/`, `public/fonts/`) without touching local footage, audio, or renders.
+- **One-Command Setup (`scripts/setup.ps1`)**: Installs FFmpeg + Prism Launcher, downloads the Minecraft 26.3 Fabric mod stack (`fabric-api`, `flashback`, `sodium`, `iris`, `flashback-director-mcp`, `mcpfabric`), installs npm packages + global `mcpfabric-mcp-server`, generates SFX + BGM, syncs global skills, and prints your exact MCP config.
+- **AI Skills & Onboarding (`UPDATES.md`, `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `.agents/skills/cpvp-ad-factory/SKILL.md`)**: Teaches any AI agent the full solo-only filming loop, `@itznightrider` reference styling, VoiceStudio `"The Neighbor"` workflow, and 5-agent swarm SOP immediately.
+- **Obsidian Vault (`vault/`)**: Open `vault/` in Obsidian for hooks, Flashback camera recipes, Video 01 (`53.0/60`) & Video 02 (`56.5/60`) blueprints/reviews, multi-instance scaling, and [10-Lessons-Learned.md](vault/10-Lessons-Learned.md).
 
-## Quick Start (Windows)
+## Quick Start & Selective Sync (Windows)
 ```powershell
 git clone <this-repo-url>
 cd minecraft-videos
@@ -22,13 +23,18 @@ Optional (include local VoiceStudio installer):
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1 -IncludeVoiceStudio
 ```
+Sync **only important updates** on an existing machine (e.g. your laptop):
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1 -Check
+powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1
+```
 
-### Generate Audio & Render Video 01
+### Generate Audio & Render Video 02
 ```powershell
 node scripts/generate-sfx.mjs
 node scripts/generate-bgm.mjs
-node scripts/generate-voice.mjs --text "Stop grinding hours just to fight..." --out public/audio/video-01 --rate "+24%" --pitch "+2Hz"
-npx.cmd remotion render Video01Ad out/video-01-final.mp4 --gl=angle
+node scripts/generate-voice.mjs --text "Don't waste hours grinding boring servers..." --out public/audio/video-02
+npx.cmd remotion render Video02Ad out/video-02-final.mp4 --gl=angle
 ```
 
 ## Minecraft 26.3 Hands-Free Capture Setup (Prism Launcher)

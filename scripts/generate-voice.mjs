@@ -10,11 +10,14 @@ function parseArgs(argv) {
   const args = {
     text: "",
     out: "public/audio/voice",
-    voice: "en-US-AndrewNeural",
+    voice: "",
     engine: "auto",
     rate: "+8%",
     pitch: "+0Hz",
     profileId: "",
+    language: "English",
+    speed: "1.0",
+    transcribeLanguage: "en",
   };
   for (let i = 0; i < argv.length; i++) {
     const key = argv[i];
@@ -27,9 +30,12 @@ function parseArgs(argv) {
     else if (key === "--rate" && val !== undefined) { args.rate = val; i++; }
     else if (key === "--pitch" && val !== undefined) { args.pitch = val; i++; }
     else if (key === "--profile" && val !== undefined) { args.profileId = val; i++; }
+    else if (key === "--language" && val !== undefined) { args.language = val; i++; }
+    else if (key === "--speed" && val !== undefined) { args.speed = val; i++; }
+    else if (key === "--transcribe-language" && val !== undefined) { args.transcribeLanguage = val; i++; }
   }
   if (!args.text) {
-    console.error("Usage: node scripts/generate-voice.mjs --text \"...\" --out public/audio/my-ad [--voice en-US-AndrewNeural] [--engine auto|voicestudio|edge]");
+    console.error("Usage: node scripts/generate-voice.mjs --text \"...\" --out public/audio/my-ad [--voice nightrider] [--engine auto|voicestudio|edge] [--language English] [--speed 1.06]");
     process.exit(1);
   }
   return args;
@@ -40,12 +46,41 @@ function resolveTool(name) {
     name,
     path.join(process.env.LOCALAPPDATA || "", "Microsoft", "WinGet", "Links", `${name}.exe`),
   ];
+  const wingetPkgs = path.join(process.env.LOCALAPPDATA || "", "Microsoft", "WinGet", "Packages");
+  if (fs.existsSync(wingetPkgs)) {
+    for (const pkg of fs.readdirSync(wingetPkgs)) {
+      if (pkg.toLowerCase().includes("ffmpeg")) {
+        const pkgDir = path.join(wingetPkgs, pkg);
+        for (const sub of fs.readdirSync(pkgDir)) {
+          candidates.push(path.join(pkgDir, sub, "bin", `${name}.exe`));
+        }
+      }
+    }
+  }
   for (const c of candidates) {
     try {
       execFileSync(c, ["-version"], { stdio: "ignore" });
       return c;
     } catch {
       // continue
+    }
+  }
+  return null;
+}
+
+function resolveVoiceStudioCli() {
+  const candidates = [
+    path.join(process.env.LOCALAPPDATA || "", "Programs", "VoiceStudio", "resources", "cli", "voicestudio.exe"),
+    "voicestudio",
+  ];
+  for (const c of candidates) {
+    if (c === "voicestudio" || fs.existsSync(c)) {
+      try {
+        execFileSync(c, ["--version"], { stdio: "ignore", timeout: 8000 });
+        return c;
+      } catch {
+        // continue
+      }
     }
   }
   return null;
@@ -97,7 +132,132 @@ async function isVoiceStudioAlive() {
   return false;
 }
 
+function extractWordsFromVerboseJson(json) {
+  const raw = [];
+  if (Array.isArray(json?.words)) {
+    raw.push(...json.words);
+  } else if (Array.isArray(json?.segments)) {
+    for (const seg of json.segments) {
+      if (Array.isArray(seg?.words)) {
+        raw.push(...seg.words);
+      }
+    }
+  }
+  return raw
+    .map((w) => ({
+      word: String(w.word || w.text || "").trim(),
+      startSec: Number((w.start ?? w.startSec ?? 0).toFixed(3)),
+      endSec: Number((w.end ?? w.endSec ?? 0.2).toFixed(3)),
+    }))
+    .filter((w) => w.word.length > 0);
+}
+
+async function generateWithVoiceStudioCli(cliPath, args, outBase) {
+  const wavPath = `${outBase}.wav`;
+  const transcribePath = `${outBase}.transcribe.json`;
+  const mp3Path = `${outBase}.mp3`;
+  const voiceName = args.profileId || args.voice || "The Neighbor";
+
+  console.log(`VoiceStudio CLI (${voiceName}, lang=${args.language}, speed=${args.speed}) -> synthesizing...`);
+  try {
+    execFileSync(
+      cliPath,
+      [
+        "speak",
+        "--voice", voiceName,
+        "--language", args.language || "English",
+        "--speed", String(args.speed || "1.0"),
+        "-o", wavPath,
+        "--overwrite",
+        args.text,
+      ],
+      { stdio: "inherit" }
+    );
+  } catch (err) {
+    if (voiceName === "The Neighbor") {
+      console.warn(`Voice "The Neighbor" failed (${err.message}); retrying with id fba1e89e...`);
+      execFileSync(
+        cliPath,
+        [
+          "speak",
+          "--voice", "fba1e89e",
+          "--language", args.language || "English",
+          "--speed", String(args.speed || "1.0"),
+          "-o", wavPath,
+          "--overwrite",
+          args.text,
+        ],
+        { stdio: "inherit" }
+      );
+    } else {
+      throw err;
+    }
+  }
+
+  try {
+    execFileSync(
+      cliPath,
+      [
+        "transcribe",
+        "--format", "verbose_json",
+        "--language", args.transcribeLanguage || "en",
+        "--overwrite",
+        "-o", transcribePath,
+        wavPath,
+      ],
+      { stdio: "inherit" }
+    );
+  } catch (err) {
+    console.warn(`VoiceStudio transcribe failed (${err.message}); using weighted word timings fallback.`);
+  }
+
+  const ffmpeg = resolveTool("ffmpeg");
+  if (ffmpeg) {
+    execFileSync(
+      ffmpeg,
+      [
+        "-y", "-i", wavPath,
+        "-af", "loudnorm=I=-16.0:TP=-2.0:LRA=6",
+        "-c:a", "libmp3lame", "-b:a", "192k",
+        mp3Path,
+      ],
+      { stdio: "pipe" }
+    );
+  }
+
+  const durationSec =
+    getAudioDurationSec(ffmpeg ? mp3Path : wavPath) ||
+    getAudioDurationSec(wavPath) ||
+    Math.max(2, args.text.split(/\s+/).length * 0.36);
+
+  let words = [];
+  if (fs.existsSync(transcribePath)) {
+    try {
+      const json = JSON.parse(fs.readFileSync(transcribePath, "utf8"));
+      words = extractWordsFromVerboseJson(json);
+    } catch {
+      // fallback below
+    }
+  }
+  if (words.length === 0) {
+    words = estimateWordTimings(args.text, durationSec);
+  }
+
+  return {
+    engine: "voicestudio-cli",
+    voice: voiceName,
+    audioFile: path.basename(ffmpeg ? mp3Path : wavPath),
+    durationSec: Number(durationSec.toFixed(3)),
+    words,
+  };
+}
+
 async function generateWithVoiceStudio(args, outBase) {
+  const cliPath = resolveVoiceStudioCli();
+  if (cliPath) {
+    return generateWithVoiceStudioCli(cliPath, args, outBase);
+  }
+
   const res = await fetch("http://127.0.0.1:3900/v1/audio/speech", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -164,8 +324,12 @@ async function generateWithVoiceStudio(args, outBase) {
 
 async function generateWithEdge(args, outBase) {
   const tts = new MsEdgeTTS();
+  const edgeVoice =
+    args.voice && args.voice !== "The Neighbor" && args.voice !== "fba1e89e"
+      ? args.voice
+      : "en-US-AndrewNeural";
   await tts.setMetadata(
-    args.voice || "en-US-AndrewNeural",
+    edgeVoice,
     OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3,
     { wordBoundaryEnabled: true, sentenceBoundaryEnabled: false }
   );
@@ -241,10 +405,10 @@ async function main() {
   } else if (args.engine === "edge") {
     result = await generateWithEdge(args, outBase);
   } else {
-    const alive = await isVoiceStudioAlive();
+    const cliPath = resolveVoiceStudioCli();
+    const alive = cliPath ? true : await isVoiceStudioAlive();
     if (alive) {
       try {
-        console.log("VoiceStudio detected on 127.0.0.1:3900 -> synthesizing locally...");
         result = await generateWithVoiceStudio(args, outBase);
       } catch (err) {
         console.warn(`VoiceStudio failed (${err.message}); falling back to Edge TTS...`);

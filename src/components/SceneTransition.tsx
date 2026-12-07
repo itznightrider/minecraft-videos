@@ -34,9 +34,9 @@ export const SceneTransition: React.FC<SceneTransitionProps> = ({
   style = "slam",
   flashColor = "#FFFFFF",
   flashOpacity = 0.42,
-  beatPulse = true,
-  beatBpm = 128,
-  exitZoom = true,
+  beatPulse: _beatPulse = false,
+  beatBpm: _beatBpm = 128,
+  exitZoom = false,
 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames: rootDuration } = useVideoConfig();
@@ -82,14 +82,8 @@ export const SceneTransition: React.FC<SceneTransitionProps> = ({
         })
       : 1;
 
-  // Beat-synced micro scale pop (128 BPM default => ~14.06 frames/beat at 30fps)
-  let beatScale = 1;
-  if (beatPulse) {
-    const framesPerBeat = (60 / beatBpm) * fps;
-    const beatPhase = (frame % framesPerBeat) / framesPerBeat;
-    const pulse = beatPhase < 0.25 ? 1 - beatPhase / 0.25 : 0;
-    beatScale = 1 + pulse * 0.018;
-  }
+  // Beat-synced pulsating disabled so camera/footage remains rock-steady
+  const beatScale = 1;
 
   // Impact flash on cut boundary
   const activeFlashOpacity =

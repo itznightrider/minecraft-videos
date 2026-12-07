@@ -1,6 +1,7 @@
 import React from "react";
 import {
   AbsoluteFill,
+  Img,
   Video,
   interpolate,
   staticFile,
@@ -12,11 +13,14 @@ import { useSequenceDuration } from "./SceneTransition";
 
 interface BackdropLayerProps {
   footage?: string;
+  mediaType?: "video" | "image";
   blurPx?: number;
   dim?: number;
   zoomAmount?: number;
+  zoomFrom?: number;
   startFromSec?: number;
   playbackRate?: number;
+  filter?: string;
 }
 
 const FloatingCrystal: React.FC<{
@@ -52,16 +56,19 @@ const FloatingCrystal: React.FC<{
 
 export const BackdropLayer: React.FC<BackdropLayerProps> = ({
   footage,
+  mediaType = "video",
   blurPx = 0,
   dim = 0.25,
   zoomAmount = 0.08,
+  zoomFrom = 1,
   startFromSec = 0,
   playbackRate = 1,
+  filter,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const durationInFrames = useSequenceDuration();
-  const scale = interpolate(frame, [0, durationInFrames], [1, 1 + zoomAmount], {
+  const scale = interpolate(frame, [0, durationInFrames], [zoomFrom, zoomFrom + zoomAmount], {
     extrapolateRight: "clamp",
   });
   const gridOffset = (frame * 1.8) % 120;
@@ -72,27 +79,40 @@ export const BackdropLayer: React.FC<BackdropLayerProps> = ({
   if (footage && footage.trim().length > 0) {
     const src = footage.startsWith("http") ? footage : staticFile(footage);
     const startFrom = Math.max(0, Math.round(startFromSec * fps));
+    const computedFilter = [
+      blurPx > 0 ? `blur(${blurPx}px)` : undefined,
+      filter ? filter : blurPx === 0 ? "contrast(1.06) saturate(1.12)" : undefined,
+    ]
+      .filter(Boolean)
+      .join(" ");
+
     return (
       <AbsoluteFill style={{ overflow: "hidden", backgroundColor: BRAND.colors.bgDark }}>
         <AbsoluteFill
           style={{
             transform: `scale(${scale})`,
-            filter: blurPx > 0 ? `blur(${blurPx}px)` : "contrast(1.06) saturate(1.12)",
+            filter: computedFilter || undefined,
           }}
         >
-          <Video
-            src={src}
-            startFrom={startFrom}
-            playbackRate={playbackRate}
-            style={{ width: "100%", height: "100%", objectFit: "cover" }}
-            muted
-          />
+          {mediaType === "image" ? (
+            <Img src={src} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          ) : (
+            <Video
+              src={src}
+              startFrom={startFrom}
+              playbackRate={playbackRate}
+              style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              muted
+            />
+          )}
         </AbsoluteFill>
-        <AbsoluteFill
-          style={{
-            background: `linear-gradient(180deg, rgba(14,4,28,${topAlpha}) 0%, rgba(14,4,28,${midAlpha}) 48%, rgba(14,4,28,${botAlpha}) 100%)`,
-          }}
-        />
+        {dim > 0 ? (
+          <AbsoluteFill
+            style={{
+              background: `linear-gradient(180deg, rgba(14,4,28,${topAlpha}) 0%, rgba(14,4,28,${midAlpha}) 48%, rgba(14,4,28,${botAlpha}) 100%)`,
+            }}
+          />
+        ) : null}
       </AbsoluteFill>
     );
   }

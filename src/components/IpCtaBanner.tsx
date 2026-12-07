@@ -17,14 +17,11 @@ export const IpCtaBanner: React.FC<IpCtaBannerProps> = ({
   const pop = spring({
     frame,
     fps,
-    config: { damping: 11, stiffness: 230 },
+    config: { damping: 14, stiffness: 220 },
   });
 
-  // Beat-synced pulse on CTA card (~128 BPM)
-  const framesPerBeat = (60 / 128) * fps;
-  const beatPhase = (frame % framesPerBeat) / framesPerBeat;
-  const beatKick = beatPhase < 0.28 ? 1 - beatPhase / 0.28 : 0;
-  const glowPulse = 0.45 + 0.4 * beatKick;
+  // Steady non-pulsating glow and scale
+  const glowPulse = 0.48;
 
   return (
     <AbsoluteFill
@@ -40,7 +37,7 @@ export const IpCtaBanner: React.FC<IpCtaBannerProps> = ({
           flexDirection: "column",
           alignItems: "center",
           gap: 22,
-          transform: `scale(${(0.82 + pop * 0.18) * (1 + beatKick * 0.025)})`,
+          transform: `scale(${0.88 + pop * 0.12})`,
         }}
       >
         {showLogo ? (
@@ -49,7 +46,7 @@ export const IpCtaBanner: React.FC<IpCtaBannerProps> = ({
             style={{
               width: 720,
               height: "auto",
-              filter: `drop-shadow(0 0 ${32 + beatKick * 18}px rgba(255,42,239,0.75))`,
+              filter: "drop-shadow(0 0 32px rgba(255,42,239,0.75))",
             }}
           />
         ) : null}
@@ -60,7 +57,7 @@ export const IpCtaBanner: React.FC<IpCtaBannerProps> = ({
             border: `4px solid ${BRAND.colors.primary}`,
             borderRadius: 24,
             padding: "26px 46px",
-            boxShadow: `0 0 ${52 + beatKick * 28}px rgba(255,42,239,${glowPulse}), 0 20px 50px rgba(0,0,0,0.84)`,
+            boxShadow: `0 0 52px rgba(255,42,239,${glowPulse}), 0 20px 50px rgba(0,0,0,0.84)`,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",

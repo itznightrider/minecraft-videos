@@ -67,6 +67,13 @@ $flashbackSkillDir = Join-Path $env:USERPROFILE ".gemini\config\skills\flashback
 New-Item -ItemType Directory -Path $flashbackSkillDir -Force | Out-Null
 curl.exe -L --fail -o (Join-Path $flashbackSkillDir "SKILL.md") "https://raw.githubusercontent.com/seetch/flashback-director-mcp/main/skills/flashback-director/SKILL.md"
 
+$cpvpLocalSkill = Join-Path $RepoRoot ".agents\skills\cpvp-ad-factory\SKILL.md"
+if (Test-Path $cpvpLocalSkill) {
+  $cpvpGlobalSkillDir = Join-Path $env:USERPROFILE ".gemini\config\skills\cpvp-ad-factory"
+  New-Item -ItemType Directory -Path $cpvpGlobalSkillDir -Force | Out-Null
+  Copy-Item $cpvpLocalSkill (Join-Path $cpvpGlobalSkillDir "SKILL.md") -Force
+}
+
 # 5. Optional VoiceStudio installer
 if ($IncludeVoiceStudio) {
   $vsDest = Join-Path $RepoRoot "installers\VoiceStudio-0.5.9-win-x64.exe"
@@ -76,12 +83,16 @@ if ($IncludeVoiceStudio) {
   }
 }
 
-# 6. Install npm dependencies & synthesize SFX
+# 6. Install npm dependencies, global mcpfabric MCP server & synthesize SFX/BGM
 Push-Location $RepoRoot
 try {
   Write-Host "Installing npm dependencies..." -ForegroundColor Yellow
   & npm.cmd install
   if ($LASTEXITCODE -ne 0) { throw "npm install failed" }
+
+  Write-Host "Installing mcpfabric-mcp-server globally..." -ForegroundColor Yellow
+  & npm.cmd install -g mcpfabric-mcp-server
+  if ($LASTEXITCODE -ne 0) { Write-Warning "Global mcpfabric-mcp-server install failed; npx fallback may be slower." }
 
   Write-Host "Generating SFX WAVs..." -ForegroundColor Yellow
   & node scripts/generate-sfx.mjs
@@ -94,14 +105,40 @@ try {
   Pop-Location
 }
 
-# 7. Print ready-to-paste MCP config
+# 7. Print ready-to-paste MCP config (using direct node.exe paths for reliable stdio startup)
+$nodeCmd = (Get-Command node -ErrorAction SilentlyContinue).Source
+if (-not $nodeCmd) { $nodeCmd = "node" }
+$nodeJson = $nodeCmd.Replace("\", "\\")
 $mcpPath = (Join-Path $RepoRoot "mcp\flashback\flashback-director-mcp.mjs").Replace("\", "\\")
+$globalNpmRoot = (& npm.cmd root -g 2>$null | Out-String).Trim()
+$mcpfabricEntry = if ($globalNpmRoot -and (Test-Path (Join-Path $globalNpmRoot "mcpfabric-mcp-server\dist\index.js"))) {
+  (Join-Path $globalNpmRoot "mcpfabric-mcp-server\dist\index.js").Replace("\", "\\")
+} else {
+  $null
+}
 Write-Host "`n=== Setup complete! Add this to your MCP config (~/.gemini/config/mcp_config.json, .mcp.json, or .cursor/mcp.json): ===" -ForegroundColor Green
-Write-Output @"
+if ($mcpfabricEntry) {
+  Write-Output @"
 {
   "mcpServers": {
     "flashback-director": {
-      "command": "node",
+      "command": "$nodeJson",
+      "args": ["$mcpPath"],
+      "timeoutSeconds": 1200
+    },
+    "mcpfabric": {
+      "command": "$nodeJson",
+      "args": ["$mcpfabricEntry"]
+    }
+  }
+}
+"@
+} else {
+  Write-Output @"
+{
+  "mcpServers": {
+    "flashback-director": {
+      "command": "$nodeJson",
       "args": ["$mcpPath"],
       "timeoutSeconds": 1200
     },
@@ -112,6 +149,7 @@ Write-Output @"
   }
 }
 "@
+}
 Write-Host "`nNext: Open Prism Launcher -> create a Fabric 26.3 instance -> copy the 6 JARs from mods-26.3\ into its mods\ folder." -ForegroundColor Cyan
 Write-Host "For hands-free capture & auto-saving in <instance>/minecraft/config/:" -ForegroundColor Cyan
 Write-Host "  - mcpfabric.config.json: enableUiControl=true, enableMenuUiControl=true, enableSupervisedControl=true" -ForegroundColor Cyan

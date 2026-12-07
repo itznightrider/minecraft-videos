@@ -18,6 +18,14 @@ All 4 benchmarks share identical technical polish: **`1080×1920` (9:16), `60 fp
 
 ---
 
+## 2b. Direct `@itznightrider` Channel References (4 Videos Audited)
+Inspected frame-by-frame across `@itznightrider` TikTok posts `7715477487278443798` (`21s`), `7715453285435510038` (`18s`), `7715333056244223254` (`25s`), and `7714772568993058070` (`21s`):
+- **Typography:** Clean, straight (`0°` tilt), bold geometric sans-serif (**Montserrat Bold/ExtraBold**), **pure `#FFFFFF` white**, **natural sentence casing** (retains `,` and `.`; e.g., `"Don't"`, `"every"`, `"shop"`, `"Bedrock,"`, `"cpvpnetwork.net"`), crisp black outline + subtle drop shadow (zero neon glow, zero rainbow colors), **1 word per beat dead-center (`~50%` X, `~50%` Y)**.
+- **Authentic In-Game GUIs (Zero Fake Web Cards):** Real cropped/zoomed Minecraft Java Edition `/shop` (`GEAR SHOP`, `SHARD SHOP`) and custom brown `/kits` (`MEMBER KIT`) chest GUIs with authentic `#100010` dark-purple tooltips + white pixel cursor, plus zoomed-in live Minecraft chat feeds (`QUEUE`, `ARENA`, `COMBAT`, `/FREERANK`).
+- **Visual Flow & Contrast:** Pain-point hook with **grayscale desaturation (`grayscale(1)`)** on the boring grind -> vibrant shadered `/spawn` reveal with **transparent `CPVP NETWORK` End Crystal logo** popped dead-center (no card box) -> rapid GUI & combat proof -> clean third-person shader run ending with **`cpvpnetwork.net`** centered.
+
+---
+
 ## 3. Top-Performing Minecraft Server Ad Patterns (Crystal PvP / DonutSMP / CheeseSMP)
 1. **Native Creator Feel, Not Banner Ads:** Fast, punchy voiceover + real in-game UI/combat proof. Zero dead air (no slow walking or idle mining unless sped up or overlaid with numbers/menus).
 2. **Crystal PvP Visual Advantage:** Unlike slower sword PvP, Crystal PvP delivers instant firework-like explosions, obsidian/crystal placement bursts, totem pops, and rapid hotbar swaps—ideal for stopping thumbs in the first 1.5s on vertical screens.

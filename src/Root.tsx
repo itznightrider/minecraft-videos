@@ -3,6 +3,7 @@ import { Composition, staticFile } from "remotion";
 import { VoiceTimings, WordTiming } from "./config/brand";
 import customScript from "./config/custom-script.json";
 import video01Script from "./config/video-01-script.json";
+import video02Script from "./config/video-02-script.json";
 import {
   HowToJoinAd,
   HOW_TO_JOIN_SCRIPT,
@@ -16,6 +17,7 @@ import {
   CustomScene,
 } from "./compositions/CustomScriptAd";
 import { Video01Ad, Video01AdProps, VIDEO_01_SCENES } from "./compositions/Video01Ad";
+import { Video02Ad, Video02AdProps, VIDEO_02_SCENES } from "./compositions/Video02Ad";
 
 const FPS = 30;
 const WIDTH = 1080;
@@ -225,6 +227,46 @@ export const RemotionRoot: React.FC = () => {
             video01Script.script,
             sceneTotal,
             0.25
+          );
+          return {
+            durationInFrames: meta.durationInFrames,
+            props: {
+              ...typed,
+              hasAudio: meta.hasAudio,
+              words: meta.words,
+            },
+          };
+        }}
+      />
+
+      <Composition
+        id="Video02Ad"
+        component={Video02Ad as unknown as React.FC<Record<string, unknown>>}
+        durationInFrames={Math.round(16.12 * FPS)}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+        defaultProps={{
+          audioPath: video02Script.audioPath,
+          hasAudio: false,
+          words: fallbackWords(video02Script.captionDisplayText, 15.8),
+          scenes: VIDEO_02_SCENES,
+        } satisfies Video02AdProps}
+        calculateMetadata={async ({ props }) => {
+          const typed = props as unknown as Video02AdProps;
+          const audioPath = typed.audioPath || video02Script.audioPath;
+          const timingsPath =
+            video02Script.timingsPath || audioPath.replace(/\.(mp3|wav)$/i, ".timings.json");
+          const sceneTotal = (typed.scenes || []).reduce(
+            (max, s) => Math.max(max, s.startSec + s.durationSec),
+            16.12
+          );
+          const meta = await resolveAudioAndTimings(
+            audioPath,
+            timingsPath,
+            video02Script.captionDisplayText,
+            sceneTotal,
+            0.3
           );
           return {
             durationInFrames: meta.durationInFrames,

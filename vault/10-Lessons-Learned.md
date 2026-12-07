@@ -58,3 +58,27 @@ Enable these in the Prism Launcher Fabric `26.3` instance (`<instance>/minecraft
    - `reviewer` → `vault/09-Video-01-Review.md` (read-only verifier, **rejects if any criterion < 8.0/10**)
 2. **Always `@mention` the next peer (or `@coordinator` when blocked on a user click)** — board posts without `@mention` do not wake sleeping agents.
 3. **Always run a strict 6-criterion `reviewer` audit** against the benchmark ads before shipping.
+
+---
+
+## 5. Video 02 — `@itznightrider` Reference-Match Overhaul & Tooling Learnings (`56.5 / 60`)
+
+1. **Zero Pulsating / Beat-Zoom Rule (MANDATORY):**
+   - Never apply rhythmic `128 BPM` scale/glow pulsing (`beatPulse`, `beatKick`, `exitZoom`) or `MicroShake` wobble across clips or CTA banners — it looks artificial and breaks creator-native flow.
+   - `SceneTransition` now defaults to `beatPulse = false` and `exitZoom = false`, and `IpCtaBanner` uses a steady glow.
+2. **VoiceStudio Local CLI + `"The Neighbor"` Default (`scripts/generate-voice.mjs`):**
+   - Use local `voicestudio.exe speak` + `voicestudio.exe transcribe --format verbose_json` (CUDA-accelerated on RTX GPU) instead of robotic sped-up Edge TTS.
+   - Default VoiceStudio voice is **`"The Neighbor"`** (`id: fba1e89e`, `English`).
+   - **Gotcha for cloned voices:** If using a custom cloned voice whose VoiceStudio DB language tag is `German` (like `nightrider`), always pass `--language English` to `voicestudio.exe speak` for English scripts.
+   - Write natural spoken English in TTS input (e.g. `"C P V P Network"`, `"cpvpnetwork dot net"`, `"free kits"`), then normalize display captions cleanly (`"CPVP"`, `"cpvpnetwork.net"`, `"19132"`).
+3. **Bundled Font & `@itznightrider` Reference Captions:**
+   - Never rely on uninstalled OS fonts (`Montserrat` was missing on Windows, silently falling back to chunky `Arial Black`). Load locally bundled `public/fonts/Montserrat-Bold.ttf` & `Montserrat-ExtraBold.ttf` via `useBundledFonts()` (`src/config/fonts.ts`).
+   - Match the exact `@itznightrider` TikTok style (`WordCaptions` `mode="reference-center"`): **pure `#FFFFFF` white**, **natural sentence case** (no ALL-CAPS), **`0°` straight** (no tilt), uniform **`10px #000000` stroke** + subtle drop shadow (no neon glow), **1 word per beat dead-center (`50%` Y)**.
+4. **Authentic Minecraft GUIs & Clean Visuals (No Fake Purple Web Cards):**
+   - Replace generic rounded purple web cards with **real live Minecraft chest GUIs** captured via `mcpfabric` `screenshot` (`/shop` and `/kits`, rendered pixel-sharp with `imageRendering: "pixelated"` in `MinecraftGuiScene.tsx`).
+   - Open with **grayscale desaturation (`grayscale(1) contrast(1.08)`)** on the boring-grind hook before cutting into vibrant shaders, flash the **transparent `public/brand/logo.png`** dead-center over unblurred `/spawn` (no box), and close with minimal **`CleanCtaOverlay`** (`cpvpnetwork.net` + `Java & Bedrock • Port 19132` over unblurred twilight `/spawn`).
+5. **Windows MCP Reliability & Desktop Isolation:**
+   - Install `mcpfabric-mcp-server` globally (`npm.cmd install -g mcpfabric-mcp-server`) and point both `flashback-director` and `mcpfabric` in `~/.gemini/config/mcp_config.json` directly to `C:\Program Files\nodejs\node.exe` (prevents `cmd.exe /c npx` timeout/PATH failures).
+   - Launch Prism Launcher visibly from your normal Windows desktop (agent shells run on an isolated `exebox-...` desktop and cannot show windows in your taskbar).
+   - In multiplayer, `mcpfabric`'s `supervised_leave_world` only supports `sp:` worlds, so saving a Flashback replay still requires clicking `Esc -> Disconnect` in-game — whereas live `mcpfabric` `screenshot` for `/shop` and `/kits` GUI PNGs works 100% hands-free while connected.
+

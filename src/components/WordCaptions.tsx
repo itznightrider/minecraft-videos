@@ -1,18 +1,21 @@
 import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { BRAND, WordTiming } from "../config/brand";
+import { REFERENCE_FONT_FAMILY } from "../config/fonts";
 
 interface WordCaptionsProps {
   words: WordTiming[];
   bottomOffsetPx?: number;
   uppercase?: boolean;
+  mode?: "default" | "reference-center";
 }
 
 function getWordColor(raw: string): string {
   const clean = raw.trim();
-  const alpha = clean.replace(/[^a-z0-9./-]/gi, "").toLowerCase();
+  const trimmedPunct = clean.replace(/[.,!?;:]+$/g, "");
+  const alpha = trimmedPunct.replace(/[^a-z0-9./-]/gi, "").toLowerCase();
   if (
-    /^\/[a-z]+/i.test(clean) ||
+    /^\/[a-z]+/i.test(trimmedPunct) ||
     /cpvpnetwork|cpvp|19132/i.test(alpha) ||
     /^(crystal|crystals|end|anchor|anchors)$/i.test(alpha)
   ) {
@@ -39,6 +42,7 @@ export const WordCaptions: React.FC<WordCaptionsProps> = ({
   words,
   bottomOffsetPx = 220,
   uppercase = true,
+  mode = "default",
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -55,6 +59,48 @@ export const WordCaptions: React.FC<WordCaptionsProps> = ({
   const active = words[activeIdx];
   const wordStartFrame = Math.floor(active.startSec * fps);
   const localFrame = Math.max(0, frame - wordStartFrame);
+
+  if (mode === "reference-center") {
+    const cleanWord = active.word.trim().replace(/[.,!?;:]+$/g, "");
+    const pop = spring({
+      frame: localFrame,
+      fps,
+      config: { damping: 16, stiffness: 340, mass: 0.4 },
+    });
+    const scale = interpolate(pop, [0, 1], [0.9, 1]);
+    const fontSize = cleanWord.length > 12 ? 68 : 82;
+
+    return (
+      <AbsoluteFill
+        style={{
+          justifyContent: "center",
+          alignItems: "center",
+          pointerEvents: "none",
+          zIndex: 80,
+        }}
+      >
+        <div
+          style={{
+            fontFamily: REFERENCE_FONT_FAMILY,
+            fontWeight: 800,
+            fontSize,
+            lineHeight: 1.05,
+            letterSpacing: "-0.02em",
+            textAlign: "center",
+            color: "#FFFFFF",
+            transform: `scale(${scale})`,
+            padding: "8px 24px",
+            WebkitTextStroke: "10px #000000",
+            paintOrder: "stroke fill",
+            textShadow: "0 6px 18px rgba(0,0,0,0.85)",
+            maxWidth: 960,
+          }}
+        >
+          {cleanWord}
+        </div>
+      </AbsoluteFill>
+    );
+  }
 
   const pop = spring({
     frame: localFrame,
