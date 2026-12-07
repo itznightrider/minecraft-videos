@@ -1,0 +1,12 @@
+node_modules/
+out/*.mp4
+public/footage/*.mp4
+public/audio/*.mp3
+public/audio/*.wav
+public/audio/*.timings.json
+public/sfx/*.wav
+mods-26.3/*.jar
+installers/*.exe
+mcp/flashback/*.mjs
+.DS_Store
+Thumbs.db
