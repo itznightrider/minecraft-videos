@@ -1,19 +1,22 @@
 import React from "react";
 import {
   AbsoluteFill,
-  OffthreadVideo,
+  Video,
   interpolate,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
 import { BRAND } from "../config/brand";
+import { useSequenceDuration } from "./SceneTransition";
 
 interface BackdropLayerProps {
   footage?: string;
   blurPx?: number;
   dim?: number;
   zoomAmount?: number;
+  startFromSec?: number;
+  playbackRate?: number;
 }
 
 const FloatingCrystal: React.FC<{
@@ -52,33 +55,42 @@ export const BackdropLayer: React.FC<BackdropLayerProps> = ({
   blurPx = 0,
   dim = 0.25,
   zoomAmount = 0.08,
+  startFromSec = 0,
+  playbackRate = 1,
 }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const { fps } = useVideoConfig();
+  const durationInFrames = useSequenceDuration();
   const scale = interpolate(frame, [0, durationInFrames], [1, 1 + zoomAmount], {
     extrapolateRight: "clamp",
   });
   const gridOffset = (frame * 1.8) % 120;
+  const topAlpha = Math.min(0.92, dim + 0.1);
+  const midAlpha = Math.min(0.85, dim * 0.55);
+  const botAlpha = Math.min(0.95, dim + 0.24);
 
   if (footage && footage.trim().length > 0) {
     const src = footage.startsWith("http") ? footage : staticFile(footage);
+    const startFrom = Math.max(0, Math.round(startFromSec * fps));
     return (
       <AbsoluteFill style={{ overflow: "hidden", backgroundColor: BRAND.colors.bgDark }}>
         <AbsoluteFill
           style={{
             transform: `scale(${scale})`,
-            filter: blurPx > 0 ? `blur(${blurPx}px)` : undefined,
+            filter: blurPx > 0 ? `blur(${blurPx}px)` : "contrast(1.06) saturate(1.12)",
           }}
         >
-          <OffthreadVideo
+          <Video
             src={src}
+            startFrom={startFrom}
+            playbackRate={playbackRate}
             style={{ width: "100%", height: "100%", objectFit: "cover" }}
             muted
           />
         </AbsoluteFill>
         <AbsoluteFill
           style={{
-            background: `linear-gradient(180deg, rgba(14,4,28,${dim + 0.12}) 0%, rgba(14,4,28,${dim * 0.6}) 48%, rgba(14,4,28,${dim + 0.28}) 100%)`,
+            background: `linear-gradient(180deg, rgba(14,4,28,${topAlpha}) 0%, rgba(14,4,28,${midAlpha}) 48%, rgba(14,4,28,${botAlpha}) 100%)`,
           }}
         />
       </AbsoluteFill>
@@ -118,7 +130,7 @@ export const BackdropLayer: React.FC<BackdropLayerProps> = ({
 
       <AbsoluteFill
         style={{
-          background: `linear-gradient(180deg, rgba(9,3,18,${dim + 0.1}) 0%, rgba(9,3,18,${dim * 0.4}) 50%, rgba(9,3,18,${dim + 0.3}) 100%)`,
+          background: `linear-gradient(180deg, rgba(9,3,18,${topAlpha}) 0%, rgba(9,3,18,${midAlpha}) 50%, rgba(9,3,18,${botAlpha}) 100%)`,
         }}
       />
     </AbsoluteFill>

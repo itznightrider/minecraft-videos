@@ -183,7 +183,7 @@ async function generateWithEdge(args, outBase) {
     if (metadataFilePath && fs.existsSync(metadataFilePath)) {
       const raw = JSON.parse(fs.readFileSync(metadataFilePath, "utf8"));
       const items = Array.isArray(raw?.Metadata) ? raw.Metadata : [];
-      words = items
+      const rawWords = items
         .filter((item) => item?.Type === "WordBoundary" && item?.Data?.text?.Text)
         .map((item) => {
           const offsetSec = Number(item.Data.Offset || 0) / 10_000_000;
@@ -194,6 +194,20 @@ async function generateWithEdge(args, outBase) {
             endSec: Number((offsetSec + durSec).toFixed(3)),
           };
         });
+      for (let i = 0; i < rawWords.length; i++) {
+        const cur = rawWords[i];
+        if (cur.word === "/" && i + 1 < rawWords.length) {
+          const next = rawWords[i + 1];
+          words.push({
+            word: `/${next.word}`,
+            startSec: cur.startSec,
+            endSec: next.endSec,
+          });
+          i++;
+        } else {
+          words.push(cur);
+        }
+      }
     }
 
     const probedDuration = getAudioDurationSec(finalAudioPath);

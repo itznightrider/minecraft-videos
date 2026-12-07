@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { BRAND } from "../config/brand";
+import { useSequenceDuration } from "./SceneTransition";
 
 interface MoneyCounterProps {
   from: number;
@@ -20,15 +21,17 @@ export const MoneyCounter: React.FC<MoneyCounterProps> = ({
   topPx = 190,
 }) => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
+  const { fps } = useVideoConfig();
+  const durationInFrames = useSequenceDuration();
 
   const entry = spring({
     frame,
     fps,
-    config: { damping: 12, stiffness: 220 },
+    config: { damping: 11, stiffness: 240 },
   });
 
-  const progress = interpolate(frame, [4, Math.max(12, durationInFrames - 10)], [0, 1], {
+  const endFrame = Math.min(26, Math.max(12, durationInFrames - 12));
+  const progress = interpolate(frame, [4, endFrame], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -36,8 +39,21 @@ export const MoneyCounter: React.FC<MoneyCounterProps> = ({
   const eased = 1 - Math.pow(1 - progress, 2.5);
   const currentValue = Math.round(from + (to - from) * eased);
 
+  // Pop when hitting target value
+  const hitTargetPop =
+    to > from && frame >= endFrame
+      ? spring({
+          frame: frame - endFrame,
+          fps,
+          config: { damping: 9, stiffness: 280, mass: 0.5 },
+        })
+      : 0;
+  const hitScale = to > from && frame >= endFrame ? 1 + (1 - hitTargetPop) * 0.14 : 1;
+
   const color =
-    progress < 0.25
+    to === from
+      ? BRAND.colors.crystalRed
+      : progress < 0.25
       ? BRAND.colors.crystalRed
       : progress < 0.72
       ? BRAND.colors.gold
@@ -56,7 +72,7 @@ export const MoneyCounter: React.FC<MoneyCounterProps> = ({
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          transform: `scale(${0.75 + entry * 0.25})`,
+          transform: `scale(${(0.75 + entry * 0.25) * hitScale})`,
         }}
       >
         {label ? (
@@ -84,7 +100,7 @@ export const MoneyCounter: React.FC<MoneyCounterProps> = ({
             color,
             WebkitTextStroke: "18px #090312",
             paintOrder: "stroke fill",
-            textShadow: `0 0 40px ${color}66, 0 12px 24px rgba(0,0,0,0.8)`,
+            textShadow: `0 0 42px ${color}80, 0 12px 24px rgba(0,0,0,0.85)`,
           }}
         >
           {prefix}

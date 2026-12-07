@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { BRAND } from "../config/brand";
+import { useSequenceDuration } from "./SceneTransition";
 
 const TIERS = [
   { label: "S", color: "#FF7F7F" },
@@ -15,7 +16,8 @@ export const TierListOverlay: React.FC<{ dropMode?: "intro" | "s-tier" }> = ({
   dropMode = "s-tier",
 }) => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
+  const { fps } = useVideoConfig();
+  const durationInFrames = useSequenceDuration();
 
   const entry = spring({ frame, fps, config: { damping: 14, stiffness: 180 } });
 

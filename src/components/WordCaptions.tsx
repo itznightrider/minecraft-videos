@@ -1,19 +1,36 @@
 import React from "react";
-import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { BRAND, WordTiming } from "../config/brand";
 
 interface WordCaptionsProps {
   words: WordTiming[];
   bottomOffsetPx?: number;
+  uppercase?: boolean;
 }
 
 function getWordColor(raw: string): string {
   const clean = raw.trim();
-  if (/^\/[a-z]+/i.test(clean) || /cpvpnetwork\.net|19132/i.test(clean)) {
+  const alpha = clean.replace(/[^a-z0-9./-]/gi, "").toLowerCase();
+  if (
+    /^\/[a-z]+/i.test(clean) ||
+    /cpvpnetwork|cpvp|19132/i.test(alpha) ||
+    /^(crystal|crystals|end|anchor|anchors)$/i.test(alpha)
+  ) {
     return BRAND.colors.primary;
   }
-  if (/^\$?\d[\d,.]*[km+]?$/i.test(clean) || /^(s-tier|free|crystal|totem|ranked|now)$/i.test(clean.replace(/[^a-z0-9-]/gi, ""))) {
+  if (
+    /^\$?\d[\d,.]*[km+]?$/i.test(clean) ||
+    /^(s-tier|ranked|totem|totems|bedrock|java|console|elo|win|insane|zero|lag|ffa|duels|duel|kits|kit)$/i.test(
+      alpha
+    )
+  ) {
     return BRAND.colors.gold;
+  }
+  if (/^(free|join|play|online|crossplay|now)$/i.test(alpha)) {
+    return BRAND.colors.green;
+  }
+  if (/^(dead|bored|laggy|p2w|pop|pops|exploded|destroy|stop)$/i.test(alpha)) {
+    return BRAND.colors.crystalRed;
   }
   return BRAND.colors.white;
 }
@@ -21,6 +38,7 @@ function getWordColor(raw: string): string {
 export const WordCaptions: React.FC<WordCaptionsProps> = ({
   words,
   bottomOffsetPx = 220,
+  uppercase = true,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -36,14 +54,21 @@ export const WordCaptions: React.FC<WordCaptionsProps> = ({
 
   const active = words[activeIdx];
   const wordStartFrame = Math.floor(active.startSec * fps);
+  const localFrame = Math.max(0, frame - wordStartFrame);
+
   const pop = spring({
-    frame: Math.max(0, frame - wordStartFrame),
+    frame: localFrame,
     fps,
-    config: { damping: 12, stiffness: 260, mass: 0.5 },
+    config: { damping: 11, stiffness: 310, mass: 0.45 },
   });
 
-  const scale = 0.84 + pop * 0.2;
+  const scale = interpolate(pop, [0, 1], [0.76, 1.06]);
+  const translateY = interpolate(pop, [0, 1], [16, 0]);
   const color = getWordColor(active.word);
+  const isAccent = color !== BRAND.colors.white;
+  const tiltDeg = isAccent ? (activeIdx % 2 === 0 ? -2.2 : 2.2) : 0;
+
+  const displayWord = uppercase ? active.word.toUpperCase() : active.word;
 
   return (
     <AbsoluteFill
@@ -58,20 +83,22 @@ export const WordCaptions: React.FC<WordCaptionsProps> = ({
         style={{
           fontFamily: "'Montserrat', 'Arial Black', 'Segoe UI', sans-serif",
           fontWeight: 900,
-          fontSize: 78,
-          lineHeight: 1.05,
+          fontSize: isAccent ? 84 : 78,
+          lineHeight: 1.04,
           letterSpacing: "-0.02em",
           textAlign: "center",
           color,
-          transform: `scale(${scale})`,
-          padding: "8px 26px",
-          WebkitTextStroke: "14px #090312",
+          transform: `translateY(${translateY}px) rotate(${tiltDeg}deg) scale(${scale})`,
+          padding: "10px 28px",
+          WebkitTextStroke: "16px #090312",
           paintOrder: "stroke fill",
-          textShadow: "0 10px 26px rgba(0,0,0,0.85)",
-          maxWidth: 920,
+          textShadow: isAccent
+            ? `0 0 28px ${color}88, 0 12px 28px rgba(0,0,0,0.92)`
+            : "0 12px 28px rgba(0,0,0,0.92)",
+          maxWidth: 940,
         }}
       >
-        {active.word}
+        {displayWord}
       </div>
     </AbsoluteFill>
   );

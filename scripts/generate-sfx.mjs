@@ -66,6 +66,16 @@ const sounds = [
       "-filter_complex", "[0:a]afade=t=out:st=0.06:d=0.12[a0];[1:a]adelay=90|90,afade=t=out:st=0.12:d=0.16[a1];[a0][a1]amix=inputs=2:normalize=0,volume=0.55",
     ],
   },
+  {
+    name: "impact.wav",
+    // Punchy sub-bass drop + crystal transient for hook/totem-pop slams
+    args: [
+      "-f", "lavfi", "-i", "sine=frequency=130:duration=0.45",
+      "-f", "lavfi", "-i", "anoisesrc=color=pink:duration=0.22",
+      "-filter_complex",
+      "[0:a]asetrate=44100*0.58,aresample=44100,afade=t=in:ss=0:d=0.005,afade=t=out:st=0.08:d=0.36,volume=0.85[sub];[1:a]bandpass=f=1800:width_type=h:w=1200,afade=t=out:st=0.02:d=0.20,volume=0.35[air];[sub][air]amix=inputs=2:normalize=0",
+    ],
+  },
 ];
 
 for (const s of sounds) {

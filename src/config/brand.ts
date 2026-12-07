@@ -28,6 +28,7 @@ export const BRAND = {
     whoosh: staticFile("sfx/whoosh.wav"),
     pop: staticFile("sfx/pop.wav"),
     chime: staticFile("sfx/chime.wav"),
+    impact: staticFile("sfx/impact.wav"),
   },
 } as const;
 

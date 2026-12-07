@@ -86,6 +86,10 @@ try {
   Write-Host "Generating SFX WAVs..." -ForegroundColor Yellow
   & node scripts/generate-sfx.mjs
   if ($LASTEXITCODE -ne 0) { throw "generate-sfx failed" }
+
+  Write-Host "Generating 128 BPM background music..." -ForegroundColor Yellow
+  & node scripts/generate-bgm.mjs
+  if ($LASTEXITCODE -ne 0) { throw "generate-bgm failed" }
 } finally {
   Pop-Location
 }
@@ -108,4 +112,9 @@ Write-Output @"
   }
 }
 "@
-Write-Host "`nNext: Open Prism Launcher -> create a Fabric 26.3 instance -> copy the 6 JARs from mods-26.3\ into its mods\ folder -> launch -> click MCP: ON!" -ForegroundColor Cyan
+Write-Host "`nNext: Open Prism Launcher -> create a Fabric 26.3 instance -> copy the 6 JARs from mods-26.3\ into its mods\ folder." -ForegroundColor Cyan
+Write-Host "For hands-free capture & auto-saving in <instance>/minecraft/config/:" -ForegroundColor Cyan
+Write-Host "  - mcpfabric.config.json: enableUiControl=true, enableMenuUiControl=true, enableSupervisedControl=true" -ForegroundColor Cyan
+Write-Host "  - flashback/flashback.json: automaticallyStart=true, automaticallyFinish=true" -ForegroundColor Cyan
+Write-Host "  - flashback-director-mcp.json: {`"autoStart`": true}" -ForegroundColor Cyan
+Write-Host "Launch Minecraft in windowed mode (F11) + press F3+P (Pause on Lost Focus OFF)!" -ForegroundColor Cyan

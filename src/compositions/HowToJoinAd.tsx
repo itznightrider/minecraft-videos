@@ -7,6 +7,7 @@ import { ServerJoinOverlay } from "../components/ServerJoinOverlay";
 import { GuiPopupCard } from "../components/GuiPopupCard";
 import { IpCtaBanner } from "../components/IpCtaBanner";
 import { WordCaptions } from "../components/WordCaptions";
+import { SceneTransition } from "../components/SceneTransition";
 
 export interface AdCompositionProps {
   footageHook?: string;
@@ -42,15 +43,19 @@ export const HowToJoinAd: React.FC<AdCompositionProps> = ({
 
       {/* Scene 1: Hook + CPVP Network Logo Pop */}
       <Sequence from={0} durationInFrames={introFrames}>
-        <BackdropLayer footage={footageHook} dim={0.3} />
-        <LogoPopIn variant="logo" subtitle="CRYSTAL PVP • DUELS • FFA" />
+        <SceneTransition durationInFrames={introFrames} style="slam" flashColor={BRAND.colors.primary} flashOpacity={0.35}>
+          <BackdropLayer footage={footageHook} dim={0.3} />
+          <LogoPopIn variant="logo" subtitle="CRYSTAL PVP • DUELS • FFA" />
+        </SceneTransition>
         <Audio src={BRAND.sfx.pop} volume={0.55} />
       </Sequence>
 
       {/* Scene 2: Animated Multiplayer + Add Server Typing */}
       <Sequence from={introFrames} durationInFrames={joinFrames}>
-        <BackdropLayer footage={footageAction} blurPx={8} dim={0.45} />
-        <ServerJoinOverlay />
+        <SceneTransition durationInFrames={joinFrames} style="whip" flashOpacity={0.38} beatPulse={false}>
+          <BackdropLayer footage={footageAction} blurPx={8} dim={0.45} />
+          <ServerJoinOverlay />
+        </SceneTransition>
         <Audio src={BRAND.sfx.whoosh} volume={0.4} />
       </Sequence>
       <Sequence from={introFrames + Math.round(joinFrames * 0.28)}>
@@ -62,25 +67,29 @@ export const HowToJoinAd: React.FC<AdCompositionProps> = ({
 
       {/* Scene 3: Gameplay / Mode Showcase Card */}
       <Sequence from={introFrames + joinFrames} durationInFrames={showcaseFrames}>
-        <BackdropLayer footage={footageAction} dim={0.25} />
-        <GuiPopupCard
-          title="INSTANT CRYSTAL PVP"
-          badge="24/7 ONLINE"
-          subtitle="Zero lag crystal practice, ranked 1v1 duels & seasonal updates"
-          items={[
-            { label: "Crystal FFA", value: "/warp ffa", color: BRAND.colors.primary },
-            { label: "Ranked Duels", value: "/duel", color: BRAND.colors.gold },
-            { label: "Free Kits", value: "/kit", color: BRAND.colors.green },
-            { label: "Crossplay", value: "Port 19132", color: "#60A5FA" },
-          ]}
-        />
+        <SceneTransition durationInFrames={showcaseFrames} style="flash" flashOpacity={0.48}>
+          <BackdropLayer footage={footageAction} dim={0.25} />
+          <GuiPopupCard
+            title="INSTANT CRYSTAL PVP"
+            badge="24/7 ONLINE"
+            subtitle="Zero lag crystal practice, ranked 1v1 duels & seasonal updates"
+            items={[
+              { label: "Crystal FFA", value: "/warp ffa", color: BRAND.colors.primary },
+              { label: "Ranked Duels", value: "/duel", color: BRAND.colors.gold },
+              { label: "Free Kits", value: "/kit", color: BRAND.colors.green },
+              { label: "Crossplay", value: "Port 19132", color: "#60A5FA" },
+            ]}
+          />
+        </SceneTransition>
         <Audio src={BRAND.sfx.whoosh} volume={0.4} />
       </Sequence>
 
       {/* Scene 4: Final IP CTA Banner */}
       <Sequence from={outroStart} durationInFrames={outroFrames}>
-        <BackdropLayer footage={footageOutro} blurPx={6} dim={0.4} />
-        <IpCtaBanner showLogo topHint="PLAY TODAY" />
+        <SceneTransition durationInFrames={outroFrames} style="slam" flashColor={BRAND.colors.primary} flashOpacity={0.45} exitZoom={false}>
+          <BackdropLayer footage={footageOutro} blurPx={6} dim={0.4} />
+          <IpCtaBanner showLogo topHint="PLAY TODAY" />
+        </SceneTransition>
         <Audio src={BRAND.sfx.chime} volume={0.5} />
       </Sequence>
 
