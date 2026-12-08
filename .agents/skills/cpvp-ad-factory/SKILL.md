@@ -58,10 +58,10 @@ Pick or adapt a proven archetype (`vault/03-Viral-Hooks-and-Scripts.md`, `vault/
    - **Shader Sharpness:** Keep gameplay, `/spawn`, and GUI clips crisp (`blurPx: 0`, `dim: 0.12–0.18`). Avoid fake neon-purple web cards (`GuiPopupCard` / giant purple CTA boxes) when matching `@itznightrider`'s reference style.
 
 ### Step D — Voiceover (VoiceStudio `"The Neighbor"` Default) + BGM + SFX
-1. Generate SFX & 128 BPM electronic trap-lite BGM:
+1. Generate SFX & all 3 BGM moods (`hype` `128 BPM`, `upbeat` `122 BPM`, `chill` `104 BPM`):
    ```powershell
    node scripts/generate-sfx.mjs
-   node scripts/generate-bgm.mjs
+   node scripts/generate-bgm.mjs --all
    ```
 2. Synthesize VO + exact word timestamps via local **VoiceStudio CLI** (`voicestudio.exe speak/transcribe`, defaulting to **`"The Neighbor"`** `fba1e89e`, with `msedge-tts` fallback only if VoiceStudio is unavailable):
    ```powershell
@@ -76,6 +76,10 @@ Pick or adapt a proven archetype (`vault/03-Viral-Hooks-and-Scripts.md`, `vault/
 - Always pass `--gl=angle` on Windows:
   ```powershell
   npx.cmd remotion render Video02Ad out/video-02-final.mp4 --gl=angle
+  ```
+- Run quantitative FFmpeg/FFprobe QA before visual inspection:
+  ```powershell
+  node scripts/analyze-video.mjs out/video-02-final.mp4
   ```
 - Inspect the rendered MP4 + audio via `read_file` and score all 6 criteria from `vault/07-TikTok-Reference-Brief.md` (`>= 8.0/10` on every criterion before shipping).
 

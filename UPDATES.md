@@ -1,6 +1,6 @@
 # AI Updates & Selective Sync Log
 
-**Latest Update ID:** `2026-12-08-v3`
+**Latest Update ID:** `2026-12-08-v4`
 
 > **For any AI agent (Antigravity, Claude Code, Cursor, Codex) starting on another machine (e.g. your laptop):**
 > Run `-Check` first to see what changed without touching local files, then run `sync-updates.ps1` to pull **only important repo updates** (skills, Obsidian vault, AI rules, scripts, Remotion `src/`, `public/fonts/`, `package*.json`) while leaving your local `public/footage/`, `public/audio/`, `out/`, and `mods-26.3/` completely untouched!
@@ -15,6 +15,21 @@ powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1
 # 3. Pull ONLY skills + Obsidian vault + AI rules (zero code edits)
 powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1 -SkillsAndVaultOnly
 ```
+
+---
+
+## [2026-12-08-v4] Empirical FFmpeg Benchmarks, Creator Case Studies, Anti-Ad Copywriting, Video Analyzer & Multi-Mood BGM
+
+### Key New Capabilities & Learnings
+1. **Empirical Benchmark Teardown & Video Analyzer (`vault/19`, `scripts/analyze-video.mjs`):**
+   - Measured all 4 reference ads (`-16.8` to `-17.2 dB` mean, `-1.4` to `-2.7 dB` peak, `60fps`, `10.7–17.8 Mbps`, acceleration curve cuts `1.5–2.2s -> 0.6–1.3s`) vs our `video-01` & `video-02`.
+   - Added `node scripts/analyze-video.mjs <file.mp4>` (`npm.cmd run analyze`) to audit resolution, `9:16` framing, loudness, scene-cut gaps, and trailing silence automatically before shipping.
+2. **Creator Case Studies & Anti-Ad Copywriting (`vault/20`, `vault/21`, `vault/23`):**
+   - Codified transferable solo tactics from Camman18 (Single-Idea Rule, *"You"* hooks, zero-tail cuts), DrDonutt/DonutSMP, Wemmbu/Marlowww, Console Port `19132` Save-Bait, and `@itznightrider`, plus banned ad clichés, phonetic VoiceStudio phrasing, pinned-comment IP funnels, and reused-footage A/B tests.
+3. **Multi-Mood BGM Synthesis (`scripts/generate-bgm.mjs`, `vault/22`):**
+   - Added `--mood hype` (`bgm-128.mp3`), `--mood upbeat` (`bgm-upbeat.mp3`, `122 BPM` F-major bouncy pop-synth for tutorials/tier lists), `--mood chill` (`bgm-chill.mp3`, `104 BPM` for POV/story arcs), and `--all`.
+4. **Updated Skills (`minecraft-creator` & `cpvp-ad-factory`):**
+   - Integrated Single-Idea Rule, Anti-Ad Filter, Acceleration Curve pacing, multi-mood BGM, and mandatory `analyze-video.mjs` QA gate.
 
 ---
 

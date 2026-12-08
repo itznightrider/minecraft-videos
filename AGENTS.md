@@ -11,7 +11,7 @@ Welcome! This repository is an automated short-form Minecraft advertising video 
    This pulls **only important updates** (skills, Obsidian vault, AI rules, scripts, `src/`, `public/fonts/`, `package*.json`) without overwriting your local footage, audio, renders, or mods.
 2. Read `.agents/skills/minecraft-creator/SKILL.md` (viral hooks, editing craft, footage reuse) AND `.agents/skills/cpvp-ad-factory/SKILL.md` (pipeline & rendering).
 3. **Reuse-First Footage Check:** Before launching Minecraft to film new clips, ALWAYS run `node scripts/catalog-footage.mjs` and inspect `public/footage/catalog.json` + `vault/17-Footage-Library-and-Reuse.md`. Reuse/remix accumulated footage whenever it fits the beat.
-4. Read `vault/10-Lessons-Learned.md` and `vault/13`–`18` for viral psychology, audio pre-lapping / Impact Silence, Solo-Only Filming Rule, Zero Pulsating, VoiceStudio `"The Neighbor"` default, bundled Montserrat reference captions, real `/shop` & `/kits` GUIs, and swarm SOP.
+4. Read `vault/10-Lessons-Learned.md` and `vault/13`–`23` for empirical benchmarks, creator case studies, anti-ad copywriting, multi-mood BGM/SFX, Solo-Only Filming Rule, Zero Pulsating, VoiceStudio `"The Neighbor"` default, bundled Montserrat reference captions, real `/shop` & `/kits` GUIs, and swarm SOP.
 5. Read `src/config/brand.ts` to verify target server branding (`CPVP Network`, IP `cpvpnetwork.net`, Bedrock port `19132`, Discord `discord.gg/cpvpnetwork`).
 6. Browse `vault/` (Obsidian vault) for reference benchmarks (`07-TikTok-Reference-Brief.md`), viral scripts (`03-Viral-Hooks-and-Scripts.md`, `08-Video-01-Script-and-Shotlist.md`, `11-Video-02-Script-and-Shotlist.md`), and Flashback shot recipes (`04-Flashback-Shot-Recipes.md`).
 
@@ -36,5 +36,5 @@ Then merge the printed `flashback-director` and `mcpfabric` entries into the use
 1. **`researcher`** → Distills TikTok/benchmark patterns into `vault/` (no `src/` edits).
 2. **`scripter`** → Writes 17–20s solo-only VO script + shotlist + `src/config/*.json`.
 3. **`filmer`** → Captures solo gameplay via `mcpfabric` + directs collision-checked 9:16 shots via `flashback-director` into `public/footage/` (keep explosion orbits `4.8–5.5` blocks out, `+1.2–1.5` blocks up).
-4. **`editor`** → Generates SFX (`node scripts/generate-sfx.mjs`), `128 BPM` BGM (`node scripts/generate-bgm.mjs`), VoiceStudio `"The Neighbor"` VO (`node scripts/generate-voice.mjs --text "..." --out public/audio/<slug>`), wires Remotion (`Video02Ad` / `CustomScriptAd`), and renders on Windows with `--gl=angle`.
+4. **`editor`** → Generates SFX (`node scripts/generate-sfx.mjs`), multi-mood BGM (`node scripts/generate-bgm.mjs --all`), VoiceStudio `"The Neighbor"` VO (`node scripts/generate-voice.mjs --text "..." --out public/audio/<slug>`), wires Remotion (`Video02Ad` / `CustomScriptAd`), renders on Windows with `--gl=angle`, and runs `node scripts/analyze-video.mjs out/<slug>.mp4`.
 5. **`reviewer`** → Read-only audit of the rendered MP4 via `read_file` against benchmarks; rejects any criterion `< 8/10` back to `filmer`/`editor` until approved.

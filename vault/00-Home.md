@@ -1,18 +1,23 @@
 # CPVP Network Video Factory — Home
 
-Welcome to the **CPVP Network** (`cpvpnetwork.net`, Bedrock Port `19132`) automated short-form video vault! Open this `vault/` folder in **Obsidian** to browse viral research, hooks, editing craft, footage reuse indexes, and blueprints—or let your AI agent load the `minecraft-creator` and `cpvp-ad-factory` skills.
+Welcome to the **CPVP Network** (`cpvpnetwork.net`, Bedrock Port `19132`) automated short-form video vault! Open this `vault/` folder in **Obsidian** to browse empirical benchmarks, creator case studies, anti-ad copywriting, editing craft, footage reuse indexes, and blueprints—or let your AI agent load the `minecraft-creator` and `cpvp-ad-factory` skills.
 
 ---
 
-## 1. Viral Research & Psychology
-- [[13-Viral-Minecraft-Shorts-Anatomy]] — TikTok/Shorts algorithm gatekeepers, DonutSMP/Crystal PvP/Console teardowns & anti-AI-slop rules
-- [[14-Hook-Psychology-and-Retention]] — 3-Layer Hook Rule, 30+ solo-filmable hooks, seamless loops & save/share engineering
-- [[18-Algorithm-Metrics-and-Iteration]] — Metric-to-fix diagnostic matrix (hold rate, dips, completion, saves/shares, server joins)
-- [[07-TikTok-Reference-Brief]] — Local benchmark ad teardowns & 6-criterion Viral Scorecard
+## 1. Viral Research, Case Studies & Analytics
+- [[19-Empirical-Benchmark-Teardown]] — Real FFmpeg/FFprobe cut-cadence & loudness teardown of benchmark ads vs our renders
+- [[20-Creator-Case-Studies-Deep-Dive]] — Camman18, DrDonutt/DonutSMP, Wemmbu/Marlowww, Console Tutorials & `@itznightrider`
+- [[13-Viral-Minecraft-Shorts-Anatomy]] — TikTok/Shorts algorithm gatekeepers & anti-AI-slop standards
+- [[14-Hook-Psychology-and-Retention]] — 3-Layer Hook Rule, 30+ solo-filmable hooks, seamless loops & save/share triggers
+- [[18-Algorithm-Metrics-and-Iteration]] — Metric-to-fix diagnostic matrix
+- [[23-Conversion-Funnel-and-AB-Testing]] — Pinned-comment IP funnel & reused-footage A/B test matrix
+- [[07-TikTok-Reference-Brief]] — Local benchmark teardowns & 6-criterion Viral Scorecard
 
-## 2. Creative & Editing Craft
-- [[15-Viral-Editing-and-Pacing-Craft]] — Beat cut cadences, 3-tier audio + pre-lapped SFX + Impact Silence, typography & safe zones
-- [[16-Story-Archetypes-and-Formats]] — 10 repeatable solo-filmable viral video formats (most buildable 100% from reused footage)
+## 2. Scriptwriting, Audio & Editing Craft
+- [[21-Scriptwriting-Voice-and-Anti-Ad-Language]] — Anti-ad copywriting bible, cliché bans & VoiceStudio phrasing guide
+- [[22-Music-Sound-Design-and-Mood-Guide]] — Multi-mood BGM (`hype`, `upbeat`, `chill`), pre-lapped SFX & Impact Silence
+- [[15-Viral-Editing-and-Pacing-Craft]] — Beat cut cadences, 3-tier audio mix, typography & safe zones
+- [[16-Story-Archetypes-and-Formats]] — 10 repeatable solo-filmable viral video formats (9 buildable 100% from reused footage)
 - [[03-Viral-Hooks-and-Scripts]] — Core CPVP Network starter script templates
 - [[04-Flashback-Shot-Recipes]] — 9:16 vertical camera paths, shader settings, and highlight scanning
 
@@ -41,13 +46,14 @@ powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1
 # 1. Check accumulated reusable footage BEFORE filming anything new
 node scripts/catalog-footage.mjs
 
-# 2. Generate SFX (including riser & bassdrop) & 128 BPM background music
+# 2. Generate SFX (including riser & bassdrop) & all 3 BGM moods (hype, upbeat, chill)
 node scripts/generate-sfx.mjs
-node scripts/generate-bgm.mjs
+node scripts/generate-bgm.mjs --all
 
 # 3. Synthesize VO + exact word timings (VoiceStudio "The Neighbor" default)
 node scripts/generate-voice.mjs --text "..." --out public/audio/<slug>
 
-# 4. Render vertical 1080x1920 ad (Windows ANGLE flag required)
+# 4. Render vertical 1080x1920 ad (Windows ANGLE flag required) & run quantitative QA
 npx.cmd remotion render Video02Ad out/video-02-final.mp4 --gl=angle
+node scripts/analyze-video.mjs out/video-02-final.mp4
 ```
