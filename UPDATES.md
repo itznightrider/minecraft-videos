@@ -1,6 +1,6 @@
 # AI Updates & Selective Sync Log
 
-**Latest Update ID:** `2026-12-07-v2`
+**Latest Update ID:** `2026-12-08-v3`
 
 > **For any AI agent (Antigravity, Claude Code, Cursor, Codex) starting on another machine (e.g. your laptop):**
 > Run `-Check` first to see what changed without touching local files, then run `sync-updates.ps1` to pull **only important repo updates** (skills, Obsidian vault, AI rules, scripts, Remotion `src/`, `public/fonts/`, `package*.json`) while leaving your local `public/footage/`, `public/audio/`, `out/`, and `mods-26.3/` completely untouched!
@@ -15,6 +15,27 @@ powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1
 # 3. Pull ONLY skills + Obsidian vault + AI rules (zero code edits)
 powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1 -SkillsAndVaultOnly
 ```
+
+---
+
+## [2026-12-08-v3] `minecraft-creator` Skill, Viral Shorts Vault (`13`–`18`), Footage Reuse System & Editing Upgrades
+
+### Key New Capabilities & Rules
+1. **New `minecraft-creator` Skill (`.agents/skills/minecraft-creator/SKILL.md`):**
+   - Master creator/editor skill covering TikTok & YouTube Shorts retention psychology, the 3-Layer Hook Rule, seamless loops, save/share triggers, cut cadence, 3-tier audio + Impact Silence, and analytics iteration.
+   - `scripts/sync-updates.ps1` now auto-mirrors **all** skills under `.agents/skills/*` into `~/.gemini/config/skills/*`.
+2. **Reuse-First Footage System (`scripts/catalog-footage.mjs`, `vault/17-Footage-Library-and-Reuse.md`):**
+   - Run `node scripts/catalog-footage.mjs` (or `npm.cmd run catalog`) before launching Minecraft to inventory existing clips in `public/footage/catalog.json` (gitignored per machine).
+   - Remix accumulated clips via new `startFromSec` windows, speed-ramps, `flipX: true` (added to `BackdropLayer.tsx` — only on `canFlipX: true` clips without text/GUIs), `grayscale(1)` contrast, or `SplitComparison`.
+3. **Expanded Obsidian Creator Vault (`vault/13`–`18`):**
+   - `13-Viral-Minecraft-Shorts-Anatomy.md`: Algorithm gatekeepers & DonutSMP / Crystal PvP / `@itznightrider` / Console tutorial teardowns.
+   - `14-Hook-Psychology-and-Retention.md`: 30+ solo-filmable hook templates + seamless loop & save/share engineering.
+   - `15-Viral-Editing-and-Pacing-Craft.md`: Beat cut cadences, pre-lapped SFX, Impact Silence, safe zones.
+   - `16-Story-Archetypes-and-Formats.md`: 10 repeatable solo-filmable viral formats (9 buildable 100% from reused footage).
+   - `17-Footage-Library-and-Reuse.md` & `18-Algorithm-Metrics-and-Iteration.md`: Reuse playbook + post-publish diagnostic matrix.
+4. **Remotion Editing & SFX Upgrades:**
+   - Added `riser.wav` (for pre-lapping 3–5f before cuts) & `bassdrop.wav` to `scripts/generate-sfx.mjs` and `src/config/brand.ts`.
+   - Added `computeBgmVolume` (`SilenceWindow` Impact Silence) to `MotionEffects.tsx`, `flipX`/`objectPosition` to `BackdropLayer.tsx`, plus new `MinecraftChatToast.tsx`, `SplitComparison.tsx`, and `SafeZoneGuide.tsx`.
 
 ---
 

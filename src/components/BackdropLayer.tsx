@@ -21,6 +21,8 @@ interface BackdropLayerProps {
   startFromSec?: number;
   playbackRate?: number;
   filter?: string;
+  flipX?: boolean;
+  objectPosition?: string;
 }
 
 const FloatingCrystal: React.FC<{
@@ -64,6 +66,8 @@ export const BackdropLayer: React.FC<BackdropLayerProps> = ({
   startFromSec = 0,
   playbackRate = 1,
   filter,
+  flipX = false,
+  objectPosition = "center center",
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -86,22 +90,24 @@ export const BackdropLayer: React.FC<BackdropLayerProps> = ({
       .filter(Boolean)
       .join(" ");
 
+    const computedScale = flipX ? `scaleX(-1) scale(${scale})` : `scale(${scale})`;
+
     return (
       <AbsoluteFill style={{ overflow: "hidden", backgroundColor: BRAND.colors.bgDark }}>
         <AbsoluteFill
           style={{
-            transform: `scale(${scale})`,
+            transform: computedScale,
             filter: computedFilter || undefined,
           }}
         >
           {mediaType === "image" ? (
-            <Img src={src} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <Img src={src} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition }} />
           ) : (
             <Video
               src={src}
               startFrom={startFrom}
               playbackRate={playbackRate}
-              style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition }}
               muted
             />
           )}

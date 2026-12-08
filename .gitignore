@@ -2,6 +2,7 @@ node_modules/
 out/*.mp4
 public/footage/*.mp4
 public/footage/*.png
+public/footage/catalog.json
 public/audio/*.mp3
 public/audio/*.wav
 public/audio/*.timings.json

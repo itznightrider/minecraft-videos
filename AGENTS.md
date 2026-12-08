@@ -9,10 +9,11 @@ Welcome! This repository is an automated short-form Minecraft advertising video 
    powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1
    ```
    This pulls **only important updates** (skills, Obsidian vault, AI rules, scripts, `src/`, `public/fonts/`, `package*.json`) without overwriting your local footage, audio, renders, or mods.
-2. Read `.agents/skills/cpvp-ad-factory/SKILL.md` for the complete end-to-end production loop.
-3. Read `vault/10-Lessons-Learned.md` for hard-won Video 01 & Video 02 rules (Solo-Only Filming Rule, Zero Pulsating, VoiceStudio `"The Neighbor"` default, bundled Montserrat reference captions, real `/shop` & `/kits` GUIs, and swarm SOP).
-4. Read `src/config/brand.ts` to verify target server branding (`CPVP Network`, IP `cpvpnetwork.net`, Bedrock port `19132`, Discord `discord.gg/cpvpnetwork`).
-5. Browse `vault/` (Obsidian vault) for reference benchmarks (`07-TikTok-Reference-Brief.md`), viral scripts (`03-Viral-Hooks-and-Scripts.md`, `08-Video-01-Script-and-Shotlist.md`, `11-Video-02-Script-and-Shotlist.md`), and Flashback shot recipes (`04-Flashback-Shot-Recipes.md`).
+2. Read `.agents/skills/minecraft-creator/SKILL.md` (viral hooks, editing craft, footage reuse) AND `.agents/skills/cpvp-ad-factory/SKILL.md` (pipeline & rendering).
+3. **Reuse-First Footage Check:** Before launching Minecraft to film new clips, ALWAYS run `node scripts/catalog-footage.mjs` and inspect `public/footage/catalog.json` + `vault/17-Footage-Library-and-Reuse.md`. Reuse/remix accumulated footage whenever it fits the beat.
+4. Read `vault/10-Lessons-Learned.md` and `vault/13`–`18` for viral psychology, audio pre-lapping / Impact Silence, Solo-Only Filming Rule, Zero Pulsating, VoiceStudio `"The Neighbor"` default, bundled Montserrat reference captions, real `/shop` & `/kits` GUIs, and swarm SOP.
+5. Read `src/config/brand.ts` to verify target server branding (`CPVP Network`, IP `cpvpnetwork.net`, Bedrock port `19132`, Discord `discord.gg/cpvpnetwork`).
+6. Browse `vault/` (Obsidian vault) for reference benchmarks (`07-TikTok-Reference-Brief.md`), viral scripts (`03-Viral-Hooks-and-Scripts.md`, `08-Video-01-Script-and-Shotlist.md`, `11-Video-02-Script-and-Shotlist.md`), and Flashback shot recipes (`04-Flashback-Shot-Recipes.md`).
 
 ## Non-Negotiable Rules
 1. **Solo-Only Filming Rule:** NEVER write scripts or shotlists that require other players (no sparring partners, staged 1v1 opponents, or second accounts). Every shot must be 100% solo-filmable on one account.

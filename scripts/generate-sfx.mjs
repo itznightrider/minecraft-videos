@@ -76,6 +76,24 @@ const sounds = [
       "[0:a]asetrate=44100*0.58,aresample=44100,afade=t=in:ss=0:d=0.005,afade=t=out:st=0.08:d=0.36,volume=0.85[sub];[1:a]bandpass=f=1800:width_type=h:w=1200,afade=t=out:st=0.02:d=0.20,volume=0.35[air];[sub][air]amix=inputs=2:normalize=0",
     ],
   },
+  {
+    name: "riser.wav",
+    // 0.45s filtered upward tension swell for pre-lapping 3-5 frames before hard cuts
+    args: [
+      "-f", "lavfi", "-i", "anoisesrc=color=pink:duration=0.45",
+      "-f", "lavfi", "-i", "sine=frequency=320:duration=0.45",
+      "-filter_complex",
+      "[0:a]bandpass=f=1400:width_type=h:w=1400,afade=t=in:ss=0:d=0.36,afade=t=out:st=0.39:d=0.06,volume=0.55[air];[1:a]asetrate=44100*1.45,aresample=44100,afade=t=in:ss=0:d=0.32,afade=t=out:st=0.38:d=0.07,volume=0.35[tone];[air][tone]amix=inputs=2:normalize=0",
+    ],
+  },
+  {
+    name: "bassdrop.wav",
+    // 0.55s deep clean sub-drop for cold-open hooks
+    args: [
+      "-f", "lavfi", "-i", "sine=frequency=110:duration=0.55",
+      "-af", "asetrate=44100*0.48,aresample=44100,afade=t=in:ss=0:d=0.008,afade=t=out:st=0.14:d=0.40,volume=0.9",
+    ],
+  },
 ];
 
 for (const s of sounds) {

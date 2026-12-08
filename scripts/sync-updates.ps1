@@ -93,12 +93,17 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Selective checkout failed" }
   }
 
-  $localSkill = Join-Path $RepoRoot ".agents\skills\cpvp-ad-factory\SKILL.md"
-  if (Test-Path $localSkill) {
-    $globalSkillDir = Join-Path $env:USERPROFILE ".gemini\config\skills\cpvp-ad-factory"
-    New-Item -ItemType Directory -Path $globalSkillDir -Force | Out-Null
-    Copy-Item $localSkill (Join-Path $globalSkillDir "SKILL.md") -Force
-    Write-Host "Synced global Antigravity skill -> $globalSkillDir\SKILL.md" -ForegroundColor Green
+  $skillsRoot = Join-Path $RepoRoot ".agents\skills"
+  if (Test-Path $skillsRoot) {
+    Get-ChildItem $skillsRoot -Directory | ForEach-Object {
+      $localSkill = Join-Path $_.FullName "SKILL.md"
+      if (Test-Path $localSkill) {
+        $globalSkillDir = Join-Path $env:USERPROFILE (".gemini\config\skills\" + $_.Name)
+        New-Item -ItemType Directory -Path $globalSkillDir -Force | Out-Null
+        Copy-Item $localSkill (Join-Path $globalSkillDir "SKILL.md") -Force
+        Write-Host "Synced global Antigravity skill -> $globalSkillDir\SKILL.md" -ForegroundColor Green
+      }
+    }
   }
 
   if (($changedImportant -contains "package.json") -or ($changedImportant -contains "package-lock.json")) {

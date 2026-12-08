@@ -7,6 +7,7 @@
     "studio": "remotion studio",
     "voice": "node scripts/generate-voice.mjs",
     "sfx": "node scripts/generate-sfx.mjs",
+    "catalog": "node scripts/catalog-footage.mjs",
     "render:join": "remotion render HowToJoinAd out/cpvp-how-to-join.mp4 --gl=angle",
     "render:tierlist": "remotion render TierListAd out/cpvp-tier-list.mp4 --gl=angle",
     "render:progression": "remotion render ProgressionAd out/cpvp-progression.mp4 --gl=angle",

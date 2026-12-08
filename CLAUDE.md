@@ -1,6 +1,6 @@
 # CLAUDE.md — Claude Code / Desktop Instructions
 
-Follow `UPDATES.md`, `AGENTS.md`, `vault/10-Lessons-Learned.md`, and read `.agents/skills/cpvp-ad-factory/SKILL.md` before starting any Minecraft ad production task.
+Follow `UPDATES.md`, `AGENTS.md`, `vault/10-Lessons-Learned.md`, and read `.agents/skills/minecraft-creator/SKILL.md` + `.agents/skills/cpvp-ad-factory/SKILL.md` before starting any Minecraft ad production task.
 
 Core rules:
 - **Check Updates First:** Run `powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1 -Check` then `.\scripts\sync-updates.ps1` to pull only important updates (skills, vault, rules, scripts, `src/`, `public/fonts/`) without touching local footage/audio/out.
@@ -9,6 +9,7 @@ Core rules:
 
 Quick commands:
 - Check/sync important updates: `powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1`
+- Catalog & reuse accumulated footage: `node scripts/catalog-footage.mjs`
 - Setup missing binaries/mods: `powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1`
 - Generate SFX & BGM: `node scripts/generate-sfx.mjs; node scripts/generate-bgm.mjs`
 - Generate Voice + word timings (VoiceStudio `"The Neighbor"` default, or Edge TTS fallback): `node scripts/generate-voice.mjs --text "..." --out public/audio/video-02`

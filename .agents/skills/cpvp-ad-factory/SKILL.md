@@ -9,7 +9,7 @@ description: >-
 
 # CPVP Network Ad Factory (`minecraft-videos`)
 
-Use this skill whenever the user asks to create, batch-generate, or iterate on short-form Minecraft advertising videos (TikTok / YouTube Shorts / Instagram Reels, `1080×1920`, `30fps`). Read `vault/10-Lessons-Learned.md` alongside this skill.
+Use this skill whenever the user asks to create, batch-generate, or iterate on short-form Minecraft advertising videos (TikTok / YouTube Shorts / Instagram Reels, `1080×1920`, `30fps`). **Also load the `minecraft-creator` skill** (`.agents/skills/minecraft-creator/SKILL.md`) for viral hook psychology, editing cadence, sound design, and footage reuse rules, and read `vault/10-Lessons-Learned.md`.
 
 ## 1. Brand & Workspace
 - **Repo Path:** `C:\Users\loren\.gemini\antigravity\scratch\minecraft-videos`
@@ -44,9 +44,10 @@ Pick or adapt a proven archetype (`vault/03-Viral-Hooks-and-Scripts.md`, `vault/
 2. **Zero-Grind Crystal PvP (`Video01Ad`, `53.0/60`):** Glowing crystal pre-detonation hook -> `/kit` gear-up -> `/warp ffa` combo -> wide totem-pop shockwave -> `0 -> 2,400 ELO` counter -> `IpCtaBanner`.
 3. **How-To-Join (`HowToJoinAd`)**, **Tier List (`TierListAd`)**, **Zero-to-Hero (`ProgressionAd`)**, and **JSON-driven (`CustomScriptAd`)**.
 
-### Step B — Capture Solo Gameplay & Live GUI PNGs (`mcpfabric` + Flashback)
-1. Ensure Minecraft 26.3 Fabric is running visibly via Prism Launcher with the 6 JARs from `mods-26.3/` and **MCP: ON**.
-2. Use `mcpfabric` to join `cpvpnetwork.net`, run solo commands (`/kit`, `/warp ffa`, `/duel`, `/spawn`), and capture real `/shop` & `/kits` GUI PNGs hands-free via `screenshot` into `public/footage/`. For Flashback replay recording, disconnect cleanly (`Esc -> Disconnect`) to auto-save the `.zip` replay.
+### Step B — Reuse-First Footage Check & Solo Capture (`catalog-footage` / `mcpfabric` + Flashback)
+1. **Check Existing Footage First (MANDATORY):** Run `node scripts/catalog-footage.mjs` and check `public/footage/catalog.json` + `vault/17-Footage-Library-and-Reuse.md`. Reuse & remix existing clips (`startFromSec`, `playbackRate`, `flipX`, `grayscale`, `SplitComparison`) whenever they fit the script—only film new clips for missing visuals.
+2. When filming new clips, ensure Minecraft 26.3 Fabric is running visibly via Prism Launcher with the 6 JARs from `mods-26.3/` and **MCP: ON**.
+3. Use `mcpfabric` to join `cpvpnetwork.net`, run solo commands (`/kit`, `/warp ffa`, `/duel`, `/spawn`), and capture real `/shop` & `/kits` GUI PNGs hands-free via `screenshot` into `public/footage/`. For Flashback replay recording, disconnect cleanly (`Esc -> Disconnect`) to auto-save the `.zip` replay.
 
 ### Step C — Direct & Export 9:16 Shots (`flashback-director`)
 1. Load `flashback-director` skill before calling `director_*` tools.
