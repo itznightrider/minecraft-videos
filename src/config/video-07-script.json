@@ -1,0 +1,16 @@
+{
+  "id": "Video07Ad",
+  "slug": "video-07",
+  "audioPath": "audio/video-07.mp3",
+  "timingsPath": "audio/video-07.timings.json",
+  "bgmPath": "audio/bgm-infraction-rock.mp3",
+  "targetDurationSec": 15.55,
+  "ttsText": "Want to play Donut S-M-P style survival plus Crystal P-V-P on Java or Bedrock? Open Multiplayer, hit Add Server, type cpvpnetwork dot net, and click Join. Claim your free Member Kit, slice bamboo for instant cash, or jump into combat. Java and Bedrock, port 19132.",
+  "captionDisplayText": "Want to play Donut SMP style survival plus Crystal PvP on Java or Bedrock? Open Multiplayer, hit Add Server, type cpvpnetwork.net, and click Join. Claim your free Member Kit, slice bamboo for instant cash, or jump into combat. Java and Bedrock, port 19132.",
+  "displayWords": [
+    "Want", "to", "play", "Donut", "SMP", "style", "survival", "plus", "Crystal", "PvP", "on", "Java", "or", "Bedrock?",
+    "Open", "Multiplayer,", "hit", "Add", "Server,", "type", "cpvpnetwork.net,", "and", "click", "Join.",
+    "Claim", "your", "free", "Member", "Kit,", "slice", "bamboo", "for", "instant", "cash,",
+    "or", "jump", "into", "combat.", "Java", "and", "Bedrock,", "port", "19132."
+  ]
+}

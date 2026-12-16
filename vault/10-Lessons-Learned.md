@@ -82,3 +82,78 @@ Enable these in the Prism Launcher Fabric `26.3` instance (`<instance>/minecraft
    - Launch Prism Launcher visibly from your normal Windows desktop (agent shells run on an isolated `exebox-...` desktop and cannot show windows in your taskbar).
    - In multiplayer, `mcpfabric`'s `supervised_leave_world` only supports `sp:` worlds, so saving a Flashback replay still requires clicking `Esc -> Disconnect` in-game — whereas live `mcpfabric` `screenshot` for `/shop` and `/kits` GUI PNGs works 100% hands-free while connected.
 
+---
+
+## 6. Video 03 Pass 3 — Eliminating Background Lag, Announcer VO & Fake UI Clutter
+
+1. **Background Lag Fix (`<OffthreadVideo>` + `playbackRate: 1.0`, MANDATORY):**
+   - Never use HTML5 `<Video>` in Remotion compositions (`BackdropLayer.tsx` / `MinecraftGuiScene.tsx`) — Chromium seeks frame-by-frame during multi-thread rendering and stutters visibly. Always use `<OffthreadVideo>` so FFmpeg extracts exact frames deterministically.
+   - Keep `playbackRate: 1.0` on `60fps` source clips (exact `2:1` cadence in `30fps` timeline) and always verify `startFromSec + durationSec * playbackRate <= clipDuration` via `ffprobe`.
+2. **VoiceStudio VRAM & Voice Quality Rules (`omnivoice` + `"GenZ Creator"` Default):**
+   - Never stack generic radio-commercial `--instruct` (`"energetic, confident young American creator..."`) onto an existing VoiceStudio voice profile — `VoxCPM2` overrides the speaker identity with a cheesy announcer voice.
+   - On an `8 GB` GPU with Minecraft open (`~3.1 GB` VRAM used), `5 GB` `VoxCPM2` overflows into system RAM and stalls (`40s/it` -> timeout). Use `2.4 GB` `omnivoice` (`--engine-id omnivoice --speed 1.06`) with **`"GenZ Creator"`** (`id: 4dd1ff9f`) as the clean default (~2s synthesis), and run `voicestudio.exe stop` before `remotion render` to free RAM/VRAM.
+   - Add phonetic pronunciation rules in VoiceStudio (`cpvpnetwork.net`, `CPVP`, `Netherite`, `19132`, `FFA`, `PvP`, `SMP`, `ELO`, `DonutSMP`) and transcribe the **post-polish `.mp3`** (after FFmpeg `silenceremove`) with `voicestudio.exe transcribe --format verbose_json` before mapping normalized display words.
+3. **Strict `@itznightrider` Reference Graphics (Zero Fake CSS Overlays/Overlap):**
+   - Never add fake CSS `MinecraftChatToast` boxes, rounded borders/drop-shadows around `MinecraftGuiScene` chest frames (`cropWidth={1080}`, `showCursor={false}`), or static HUD-sliced screenshots (`v3-afk-pool.png`) on `9:16` ads.
+   - Keep ~75% clean moving gameplay + brief full-width real chest GUIs + single centered `WordCaptions` (`mode="reference-center"`). Position `TransparentLogoPop` high enough to clear centered captions (`top: 340, width: 500`), and pass `hideAfterSec` to `WordCaptions` right when `CleanCtaOverlay` appears (`showPrimaryAfterSec`) so centered domain text never collides with spoken words.
+
+---
+
+## 7. Google Drive Reference Insights (`2.mp4`–`5.mp4`) & Free Local Kokoro-82M TTS
+
+1. **In-Game Visual Stagecraft Beats CSS Overlays (`vault/27`):**
+   - Replace CSS popups/badges with physical Minecraft visual gags recorded cleanly in `1080×1920 @ 60fps` (`38–39 Mbps`): **3-block Iron/Diamond/Gold podiums**, **raining Emerald money/Diamonds/Splash Potions**, **5-Steve lineup** contrasts, and real close-ups of **server NPC / `PRESENT #7` holograms** (`CLICK To Connect`).
+2. **Top-Down Plaza Beat for Logo Pops & Clean 2-Line Blur CTA:**
+   - Pop the transparent **`CPVP NETWORK` End Crystal logo** on a dedicated `0.8–1.2s` **top-down birds-eye spawn shot** right at the `"CPVP Network"` mention, pausing centered captions briefly so zero text overlaps the logo.
+   - End with a smooth fast blur into crisp 2-line centered `IP: CPVPNETWORK.NET` / `PORT: 19132`, and cut with `0s` trailing silence (`20.17–22.50s` total, `avg 1.68–2.25s` per shot, `-17.0` to `-17.7 dB` mean).
+3. **1 Shoot -> 4+ Hook Angles (High-Leverage Clip Reuse):**
+   - `2.mp4`–`5.mp4` prove one shared pool of ~12–15 60fps clips yields completely distinct high-converting ads simply by swapping the opening hook angle (*Story* `"Assumed he dropped $50"` vs *Owner Joke* `"Forgot how to make money"` vs *Challenge* `"Bet you can't find every present"` vs *Contrarian* `"Have to try to stay broke"`).
+4. **Free Unlimited Creator TTS (`Kokoro-82M` `--engine kokoro`):**
+   - Installed locally in `C:\Users\loren\.cache\kokoro-onnx\` (Python 3.12 `uv` venv, `kokoro-v1.0.onnx` + `voices-v1.0.bin`, Apache-2.0 commercial-safe, <1s CPU/ONNX synthesis, zero VRAM conflict with Minecraft).
+   - Supports weighted voice blending via `scripts/kokoro-tts.py` (e.g., `am_michael:0.55,am_puck:0.45` for calm, conversational American creator delivery at `-16 dB` post-polish, matching the wry tone of `2.mp4`–`5.mp4`).
+
+---
+
+## 8. Continuous Server Learning, Live GUI Navigation & Gemini 3.8 TTS
+
+1. **Grow Server Knowledge Every Video (MANDATORY Loop):**
+   - Never treat server knowledge as static: after scouting, filming, or shipping any video, append newly verified `cpvpnetwork.net` commands, GUIs, seasonal events, economy loops, and capture quirks to **`vault/02b-Server-Encyclopedia.md`**, update `vault/10-Lessons-Learned.md`, and sync both `.agents/skills/*/SKILL.md` + `C:\Users\loren\.gemini\config\skills\*/SKILL.md`.
+2. **Verified `cpvpnetwork.net` Live Server & `mcpfabric` Quirks:**
+   - Core modes are DonutSMP-style **Shop Survival** + **`Arena Cpvp`** (timed resets); never invent unverified commands like `/warp ffa`, `/koth`, or `/queue`.
+   - Call `close_screen` before sending GUI commands if `get_screen` reports `screen: "chat"`.
+   - Paper/Bukkit chest GUIs (`SHOP` → `FARM (page 1)` → `BUYING Bamboo`, `/daily`, `/rtp`) can be navigated reliably via `container_transfer({ direction: "take", item: "minecraft:...", count: 1 })`.
+   - Staff accounts (`Itznightrider`) receive `[AC]` anti-cheat chat alerts — keep `showChat: false`, `showHotbar: false`, `showScoreboard: false` in Flashback exports and tight chest crops (`cropWidth={1080}`) in `MinecraftGuiScene`.
+3. **Gemini 3.8 Flash TTS (`--engine gemini`) & Custom Assets:**
+   - `--engine gemini` is wired into `scripts/generate-voice.mjs` (`gemini-3.8-flash-tts`, `v1beta` Interactions API, `.env` / `.env.local` gitignored).
+   - User-provided uncopyrighted music (`public/audio/bgm-infraction-rock.mp3`) and authentic Minecraft SFX (`public/sfx/mc-click.wav`, `public/sfx/mc-levelup.wav`) are ready at `48 kHz`.
+
+---
+
+## 9. Video 05 Feedback — Richer SFX, Scene Transitions & Full Live Action Loops
+
+1. **Richer SFX & Desktop Creator Asset Library (`C:\Users\loren\Desktop\Videos\`):**
+   - Always check `C:\Users\loren\Desktop\Videos\SFX\` (`Button_Plate Click`, `level-up`, `Minecraft Anvil`, `pop-sfx`, `Riser`, `typing-sound-effect`, `camera shutter`, `Vine Boom`, etc.), `Backround Music\`, `Animations\`, and item PNGs for sounds that elevate a video's beats — convert suitable SFX into `public/sfx/*.wav` (`48 kHz` stereo) and layer sound effects generously across UI opens/clicks, typing, pops, gear equips, and punchlines.
+2. **Intentional Scene-to-Scene Transitions (`beatPulse: false`, Zero Pulsating):**
+   - Avoid leaving every cut as a bare jump cut when the pacing benefits from flow: blend purposeful scene-to-scene transitions in `SceneTransition` (`whip`, `zoom-punch`, `flash` — strictly keeping `beatPulse: false` and `exitZoom: false`, zero pulsating) paired with synced `whoosh.wav`, `riser.wav`, or `camera shutter` SFX.
+3. **Act Out Full In-Game Mechanics Live (Action Loops > Static Screenshots):**
+   - When explaining a gameplay money loop (e.g., bamboo farming -> selling), capture real live gameplay on the user's account showing the **complete action end-to-end**: physically breaking the bamboo stalks, picking up the dropped items, opening `/sell` (or `/shop`), and actually selling them via `mcpfabric` + `60fps` Flashback export.
+4. **Hands-Free Video Factory Kit (AFK Recording, Menu Tooltip Hovers & Flashback Quicksave):**
+   - **`flashback.json` (`quicksave: true`):** Auto-saves `.zip` replays on disconnect with no prompt.
+   - **`scripts/obs-record.mjs` (OBS WebSocket `127.0.0.1:4455`):** Starts/stops `60fps` live screen recordings (`status`, `scene`, `start`, `stop`, `clip --crop-vertical`) directly into `public/footage/`.
+   - **`scripts/mc-desktop-bridge.py` + `scripts/mc-mouse.mjs` (`127.0.0.1:17492`):** Scoped desktop mouse/key companion (only acts when `Minecraft*` is focused, `F9` panic-stop). Smoothly glides the real cursor over Vanilla Chest GUI slots (`hover-slot`) so OBS captures **authentic item tooltips/lore & hover animations**, plus opens Pause menu (`/disconnect`) so `mcpfabric` `click_widget("Disconnect")` saves Flashback replays hands-free.
+   - **One-Click Launcher:** Run `scripts/start-factory.ps1` alongside Prism Launcher (`CPVP-26.3-Fabric`) before stepping away.
+
+---
+
+## 10. Video 10 Upgrades — Vanilla Minecraft Foley, `9:16` Flashback Previews & Reference VFX
+
+1. **Authentic Minecraft Vanilla `.ogg` -> `.wav` Foley Pack & Punchier SFX Presence (User Standing Preference):**
+   - Extract real game sound objects directly from `%APPDATA%\PrismLauncher\assets\indexes\34.json` + `assets\objects\` via FFmpeg (`48 kHz` stereo WAV) into `public/sfx/`: `mc-totem.wav`, `mc-explode.wav`, `mc-orb.wav`, `mc-equip-netherite.wav`, `mc-glass.wav`.
+   - **Next-Video Rule (`Video 11+`):** Keep punchy transition & action SFX **noticeably louder** (`0.34–0.52` on key hits like pops, clicks, whooshes, crystal blasts, and totem pops) instead of turning SFX down to `0.18–0.22` for peak headroom. Protect `max_volume <= -1.5 dB` by ducking BGM (`0.12–0.14` base, `0.02` on impacts) and/or applying a transparent post-render FFmpeg soft-limiter (`alimiter=limit=-1.5dB:attack=2:release=40`) if transient peaks collide with VO.
+2. **True `9:16` `director_screenshot` & Clean HUD in OBS Captures:**
+   - Call `director_set_visuals({ values: { sizing: "CHANGE_ASPECT_RATIO", changeAspectRatio: "ASPECT_9_16", hideNametags: ["<player-uuid>"], overrideTimeOfDay: 1500, overrideWeatherMode: "CLEAR" } })` so `director_screenshot` previews exact `9:16` unstretched framing and hides only the actor's own nametag while keeping server NPC holograms visible.
+   - Maximize the windowed Minecraft client (`1920x1009` on `guiScale: 3`, keeping `fullscreen: false` intact), wait `2.4s` after `mcpfabric` chat commands before `obs.call("StartRecord")`, pass **`containerRows`** (not `rows`) when calling `/hover_slot` HTTP endpoints directly, and wait `500–600ms` after `StopRecord` before FFmpeg transcoding (`moov` atom flush).
+3. **Reference-Matched VFX (`src/components/ReferenceVfx.tsx`) & Root Duration Rule:**
+   - Pair `CenterLogoSmash` with `WordCaptions` `hideWindows` on the top-down Spawn beat so captions never collide with the logo, add `ImpactFlashOverlay` (`6f`) on End Crystal/Totem pops, and wrap the `drive-blur` CTA background in `RadialWarpBlurEntry` (`6f` `SmoothCrossWrapper` gives tight `1.79s` average cut cadence).
+   - Ensure `src/Root.tsx` sets `durationInFrames = Math.max(Math.round(sceneTotal * fps), meta.durationInFrames)` so a `15.9s` VO never truncates a `17.92s` visual CTA outro.
+

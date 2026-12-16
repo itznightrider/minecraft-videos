@@ -1,0 +1,16 @@
+{
+  "id": "Video10Ad",
+  "title": "I Joined This Server With $0 — CPVP Network",
+  "audioPath": "audio/video-10.mp3",
+  "timingsPath": "audio/video-10.timings.json",
+  "bgmPath": "audio/bgm-funk-breakbeat.mp3",
+  "fps": 60,
+  "targetDurationSec": 17.92,
+  "ctaStartSec": 15.92,
+  "logoWindow": {
+    "startSec": 4.72,
+    "endSec": 5.96
+  },
+  "ttsText": "I joined this Minecraft server with zero dollars, and got rich in sixty seconds. On CPVP Network, right click any free kit to lock your custom loadout, slice bamboo to auto-fill the highest player buy order in slash sell, then pop totems in ranked Crystal Duels. Join free right now.",
+  "captionDisplayText": "I joined this Minecraft server with $0, and got rich in 60 seconds. On CPVP Network, right-click any free /kit to lock your custom loadout, slice bamboo to auto-fill the highest player buy /order in /sell, then pop totems in ranked Crystal Duels. Join free right now."
+}

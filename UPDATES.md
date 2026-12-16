@@ -1,6 +1,6 @@
 # AI Updates & Selective Sync Log
 
-**Latest Update ID:** `2026-12-08-v4`
+**Latest Update ID:** `2026-12-16-v5`
 
 > **For any AI agent (Antigravity, Claude Code, Cursor, Codex) starting on another machine (e.g. your laptop):**
 > Run `-Check` first to see what changed without touching local files, then run `sync-updates.ps1` to pull **only important repo updates** (skills, Obsidian vault, AI rules, scripts, Remotion `src/`, `public/fonts/`, `package*.json`) while leaving your local `public/footage/`, `public/audio/`, `out/`, and `mods-26.3/` completely untouched!
@@ -15,6 +15,25 @@ powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1
 # 3. Pull ONLY skills + Obsidian vault + AI rules (zero code edits)
 powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1 -SkillsAndVaultOnly
 ```
+
+---
+
+## [2026-12-16-v5] Video 03–10 Pipeline, Gemini 4 Live Audio, OBS/Mouse Kit, ReferenceVfx & Full Onboarding Sync
+
+### Key New Capabilities & Learnings
+1. **Gemini 4 Live Voice & Breath-Preserving Mastering (`scripts/generate-voice.mjs`):**
+   - Default voice engine switched to `--engine gemini-live` (Gemini 4 Live native WebSocket audio, presets `Charon`/`Fenrir`/`Puck`/`Aoede`) with `GEMINI_API_KEY` from `.env` (`.env.example` template added), plus `gemini-tts` & Edge TTS fallbacks.
+   - Switched to clean breath-preserving mastering (`highpass=f=80`, `dynaudnorm`, `alimiter`) + Whisper word-timestamp alignment.
+2. **Live GUI Capture & Windows Desktop Mouse Bridge (`scripts/start-factory.ps1`, `mc-desktop-bridge.py`, `mc-mouse.mjs`, `obs-record.mjs`):**
+   - Automated real in-game GUI recording via OBS WebSocket v5 (`4455`, scene `record`, source `Minecraft`) + HTTP desktop mouse bridge (`127.0.0.1:8787`) with `containerRows` slot math and `2.4s` post-close fade timing for real hover tooltips, right-click kit layout editing, and `/sell` order execution.
+3. **60fps Reference VFX, Transitions & Loud SFX Mix (`src/components/`, `vault/10-Lessons-Learned.md`):**
+   - Upgraded compositions (`Video03Ad`–`Video10Ad`) to `1080×1920 @ 60fps` with `ReferenceVfx.tsx` (`RtpFlash`, `CommandPopup`), `SmoothTransition.tsx` (`whip`, `zoom-punch`, `flash`, `crossfade`), and Flashback `CHANGE_ASPECT_RATIO` / `ASPECT_9_16` camera sweeps.
+   - Added `scripts/extract-mc-sfx.mjs` (extracts vanilla totem/explode/orb/netherite/glass sounds to `public/sfx/`) and standardized punchy SFX volumes (`0.34–0.52`) over lower BGM (`0.12–0.15`) for Videos 11+.
+4. **One-Command Onboarding & Synced AI Knowledge:**
+   - Synced `.agents/skills/*`, `vault/` (Videos 03–10 docs & scripts), `.gitignore` (`scratch/`, `scripts/__pycache__/`), `.env.example`, upgraded `scripts/setup.ps1` (`-SkipObs`, OBS Studio & Python 3 checks, full skill mirroring, `extract-mc-sfx.mjs`), `README.md`, `AGENTS.md`, `GEMINI.md`, and `CLAUDE.md`.
+
+### Selective Sync Action (For Any Machine / Laptop Running `sync-updates.ps1`)
+- Run `powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1` to pull updated `src/`, `scripts/`, `vault/`, `.agents/skills/`, `.env.example`, and AI onboarding docs while keeping local footage, audio, `.env`, and renders intact.
 
 ---
 

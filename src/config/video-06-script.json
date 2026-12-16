@@ -1,0 +1,20 @@
+{
+  "id": "Video06Ad",
+  "slug": "video-06",
+  "audioPath": "audio/video-06.mp3",
+  "timingsPath": "audio/video-06.timings.json",
+  "bgmPath": "audio/bgm-gossip-talk.mp3",
+  "targetDurationSec": 20.0,
+  "ttsText": "Stop mining caves on Day One. Get rich fast on C-P-V-P Network with zero fighting. Open slash kit, click starter kit, and grab free gear. Click the R-T-P globe at spawn, pick Overworld, then slice a bamboo farm with your sword. Drop it in slash sell to stack cash for full Netherite and Crystal P-V-P. I-P and port on screen.",
+  "captionDisplayText": "Stop mining caves on Day 1. Get rich fast on CPVP Network with zero fighting. Open /kit, click starter kit, and grab free gear. Click the RTP globe at spawn, pick Overworld, then slice a bamboo farm with your sword. Drop it in /sell to stack cash for full Netherite and Crystal PvP. IP and port on screen.",
+  "displayWords": [
+    "Stop", "mining", "caves", "on", "Day", "1.",
+    "Get", "rich", "fast", "on", "CPVP", "Network", "with", "zero", "fighting.",
+    "Open", "/kit,", "click", "starter", "kit,", "and", "grab", "free", "gear.",
+    "Click", "the", "RTP", "globe", "at", "spawn,", "pick", "Overworld,",
+    "then", "slice", "a", "bamboo", "farm", "with", "your", "sword.",
+    "Drop", "it", "in", "/sell", "to", "stack", "cash",
+    "for", "full", "Netherite", "and", "Crystal", "PvP.",
+    "IP", "and", "port", "on", "screen."
+  ]
+}

@@ -16,8 +16,10 @@
     "render:custom": "remotion render CustomScriptAd out/cpvp-custom.mp4 --gl=angle"
   },
   "dependencies": {
+    "@google/genai": "^3.9.0",
     "@remotion/cli": "^4.0.242",
     "msedge-tts": "^2.1.1",
+    "obs-websocket-js": "^5.0.8",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "remotion": "^4.0.242"

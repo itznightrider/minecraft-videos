@@ -3,7 +3,7 @@ import {
   AbsoluteFill,
   Easing,
   Img,
-  Video,
+  OffthreadVideo,
   interpolate,
   staticFile,
   useCurrentFrame,
@@ -16,22 +16,36 @@ interface MinecraftGuiSceneProps {
   guiImage: string;
   backdropVideo?: string;
   backdropStartSec?: number;
+  backdropFlipX?: boolean;
   cursorMotion?: "hover-shop" | "click-kit";
+  cursorTarget?: { x: number; y: number; fromX?: number; fromY?: number; click?: boolean };
+  showCursor?: boolean;
   zoomFrom?: number;
   zoomTo?: number;
+  imgWidth?: number;
+  imgHeight?: number;
+  cropWidth?: number;
+  cropHeight?: number;
 }
 
 /**
- * Frames a real 1920x1009 Minecraft chest GUI screenshot cleanly inside 1080x1920
- * over darkened live gameplay (matching @itznightrider TikTok references) with subtle zoom & cursor motion.
+ * Frames a real Minecraft chest GUI screenshot cleanly inside 1080x1920
+ * over darkened live gameplay (matching @itznightrider TikTok references) with subtle zoom.
  */
 export const MinecraftGuiScene: React.FC<MinecraftGuiSceneProps> = ({
   guiImage,
   backdropVideo = "footage/v2-shot-3.mp4",
   backdropStartSec = 0.5,
+  backdropFlipX = false,
   cursorMotion = "hover-shop",
+  cursorTarget,
+  showCursor = false,
   zoomFrom = 1.0,
-  zoomTo = 1.05,
+  zoomTo = 1.04,
+  imgWidth = 2727,
+  imgHeight = 1433,
+  cropWidth = 1080,
+  cropHeight,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -42,17 +56,27 @@ export const MinecraftGuiScene: React.FC<MinecraftGuiSceneProps> = ({
     extrapolateRight: "clamp",
   });
 
-  // 1920x1009 GUI chest spans ~704px width; scaling to 2727x1433 maps the chest to ~1000px inside 1080px width
-  const imgWidth = 2727;
-  const imgHeight = 1433;
-
   // Cursor coordinates in 1080x1920 output space
   let cursorX = 540;
   let cursorY = 691;
   let clicking = false;
   let clickProgress = 0;
 
-  if (cursorMotion === "hover-shop") {
+  if (cursorTarget) {
+    const clickFrame = Math.max(10, durationInFrames - 8);
+    const endFrame = cursorTarget.click ? clickFrame : Math.max(10, durationInFrames - 6);
+    const t = interpolate(frame, [2, endFrame], [0, 1], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+      easing: Easing.out(Easing.cubic),
+    });
+    cursorX = interpolate(t, [0, 1], [cursorTarget.fromX ?? 700, cursorTarget.x]);
+    cursorY = interpolate(t, [0, 1], [cursorTarget.fromY ?? 830, cursorTarget.y]);
+    if (cursorTarget.click) {
+      clicking = frame >= clickFrame;
+      clickProgress = clicking ? Math.min(1, (frame - clickFrame) / 8) : 0;
+    }
+  } else if (cursorMotion === "hover-shop") {
     // Move gently from armor/bread area onto Totem of Undying (Gear Shop center slot)
     const t = interpolate(frame, [2, Math.max(10, durationInFrames - 8)], [0, 1], {
       extrapolateLeft: "clamp",
@@ -78,8 +102,13 @@ export const MinecraftGuiScene: React.FC<MinecraftGuiSceneProps> = ({
   return (
     <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#0B0810" }}>
       {/* Darkened live spawn backdrop filling top/bottom margins */}
-      <AbsoluteFill style={{ filter: "blur(3px) brightness(0.42)" }}>
-        <Video
+      <AbsoluteFill
+        style={{
+          filter: "blur(3px) brightness(0.42)",
+          transform: backdropFlipX ? "scaleX(-1)" : undefined,
+        }}
+      >
+        <OffthreadVideo
           src={staticFile(backdropVideo)}
           startFrom={Math.round(backdropStartSec * fps)}
           style={{ width: "100%", height: "100%", objectFit: "cover" }}
@@ -87,7 +116,7 @@ export const MinecraftGuiScene: React.FC<MinecraftGuiSceneProps> = ({
         />
       </AbsoluteFill>
 
-      {/* Cropped & centered authentic Minecraft GUI screenshot */}
+      {/* Cropped & centered authentic Minecraft GUI screenshot (no fake card border/shadow) */}
       <AbsoluteFill
         style={{
           justifyContent: "center",
@@ -98,13 +127,12 @@ export const MinecraftGuiScene: React.FC<MinecraftGuiSceneProps> = ({
       >
         <div
           style={{
-            width: 1080,
-            height: imgHeight,
+            width: cropWidth,
+            height: cropHeight ?? imgHeight,
             overflow: "hidden",
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
-            boxShadow: "0 24px 64px rgba(0,0,0,0.75)",
           }}
         >
           <Img
@@ -119,13 +147,15 @@ export const MinecraftGuiScene: React.FC<MinecraftGuiSceneProps> = ({
         </div>
       </AbsoluteFill>
 
-      <PixelCursor
-        x={cursorX}
-        y={cursorY}
-        clicking={clicking}
-        clickProgress={clickProgress}
-        rippleColor="#FFFFFF"
-      />
+      {showCursor ? (
+        <PixelCursor
+          x={cursorX}
+          y={cursorY}
+          clicking={clicking}
+          clickProgress={clickProgress}
+          rippleColor="#FFFFFF"
+        />
+      ) : null}
     </AbsoluteFill>
   );
 };

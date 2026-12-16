@@ -8,6 +8,8 @@ interface WordCaptionsProps {
   bottomOffsetPx?: number;
   uppercase?: boolean;
   mode?: "default" | "reference-center";
+  hideAfterSec?: number;
+  hideWindows?: Array<{ startSec: number; endSec: number }>;
 }
 
 function getWordColor(raw: string): string {
@@ -43,10 +45,19 @@ export const WordCaptions: React.FC<WordCaptionsProps> = ({
   bottomOffsetPx = 220,
   uppercase = true,
   mode = "default",
+  hideAfterSec,
+  hideWindows,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const currentSec = frame / fps;
+
+  if (hideAfterSec !== undefined && currentSec >= hideAfterSec) {
+    return null;
+  }
+  if (hideWindows?.some((w) => currentSec >= w.startSec && currentSec < w.endSec)) {
+    return null;
+  }
 
   const activeIdx = words.findIndex(
     (w, i) =>

@@ -2,9 +2,34 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { GoogleGenAI, Modality } from "@google/genai";
 import { MsEdgeTTS, OUTPUT_FORMAT } from "msedge-tts";
 
 const rootDir = path.resolve(import.meta.dirname, "..");
+
+function loadDotEnv() {
+  for (const filename of [".env", ".env.local"]) {
+    const filePath = path.join(rootDir, filename);
+    if (!fs.existsSync(filePath)) continue;
+    const raw = fs.readFileSync(filePath, "utf8");
+    for (const line of raw.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith("#")) continue;
+      const eq = trimmed.indexOf("=");
+      if (eq === -1) continue;
+      const key = trimmed.slice(0, eq).trim();
+      let val = trimmed.slice(eq + 1).trim();
+      if ((val.startsWith("\"") && val.endsWith("\"")) || (val.startsWith("'") && val.endsWith("'"))) {
+        val = val.slice(1, -1);
+      }
+      if (!process.env[key] && val) {
+        process.env[key] = val;
+      }
+    }
+  }
+}
+
+loadDotEnv();
 
 function parseArgs(argv) {
   const args = {
@@ -17,6 +42,10 @@ function parseArgs(argv) {
     profileId: "",
     language: "English",
     speed: "1.0",
+    instruct: "",
+    seed: "",
+    engineId: "omnivoice",
+    raw: false,
     transcribeLanguage: "en",
   };
   for (let i = 0; i < argv.length; i++) {
@@ -27,15 +56,19 @@ function parseArgs(argv) {
     else if (key === "--out" && val !== undefined) { args.out = val; i++; }
     else if (key === "--voice" && val !== undefined) { args.voice = val; i++; }
     else if (key === "--engine" && val !== undefined) { args.engine = val; i++; }
+    else if (key === "--engine-id" && val !== undefined) { args.engineId = val; i++; }
     else if (key === "--rate" && val !== undefined) { args.rate = val; i++; }
     else if (key === "--pitch" && val !== undefined) { args.pitch = val; i++; }
     else if (key === "--profile" && val !== undefined) { args.profileId = val; i++; }
     else if (key === "--language" && val !== undefined) { args.language = val; i++; }
     else if (key === "--speed" && val !== undefined) { args.speed = val; i++; }
+    else if (key === "--instruct" && val !== undefined) { args.instruct = val; i++; }
+    else if (key === "--seed" && val !== undefined) { args.seed = val; i++; }
+    else if (key === "--raw") { args.raw = true; }
     else if (key === "--transcribe-language" && val !== undefined) { args.transcribeLanguage = val; i++; }
   }
   if (!args.text) {
-    console.error("Usage: node scripts/generate-voice.mjs --text \"...\" --out public/audio/my-ad [--voice nightrider] [--engine auto|voicestudio|edge] [--language English] [--speed 1.06]");
+    console.error("Usage: node scripts/generate-voice.mjs --text \"...\" --out public/audio/my-ad [--voice \"Puck\"] [--engine auto|gemini-live|gemini|kokoro|voicestudio|edge] [--engine-id omnivoice] [--language English] [--speed 1.08] [--instruct \"...\"] [--seed 42] [--raw]");
     process.exit(1);
   }
   return args;
@@ -66,6 +99,63 @@ function resolveTool(name) {
     }
   }
   return null;
+}
+
+function resolveKokoroPython() {
+  const kokoroPy = path.join(os.homedir(), ".cache", "kokoro-onnx", ".venv", "Scripts", "python.exe");
+  return fs.existsSync(kokoroPy) ? kokoroPy : null;
+}
+
+function writePcm24kMonoWav(pcmBuffer, outPath) {
+  const numChannels = 1;
+  const sampleRate = 24000;
+  const bitsPerSample = 16;
+  const byteRate = (sampleRate * numChannels * bitsPerSample) / 8;
+  const blockAlign = (numChannels * bitsPerSample) / 8;
+  const header = Buffer.alloc(44);
+  header.write("RIFF", 0);
+  header.writeUInt32LE(36 + pcmBuffer.length, 4);
+  header.write("WAVE", 8);
+  header.write("fmt ", 12);
+  header.writeUInt32LE(16, 16);
+  header.writeUInt16LE(1, 20);
+  header.writeUInt16LE(numChannels, 22);
+  header.writeUInt32LE(sampleRate, 24);
+  header.writeUInt32LE(byteRate, 28);
+  header.writeUInt16LE(blockAlign, 32);
+  header.writeUInt16LE(bitsPerSample, 34);
+  header.write("data", 36);
+  header.writeUInt32LE(pcmBuffer.length, 40);
+  fs.writeFileSync(outPath, Buffer.concat([header, pcmBuffer]));
+}
+
+function polishWavToMp3(ffmpeg, wavPath, mp3Path, raw, gentle = false, speed = 1.0) {
+  const numericSpeed = Number.parseFloat(String(speed || "1.0"));
+  const tempoPrefix =
+    Number.isFinite(numericSpeed) && Math.abs(numericSpeed - 1.0) >= 0.02 && numericSpeed >= 0.5 && numericSpeed <= 2.0
+      ? `atempo=${numericSpeed.toFixed(3)},`
+      : "";
+  let audioFilter;
+  if (raw) {
+    audioFilter = `${tempoPrefix}loudnorm=I=-16.0:TP=-2.0:LRA=6`;
+  } else if (gentle) {
+    audioFilter =
+      `highpass=f=65,${tempoPrefix}silenceremove=start_periods=1:start_silence=0.04:start_threshold=-42dB,areverse,silenceremove=start_periods=1:start_silence=0.06:start_threshold=-42dB,areverse,loudnorm=I=-16.0:TP=-1.5:LRA=8`;
+  } else {
+    audioFilter =
+      `highpass=f=80,${tempoPrefix}equalizer=f=3200:t=q:w=1.2:g=2.5,treble=g=1.5:f=9000,acompressor=threshold=-20dB:ratio=3:attack=5:release=60,silenceremove=start_periods=1:start_silence=0.05:start_threshold=-45dB:stop_periods=-1:stop_duration=0.22:stop_threshold=-45dB,loudnorm=I=-16.0:TP=-2.0:LRA=6`;
+  }
+  execFileSync(
+    ffmpeg,
+    [
+      "-y", "-i", wavPath,
+      "-af", audioFilter,
+      "-ar", "48000",
+      "-c:a", "libmp3lame", "-b:a", "256k",
+      mp3Path,
+    ],
+    { stdio: "pipe" }
+  );
 }
 
 function resolveVoiceStudioCli() {
@@ -156,39 +246,42 @@ async function generateWithVoiceStudioCli(cliPath, args, outBase) {
   const wavPath = `${outBase}.wav`;
   const transcribePath = `${outBase}.transcribe.json`;
   const mp3Path = `${outBase}.mp3`;
-  const voiceName = args.profileId || args.voice || "The Neighbor";
+  const voiceName = args.profileId || args.voice || "GenZ Creator";
 
-  console.log(`VoiceStudio CLI (${voiceName}, lang=${args.language}, speed=${args.speed}) -> synthesizing...`);
+  const buildSpeakArgs = (voiceArg, useEngineId = true) => {
+    const speakArgs = [
+      "speak",
+      "--voice", voiceArg,
+      "--language", args.language || "English",
+      "--speed", String(args.speed || "1.0"),
+      "-o", wavPath,
+      "--overwrite",
+    ];
+    if (useEngineId && args.engineId && args.engineId !== "auto") speakArgs.push("--engine", args.engineId);
+    if (args.instruct) speakArgs.push("--instruct", args.instruct);
+    if (args.seed !== "") speakArgs.push("--seed", String(args.seed));
+    speakArgs.push(args.text);
+    return speakArgs;
+  };
+
+  console.log(`VoiceStudio CLI (${voiceName}, lang=${args.language}, speed=${args.speed}${args.engineId ? `, engine=${args.engineId}` : ""}) -> synthesizing...`);
   try {
-    execFileSync(
-      cliPath,
-      [
-        "speak",
-        "--voice", voiceName,
-        "--language", args.language || "English",
-        "--speed", String(args.speed || "1.0"),
-        "-o", wavPath,
-        "--overwrite",
-        args.text,
-      ],
-      { stdio: "inherit" }
-    );
+    execFileSync(cliPath, buildSpeakArgs(voiceName, true), { stdio: "inherit" });
   } catch (err) {
-    if (voiceName === "The Neighbor") {
+    if (args.engineId && args.engineId !== "auto") {
+      console.warn(`Engine "${args.engineId}" failed (${err.message}); retrying with VoiceStudio active default engine...`);
+      try {
+        execFileSync(cliPath, buildSpeakArgs(voiceName, false), { stdio: "inherit" });
+      } catch (err2) {
+        if (voiceName === "The Neighbor") {
+          execFileSync(cliPath, buildSpeakArgs("fba1e89e", false), { stdio: "inherit" });
+        } else {
+          throw err2;
+        }
+      }
+    } else if (voiceName === "The Neighbor") {
       console.warn(`Voice "The Neighbor" failed (${err.message}); retrying with id fba1e89e...`);
-      execFileSync(
-        cliPath,
-        [
-          "speak",
-          "--voice", "fba1e89e",
-          "--language", args.language || "English",
-          "--speed", String(args.speed || "1.0"),
-          "-o", wavPath,
-          "--overwrite",
-          args.text,
-        ],
-        { stdio: "inherit" }
-      );
+      execFileSync(cliPath, buildSpeakArgs("fba1e89e", true), { stdio: "inherit" });
     } else {
       throw err;
     }
@@ -213,16 +306,7 @@ async function generateWithVoiceStudioCli(cliPath, args, outBase) {
 
   const ffmpeg = resolveTool("ffmpeg");
   if (ffmpeg) {
-    execFileSync(
-      ffmpeg,
-      [
-        "-y", "-i", wavPath,
-        "-af", "loudnorm=I=-16.0:TP=-2.0:LRA=6",
-        "-c:a", "libmp3lame", "-b:a", "192k",
-        mp3Path,
-      ],
-      { stdio: "pipe" }
-    );
+    polishWavToMp3(ffmpeg, wavPath, mp3Path, args.raw, true, args.speed);
   }
 
   const durationSec =
@@ -394,13 +478,308 @@ async function generateWithEdge(args, outBase) {
   }
 }
 
+async function generateWithGemini(args, outBase) {
+  const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
+  if (!apiKey) {
+    throw new Error("GEMINI_API_KEY not found in environment or .env. Get a free key at https://aistudio.google.com/apikey");
+  }
+  const client = new GoogleGenAI({ apiKey, httpOptions: { apiVersion: "v1beta" } });
+  const wavPath = `${outBase}.wav`;
+  const mp3Path = `${outBase}.mp3`;
+  const voiceName = args.voice || "Puck";
+  const style =
+    args.instruct ||
+    "fast, confident, conversational young American Minecraft creator giving a sharp starter tip to a friend; natural pacing, zero radio-commercial hype";
+
+  console.log(`Gemini 3.8 Flash TTS (${voiceName}) -> synthesizing...`);
+  const interaction = await client.interactions.create({
+    model: "gemini-3.8-flash-tts",
+    input: [
+      {
+        type: "user_input",
+        content: [
+          {
+            type: "text",
+            text: args.text,
+            annotations: [{ type: "speech_metadata", style }],
+          },
+        ],
+      },
+    ],
+    response_format: { type: "audio" },
+    generation_config: {
+      speech_config: [{ voice: voiceName }],
+    },
+  });
+
+  if (!interaction.output_audio?.data) {
+    throw new Error("Gemini TTS response contained no output_audio.data");
+  }
+  fs.writeFileSync(wavPath, Buffer.from(interaction.output_audio.data, "base64"));
+
+  const ffmpeg = resolveTool("ffmpeg");
+  if (ffmpeg) {
+    polishWavToMp3(ffmpeg, wavPath, mp3Path, args.raw, true, args.speed);
+  }
+
+  const finalPath = ffmpeg ? mp3Path : wavPath;
+  const durationSec =
+    getAudioDurationSec(finalPath) ||
+    getAudioDurationSec(wavPath) ||
+    Math.max(2, args.text.split(/\s+/).length * 0.36);
+
+  return {
+    engine: "gemini-3.8-flash-tts",
+    voice: voiceName,
+    audioFile: path.basename(finalPath),
+    durationSec: Number(durationSec.toFixed(3)),
+    words: estimateWordTimings(args.text, durationSec),
+  };
+}
+
+async function generateWithGeminiLive(args, outBase) {
+  const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
+  if (!apiKey) {
+    throw new Error("GEMINI_API_KEY not found in environment or .env. Get a free key at https://aistudio.google.com/apikey");
+  }
+  const client = new GoogleGenAI({ apiKey, httpOptions: { apiVersion: "v1beta" } });
+  const wavPath = `${outBase}.wav`;
+  const mp3Path = `${outBase}.mp3`;
+  const voiceName = args.voice || "Puck";
+  const langLower = String(args.language || "English").toLowerCase();
+  const languageCode = langLower.startsWith("de")
+    ? "de-DE"
+    : langLower.includes("-")
+    ? args.language
+    : "en-US";
+  const targetLangName = languageCode.startsWith("de") ? "German" : "English";
+  const systemText = [
+    `LANGUAGE LOCK: Speak strictly in ${targetLangName} (${languageCode}). Never switch languages.`,
+    "You are a natural, genuinely human creator recording a short-form voiceover.",
+    "Speak with authentic human rhythm, relaxed conversational tone, and natural vocal warmth—never robotic or scripted-sounding.",
+    "CRITICAL: Read ONLY the exact script text the user sends, word for word, starting immediately on the first word.",
+    "Do NOT translate, paraphrase, add greetings, or add commentary before or after the script.",
+    args.instruct ? `Delivery style guidance: ${args.instruct}` : "",
+  ].filter(Boolean).join(" ");
+
+  const config = {
+    responseModalities: [Modality.AUDIO],
+    systemInstruction: { parts: [{ text: systemText }] },
+    outputAudioTranscription: {},
+    speechConfig: {
+      languageCode,
+      voiceConfig: {
+        prebuiltVoiceConfig: { voiceName },
+      },
+    },
+  };
+
+  console.log(`Gemini 4 Live (gemini-4-live, voice=${voiceName}, lang=${languageCode}) -> streaming native audio...`);
+  const audioChunks = [];
+  let spokenTranscript = "";
+  let doneResolve;
+  let doneReject;
+  let drainTimer = null;
+  let safetyTimer = null;
+
+  const donePromise = new Promise((resolve, reject) => {
+    doneResolve = resolve;
+    doneReject = reject;
+  });
+
+  const finishSoon = (delayMs = 200) => {
+    if (drainTimer) return;
+    drainTimer = setTimeout(() => doneResolve(), delayMs);
+  };
+
+  safetyTimer = setTimeout(() => {
+    if (audioChunks.length > 0) {
+      doneResolve();
+    } else {
+      doneReject(new Error("Timed out waiting for Gemini 4 Live audio chunks (35s)"));
+    }
+  }, 35000);
+
+  const session = await client.live.connect({
+    model: "gemini-4-live",
+    config,
+    callbacks: {
+      onmessage: (msg) => {
+        const sc = msg?.serverContent;
+        if (!sc) return;
+        if (sc.modelTurn?.parts) {
+          for (const part of sc.modelTurn.parts) {
+            if (part?.inlineData?.data) {
+              audioChunks.push(Buffer.from(part.inlineData.data, "base64"));
+            }
+          }
+        }
+        if (sc.outputTranscription?.text) {
+          spokenTranscript += sc.outputTranscription.text;
+        }
+        if (sc.turnComplete === true) {
+          finishSoon(150);
+        } else if (sc.generationComplete === true) {
+          finishSoon(400);
+        }
+      },
+      onerror: (err) => {
+        doneReject(err instanceof Error ? err : new Error(String(err?.message || err)));
+      },
+      onclose: (ev) => {
+        if (audioChunks.length > 0) {
+          finishSoon(50);
+        } else {
+          doneReject(new Error(`Gemini 4 Live WebSocket closed before audio (${ev?.code || ""} ${ev?.reason || ""})`));
+        }
+      },
+    },
+  });
+
+  try {
+    session.sendClientContent({
+      turns: [
+        {
+          role: "user",
+          parts: [
+            {
+              text: `Read this exact script out loud naturally, word for word, starting immediately with zero preamble or extra words:\n\n${args.text}`,
+            },
+          ],
+        },
+      ],
+      turnComplete: true,
+    });
+    await donePromise;
+  } finally {
+    if (drainTimer) clearTimeout(drainTimer);
+    if (safetyTimer) clearTimeout(safetyTimer);
+    try {
+      session.close();
+    } catch {
+      // ignore close errors
+    }
+  }
+
+  const pcmBuffer = Buffer.concat(audioChunks);
+  if (pcmBuffer.length === 0) {
+    throw new Error("Gemini 4 Live returned zero audio bytes");
+  }
+  writePcm24kMonoWav(pcmBuffer, wavPath);
+
+  const ffmpeg = resolveTool("ffmpeg");
+  if (ffmpeg) {
+    polishWavToMp3(ffmpeg, wavPath, mp3Path, args.raw, true, args.speed);
+  }
+
+  const finalPath = ffmpeg ? mp3Path : wavPath;
+  const durationSec =
+    getAudioDurationSec(finalPath) ||
+    getAudioDurationSec(wavPath) ||
+    Math.max(2, pcmBuffer.length / (24000 * 2));
+
+  const transcriptClean = spokenTranscript.trim();
+  if (transcriptClean) {
+    console.log(`Live transcript: ${transcriptClean}`);
+  }
+
+  let words = [];
+  const transcribePath = `${outBase}.transcribe.json`;
+  const cliPath = resolveVoiceStudioCli();
+  if (cliPath && (await isVoiceStudioAlive())) {
+    try {
+      execFileSync(
+        cliPath,
+        [
+          "transcribe",
+          "--format", "verbose_json",
+          "--language", args.transcribeLanguage || "en",
+          "--overwrite",
+          "-o", transcribePath,
+          finalPath,
+        ],
+        { stdio: "inherit", timeout: 45000 }
+      );
+      if (fs.existsSync(transcribePath)) {
+        const parsed = JSON.parse(fs.readFileSync(transcribePath, "utf8"));
+        words = extractWordsFromVerboseJson(parsed);
+      }
+    } catch (err) {
+      console.warn(`VoiceStudio transcribe failed (${err.message}); using weighted word timings fallback.`);
+    }
+  }
+  if (words.length === 0) {
+    words = estimateWordTimings(args.text, durationSec);
+  }
+
+  return {
+    engine: "gemini-4-live",
+    voice: voiceName,
+    spokenTranscript: transcriptClean || undefined,
+    audioFile: path.basename(finalPath),
+    durationSec: Number(durationSec.toFixed(3)),
+    words,
+  };
+}
+
+async function generateWithKokoro(args, outBase) {
+  const kokoroPython = resolveKokoroPython();
+  if (!kokoroPython) {
+    throw new Error("Kokoro Python venv not found at ~/.cache/kokoro-onnx/.venv/Scripts/python.exe");
+  }
+  const wavPath = `${outBase}.wav`;
+  const mp3Path = `${outBase}.mp3`;
+  const voiceName = args.voice || "am_michael";
+  const lang = args.language?.toLowerCase().startsWith("en")
+    ? "en-us"
+    : (args.language || "en-us");
+
+  execFileSync(
+    kokoroPython,
+    [
+      path.join(rootDir, "scripts", "kokoro-tts.py"),
+      "--text", args.text,
+      "--out", wavPath,
+      "--voice", voiceName,
+      "--speed", String(args.speed || "1.08"),
+      "--lang", lang,
+    ],
+    { stdio: "inherit" }
+  );
+
+  const ffmpeg = resolveTool("ffmpeg");
+  if (ffmpeg) {
+    polishWavToMp3(ffmpeg, wavPath, mp3Path, args.raw, true, args.speed);
+  }
+
+  const finalPath = ffmpeg ? mp3Path : wavPath;
+  const durationSec =
+    getAudioDurationSec(finalPath) ||
+    getAudioDurationSec(wavPath) ||
+    Math.max(2, args.text.split(/\s+/).length * 0.36);
+
+  return {
+    engine: "kokoro-onnx",
+    voice: voiceName,
+    audioFile: path.basename(finalPath),
+    durationSec: Number(durationSec.toFixed(3)),
+    words: estimateWordTimings(args.text, durationSec),
+  };
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const outBase = path.resolve(rootDir, args.out.replace(/\.(mp3|wav|json)$/i, ""));
   fs.mkdirSync(path.dirname(outBase), { recursive: true });
 
   let result;
-  if (args.engine === "voicestudio") {
+  if (args.engine === "gemini-live") {
+    result = await generateWithGeminiLive(args, outBase);
+  } else if (args.engine === "gemini") {
+    result = await generateWithGemini(args, outBase);
+  } else if (args.engine === "kokoro") {
+    result = await generateWithKokoro(args, outBase);
+  } else if (args.engine === "voicestudio") {
     result = await generateWithVoiceStudio(args, outBase);
   } else if (args.engine === "edge") {
     result = await generateWithEdge(args, outBase);

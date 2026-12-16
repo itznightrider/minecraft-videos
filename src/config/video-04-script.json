@@ -1,0 +1,20 @@
+{
+  "id": "Video04Ad",
+  "slug": "video-04",
+  "audioPath": "audio/video-04.mp3",
+  "timingsPath": "audio/video-04.timings.json",
+  "bgmPath": "audio/bgm-upbeat.mp3",
+  "targetDurationSec": 20.5,
+  "ttsText": "I finally found Minecraft's most family friendly server. It's called C-P-V-P Network. Everyone gets cozy snow builds, free Netherite kits, and super welcoming players who love sharing totally harmless fireworks and giving you free trips back to spawn. Plus it runs on both Java and Bedrock, so the whole family can get blown up together. Join with the I-P and port on screen.",
+  "captionDisplayText": "I finally found Minecraft's most family friendly server. It's called CPVP Network. Everyone gets cozy snow builds, free Netherite kits, and super welcoming players who love sharing totally harmless fireworks and giving you free trips back to spawn. Plus it runs on both Java and Bedrock, so the whole family can get blown up together. Join with the IP and port on screen.",
+  "displayWords": [
+    "I", "finally", "found", "Minecraft's", "most", "family", "friendly", "server.",
+    "It's", "called", "CPVP", "Network.",
+    "Everyone", "gets", "cozy", "snow", "builds,",
+    "free", "Netherite", "kits,",
+    "and", "super", "welcoming", "players", "who", "love", "sharing", "totally", "harmless", "fireworks", "and", "giving", "you", "free", "trips", "back", "to", "spawn.",
+    "Plus", "it", "runs", "on", "both", "Java", "and", "Bedrock,",
+    "so", "the", "whole", "family", "can", "get", "blown", "up", "together.",
+    "Join", "with", "the", "IP", "and", "port", "on", "screen."
+  ]
+}

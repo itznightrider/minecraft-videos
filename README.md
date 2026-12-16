@@ -1,50 +1,82 @@
-# Minecraft Videos — Automated Server Ad Factory
+# CPVP Network Video Factory (`cpvpnetwork.net`, Port `19132`)
 
-Automated short-form Minecraft advertising video pipeline built for **CPVP Network** (`cpvpnetwork.net`, Bedrock port `19132`, `discord.gg/cpvpnetwork`) — and structured so a friend + any AI assistant (Antigravity, Claude Code, Cursor, Codex) can clone it, spin up a 5-agent swarm (`researcher → scripter → filmer → editor → reviewer`), and produce viral vertical 9:16 TikTok/Shorts/Reels ads.
+Automated pipeline to script, film (Flashback 3D B-roll + live OBS GUI/mouse capture), voice (`gemini-4-live`), composite (Remotion `1080×1920 @ 60fps`), and verify vertical Minecraft TikTok / YouTube Shorts ads for **CPVP Network** (`cpvpnetwork.net:19132`, Java + Bedrock).
 
-## What's Inside
-- **Remotion Video Factory (`src/`)**: 1080×1920 30fps vertical templates (`Video02Ad`, `Video01Ad`, `HowToJoinAd`, `TierListAd`, `ProgressionAd`, and JSON-driven `CustomScriptAd`) with locally bundled `Montserrat` captions (`public/fonts/`), authentic Minecraft GUI framing (`MinecraftGuiScene`), clean minimal CTAs (`CleanCtaOverlay`), animated server-join UI, ELO/money counters, and End-Crystal branding.
-- **Reuse-First Footage Catalog (`scripts/catalog-footage.mjs`)**: Scans `public/footage/` via `ffprobe` into `public/footage/catalog.json` with dimensions, durations, `canFlipX`, and reuse tags so agents remix existing clips before filming new ones.
-- **Quantitative Video Analyzer (`scripts/analyze-video.mjs`)**: Runs FFmpeg/FFprobe audits on any MP4 (`npm.cmd run analyze -- out/<file>.mp4`) checking `9:16` framing, loudness (`-16` to `-17 dB` mean), scene-cut pacing, longest unbroken gap, and trailing silence.
-- **Voiceover, BGM & SFX Generators (`scripts/`)**:
-  - `scripts/generate-voice.mjs`: Auto-uses local **VoiceStudio CLI** (`voicestudio.exe`, defaulting to `"The Neighbor"` + `faster-whisper` word timestamps) or HTTP (`127.0.0.1:3900`), falling back to free `msedge-tts`.
-  - `scripts/generate-bgm.mjs`: Synthesizes 3 mood-matched BGM tracks (`--mood hype` `128 BPM`, `--mood upbeat` `122 BPM`, `--mood chill` `104 BPM`, or `--all`).
-  - `scripts/generate-sfx.mjs`: Synthesizes impact, riser, bassdrop, UI click, key typing, whoosh, pop, and chime SFX using FFmpeg.
-- **Selective AI Update Sync (`UPDATES.md`, `scripts/sync-updates.ps1`)**: Lets any AI check what changed (`-Check`) and pull **only important files** (skills, Obsidian vault, rules, scripts, `src/`, `public/fonts/`) without touching local footage, audio, or renders.
-- **One-Command Setup (`scripts/setup.ps1`)**: Installs FFmpeg + Prism Launcher, downloads the Minecraft 26.3 Fabric mod stack (`fabric-api`, `flashback`, `sodium`, `iris`, `flashback-director-mcp`, `mcpfabric`), installs npm packages + global `mcpfabric-mcp-server`, generates SFX + BGM, syncs global skills, and prints your exact MCP config.
-- **AI Skills & Onboarding (`UPDATES.md`, `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `.agents/skills/minecraft-creator/SKILL.md`, `.agents/skills/cpvp-ad-factory/SKILL.md`)**: Teaches any AI agent viral Shorts/TikTok psychology, editing craft, footage reuse, `@itznightrider` reference styling, VoiceStudio `"The Neighbor"` workflow, and the 5-agent swarm SOP immediately.
-- **Obsidian Vault (`vault/`)**: Open `vault/` in Obsidian for empirical benchmarks, creator case studies, anti-ad copywriting & mood guides (`13`–`23`), hooks, Flashback camera recipes, Video 01 (`53.0/60`) & Video 02 (`56.5/60`) blueprints/reviews, footage reuse library, and [10-Lessons-Learned.md](vault/10-Lessons-Learned.md).
+If you just cloned this repo, tell your AI assistant:
+> **"Read `README.md`, `AGENTS.md`, `UPDATES.md`, and `vault/10-Lessons-Learned.md`, then help me set up this repo and produce my first CPVP Network video."**
 
-## Quick Start & Selective Sync (Windows)
+---
+
+## Quick Start for New Users (Windows)
+
+### 1. Clone & Bootstrap Software
 ```powershell
-git clone <this-repo-url>
+git clone https://github.com/itznightrider/minecraft-videos.git
 cd minecraft-videos
 powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1
 ```
-Optional (include local VoiceStudio installer):
+`setup.ps1` automates:
+- `npm install` + Remotion `tsc` check
+- Installing **FFmpeg**, **Prism Launcher**, and **OBS Studio** (`-SkipObs` to skip OBS install)
+- Downloading the 6 Fabric 26.3 mods (`fabric-api`, `fabric-language-kotlin`, `flashback`, `flashback-director-mcp`, `mcpfabric`, `ferrite-core`) into `mods-26.3/`
+- Verifying Python 3 (needed for the Windows desktop mouse bridge)
+- Mirroring `.agents/skills/*` into `~/.gemini/config/skills/`
+- Generating synthetic SFX (`public/sfx/`), extracting vanilla Minecraft SFX (`scripts/extract-mc-sfx.mjs`), and generating BGM (`public/sfx/bgm-128bpm.wav`)
+
+### 2. Add Your API Key
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1 -IncludeVoiceStudio
+Copy-Item .env.example .env
+# Edit .env and set GEMINI_API_KEY=...
 ```
-Sync **only important updates** on an existing machine (e.g. your laptop):
+Used by `scripts/generate-voice.mjs --engine gemini-live` (Gemini 4 Live WebSocket voiceover) and `scripts/analyze-video.mjs` (Multimodal QA).
+
+### 3. Configure Prism Launcher + Minecraft 26.3
+1. Create a **Fabric 26.3** instance in Prism Launcher and copy the JARs from `mods-26.3/` into `<instance>/minecraft/mods/`.
+2. Launch Minecraft once so assets download, then run `node scripts/extract-mc-sfx.mjs` so vanilla MC sounds (`mc-totem.wav`, `mc-explode.wav`, `mc-orb.wav`, `mc-equip-netherite.wav`, `mc-glass.wav`) are extracted to `public/sfx/`.
+3. Enable hands-free capture in `<instance>/minecraft/config/`:
+   - `mcpfabric.config.json`: `"enableUiControl": true`, `"enableMenuUiControl": true`, `"enableSupervisedControl": true`
+   - `flashback/flashback.json`: `"automaticallyStart": true`, `"automaticallyFinish": true`
+   - `flashback-director-mcp.json`: `{ "autoStart": true }`
+4. Open Minecraft in **windowed mode (`F11` off)** and toggle **`F3+P`** (`Pause on Lost Focus: OFF`) so automated capture works even without focus.
+
+### 4. Configure OBS Studio (For Live Chest GUIs & Hover Footage)
+OBS WebSocket v5 records live inventory/kit/order GUIs where `mc-mouse.mjs` moves the cursor and shows tooltips:
+1. OBS -> **Tools -> WebSocket Server Settings** -> Enable WebSocket on port `4455` (disable auth locally or set `OBS_WS_PASSWORD`).
+2. Create a scene named **`record`** with a **Game Capture** source named **`Minecraft`** (`1080×1920` vertical canvas or 16:9 canvas cropped to 9:16 in Remotion).
+
+### 5. Start the Live Bridge & Produce Videos
+```powershell
+# Terminal 1: Start Windows desktop mouse bridge (127.0.0.1:8787) & verify OBS
+.\scripts\start-factory.ps1
+
+# Reuse-first footage check
+node scripts/catalog-footage.mjs
+
+# Voiceover (Gemini 4 Live + Whisper word timings)
+node scripts/generate-voice.mjs --engine gemini-live --text "..." --out public/audio/video-11
+
+# Render any composition (Video01Ad .. Video10Ad) on Windows
+npx.cmd remotion render Video10Ad out/video-10-final.mp4 --gl=angle
+
+# Automated QA check (fps, black frames, loudness, freeze frames, duration)
+node scripts/analyze-video.mjs out/video-10-final.mp4
+```
+
+---
+
+## Pulling Updates Without Losing Local Footage/Renders
+When the upstream repo adds new skills, vault notes, Remotion transitions, or helper scripts, pull only core files without touching `public/footage/`, `public/audio/`, `out/`, `.env`, or `mods-26.3/`:
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1 -Check
 powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1
 ```
 
-### Generate Audio & Render Video 02
-```powershell
-node scripts/generate-sfx.mjs
-node scripts/generate-bgm.mjs
-node scripts/generate-voice.mjs --text "Don't waste hours grinding boring servers..." --out public/audio/video-02
-npx.cmd remotion render Video02Ad out/video-02-final.mp4 --gl=angle
-```
+---
 
-## Minecraft 26.3 Hands-Free Capture Setup (Prism Launcher)
-1. Open **Prism Launcher** and create a **Minecraft 26.3** instance with **Fabric Loader**.
-2. Copy all 6 JARs from `mods-26.3/` into `<instance>/minecraft/mods/`.
-3. Enable hands-free AI control & auto-save in `<instance>/minecraft/config/`:
-   - `flashback/flashback.json`: `"automaticallyStart": true`, `"automaticallyFinish": true`
-   - `flashback-director-mcp.json`: `{"autoStart": true}`
-   - `mcpfabric.config.json`: `"enableUiControl": true`, `"enableMenuUiControl": true`, `"enableSupervisedControl": true`
-4. Launch Minecraft in **windowed mode (`F11`)**, press **`F3 + P`** (Pause on Lost Focus: OFF), and connect your AI client using the MCP config printed by `setup.ps1`.
-5. Read `vault/10-Lessons-Learned.md` and `.agents/skills/cpvp-ad-factory/SKILL.md` for the full solo-only swarm workflow.
+## Project Layout
+- `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `UPDATES.md` — AI onboarding rules and changelog
+- `.agents/skills/` — `cpvp-ad-factory` & `minecraft-creator` production skills
+- `vault/` — Full Obsidian knowledge base (styles, VFX specs, production log `Video 01–10`, lessons learned, SFX inventory)
+- `src/` — Remotion compositions (`Video01Ad`–`Video10Ad`), `SmoothTransition.tsx`, `ReferenceVfx.tsx`, `WordCaptions.tsx`, `CleanCtaOverlay.tsx`, `config/fonts.ts`
+- `scripts/` — Setup, sync, OBS capture, desktop mouse bridge, Flashback/voice/SFX/BGM generators, and QA verification
+- `.env.example` — Template for `GEMINI_API_KEY`

@@ -2,7 +2,7 @@ import React from "react";
 import {
   AbsoluteFill,
   Img,
-  Video,
+  OffthreadVideo,
   interpolate,
   staticFile,
   useCurrentFrame,
@@ -103,7 +103,7 @@ export const BackdropLayer: React.FC<BackdropLayerProps> = ({
           {mediaType === "image" ? (
             <Img src={src} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition }} />
           ) : (
-            <Video
+            <OffthreadVideo
               src={src}
               startFrom={startFrom}
               playbackRate={playbackRate}

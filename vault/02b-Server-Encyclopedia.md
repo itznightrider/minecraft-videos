@@ -1,0 +1,68 @@
+# 02b — CPVP Network Server Encyclopedia (Living Knowledge Base)
+
+> **Rule:** Every time we explore `cpvpnetwork.net`, film a new clip, test a command, or ship a new video, **append newly verified server facts here** (and update the skills) so every future script, hook, and shoot gets smarter and 100% accurate. Never invent commands or features—only document what has been observed live in-game.
+
+---
+
+## 1. Core Server Identity & Live Game Modes
+- **Server Name:** `CPVP Network`
+- **Java & Bedrock IP:** `cpvpnetwork.net`
+- **Bedrock / Console Port:** `19132`
+- **Discord & Store:** `discord.gg/cpvpnetwork` · `store.cpvpnetwork.net`
+- **Hub / Spawn:** Main Spawn (`cpvpnetwork.net`, seasonal Christmas build observed Dec 2026) with NPC connectors (including the **`Shop Survival Server`** Earth-head tuxedo NPC showing live player count and `CLICK To Connect`) and spawn crates/calendar.
+- **Core Playable Modes (Verified Live):**
+  1. **DonutSMP-Style Shop Survival** — Economy progression (`/shop`, `/order`, `/ah`, `/rtp` overworld/nether/end, farming like Bamboo, `/afk` Shards, `/shardshop`, `/tools`).
+  2. **Crystal PvP Arena (`Arena Cpvp`)** — Live Crystal PvP combat arena that auto-resets on a timer (broadcasts `ARENA ▶ The arena Cpvp resets in 5m / 30s / 10s.` in server chat).
+
+---
+
+## 2. Verified Live Commands, GUIs & Scoreboard
+
+| Command | Verified In-Game Behavior | Captured Asset(s) |
+| :--- | :--- | :--- |
+| `/kit` / `/kits` | Opens 3-row **`Kits`** chest GUI; `MEMBER KIT` (`row 1, col 3`, Crystal mode, `15m` cooldown) **left-clicks** to claim full Diamond armor, `Diamond Sword` (`Sharpness V`, `Sweeping Edge III`, `Unbreaking III`, `Mending`), Totems, Pearls, Obsidian, End Crystals, Anchors, Glowstone, Golden Apples, XP & Pickaxe, and **right-clicks (`RIGHT-CLICK To Edit Layout`)** to customize exact inventory slot layout so every `/kit` claim drops gear into your personal slots | `v2-gui-kits.png`, `v6-live-kit-claim.mp4` |
+| `/daily` | Opens the **`Daily Rewards`** 27-slot chest GUI (`lime_dye` reward icon) | `v5-gui-daily.png` |
+| `/rtp` / `/rtp overworld` | Physical rotating sparkling Earth globe at Spawn (`RANDOM TELEPORT / Usage: /rtp / CLICK to Open`, `x=0.5, z=-19.5`) or `/rtp` command opens **`Random Teleport`** GUI (`OVERWORLD` at `row 1 col 2` — 50k×50k border, Netherrack = Nether, End Stone Bricks = End; 5s warmup); `/rtp overworld` teleports directly | `v5-gui-rtp.png`, `v6-live-rtp-overworld.mp4` |
+| `/shop` | Opens main **`SHOP`** chest GUI (Gear, Blocks, Food, Totem/PvP, Redstone, Spawners/Amethyst, Shulkers, Farming). Clicking Sugar Cane opens **`FARM (page 1)`** (Carrot, Cactus, **Bamboo** → **`BUYING Bamboo`** w/ `+1 / +10 / +64` green glass panes, Pumpkin, Melon, Kelp, Shulker, Crimson Fungus) | `v2-gui-shop.png`, `v5-gui-shop-farm.png`, `v5-gui-buy-bamboo.png` |
+| `/sell` | Spawn `SELL` NPC or `/sell` opens 5-row **`SELL MENU`** (`row 4 col 4` emerald = **`SELL MULTIPLIER`**). **Smart Order-Matching:** When closing `/sell`, items automatically fill matching **`/order`** player buy orders if the order pays higher than base `/worth`, paying above base value (`+$...` green popup) instead of flat shop worth | `v6-gui-sell-filled.png`, `v6-live-sell.mp4` |
+| `/worth [item]` | Prints exact base server sell price in chat (e.g., `/worth bamboo` -> `Bamboo sells for $30 each » $1.92K for 64`) | — |
+| `/afk` | Passive AFK Shard reward loop (`+1 Shard every 60s` while in AFK area) | — |
+| `/shardshop` & `/tools` | Spend earned Shards on Crate Keys (`row 1 col 3`), Tools (`row 1 col 4` -> 3-row **`Shard Shop ▷ Tools`**), Spawners (`row 1 col 5`) | `v8-live-shardshop.mp4`, `v8-live-tools.mp4` |
+| `/ah` | Opens 6-row Player **`Auction House`** GUI (Netherite Maces, Heavy Cores, Spawners, Elytras, enchanted gear, totems) | `v8-live-ah.mp4` |
+| `/order` | Opens 6-row **`ORDERS (1/1)`** player buy-order marketplace (active bids on Bamboo, Golden Apples, Bones, Netherite helmets, Respawn Anchors, Elytras, Diamonds, etc.; bottom bar includes Create Order Oak Sign & Collect Orders chest) | — |
+| `/duel` | Opens 5-row **`Duels`** hub GUI (`globe_banner_pattern` `row 1 col 3` -> 4-row **`Duels ▶ Leaderboards`** ELO rankings; `player_head` `row 1 col 4`; `ender_eye` `row 1 col 5`; `diamond_sword` `row 3 col 2` -> 4-row **`Duels ▶ Gamemodes`** featuring **End Crystal** `row 1 col 2`, **Sword** `row 1 col 4`, **Mace** `row 1 col 6`; `compass` `row 3 col 4`; `bell` `row 3 col 6` for notifications/rematch) | — |
+| `/advent` | Seasonal Advent Calendar (`ADVENT CALENDAR ▶ Door 13... /advent`) paired with hidden Spawn Christmas presents (`PRESENT #7` observed in Drive references) | — |
+| `/cf` | Player Coinflip economy wager command (seen active in live player chat, e.g., `cf 100m`) | — |
+| `/spawn` | Returns player to central hub/spawn | `v2-shot-1/3/6/7/8.mp4` |
+
+### Banned / Unverified Commands (Do NOT Script Unless Verified Live)
+- Never use `/warp ffa`, `/koth`, or `/queue` in scripts or captions unless tested and verified on the live server first.
+
+### Scoreboard & Currencies
+- Right-hand sidebar displays: `CPVP NETWORK`, Player IGN + ping, **`$ Money`**, **`Playtime`**, **`Kills`**, **`Deaths`**, **`Shards`**, **`Team`**, and `cpvpnetwork.net`.
+
+---
+
+## 3. High-Converting Server Hook Angles (Backed by Real Mechanics)
+1. **Day-1 Starter Speedrun (*Huge Save Magnet*):** Join → `/kit` → `/daily` → `/rtp` → Bamboo Farm → sell in `/shop`.
+2. **Zero-Work AFK Economy (*Replay / Comment Hook*):** Type `/afk` → stack Shards every `60s` → buy Crate Keys, Spawners & Mythic Tools in `/shardshop` + `/tools` → flip on `/ah` → Crystal PvP.
+3. **Order / AH / Coinflip High-Roller Stories:** Sniping `/order` requests, flipping `/ah` steals, or risking millions on `/cf`.
+4. **Seasonal / Spawn Hunt Challenges:** `/advent` calendar + hunting hidden presents around `/spawn` (`"Bet you can't find every hidden Christmas present..."`).
+5. **Arena Reset Chaos:** Timed `Arena Cpvp` reset countdowns + instant Crystal/Totem action.
+
+---
+
+## 4. Live Capture & `mcpfabric` Rules Specific to `cpvpnetwork.net`
+- **Close Chat First:** When `get_screen` reports `screen: "chat"`, always call `close_screen` before sending `/shop`, `/daily`, `/kit`, or `/rtp` so containers open reliably.
+- **Click Chest GUIs Cleanly:** Paper/Bukkit chest menus (`SHOP` → `FARM (page 1)` → `BUYING Bamboo`) respond cleanly to `container_transfer({ direction: "take", item: "minecraft:...", count: 1 })`.
+- **Clean Frames on Staff Accounts:** Accounts with staff/AC permissions (e.g., `Itznightrider`) receive `[AC]` anti-cheat notifications and vanilla `"Destroy the tree"` toasts on fresh runs. Always hide HUD/chat in Flashback exports (`showChat: false`, `showHotbar: false`, `showScoreboard: false`) and crop container screenshots tightly with `MinecraftGuiScene` (`cropWidth={1080}`).
+
+---
+
+## 5. Growth Changelog
+
+| Date | Verified Server Discoveries Added |
+| :--- | :--- |
+| 2026-12-13 | Created baseline encyclopedia from live `cpvpnetwork.net` scouting: `/kit`, `/daily`, `/rtp`, `/rtp overworld`, `/shop` → `FARM (page 1)` → `BUYING Bamboo`, `/afk`, `/shardshop`, `/tools`, `/ah`, `/order`, `/advent`, `/cf`, `Arena Cpvp` reset broadcasts, `$ Money` + `Shards` scoreboard, and staff `[AC]` capture rules. |
+| 2026-12-14 | Verified live `MEMBER KIT` contents & `15m` Crystal mode cooldown, Spawn floating `RANDOM TELEPORT` Earth globe NPC + `50k x 50k` Overworld `row 1 col 2`, and 5-row `/sell` **`SELL MENU`** + `SELL MULTIPLIER` (`row 4 col 4`) + green `+$...` payout popup. |
+| 2026-12-15 | Scouted `/duel` 5-row hub (`Duels ▶ Gamemodes` Crystal/Sword/Mace, `Duels ▶ Leaderboards` ELO rankings, `bell`, `compass`), `/order` 6-row `ORDERS (1/1)` marketplace + `/worth` base rates (`Bamboo = $30 each / $1.92K per 64`), Smart `/sell` auto-order matching above `/worth`, and `/kit` right-click custom kit layout editor. Also confirmed `/elo` is GUI-only via `/duel` (`CommandWhitelist`). |

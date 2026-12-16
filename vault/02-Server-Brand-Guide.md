@@ -4,8 +4,8 @@
 - **Server Name:** `CPVP Network`
 - **Primary IP (Java & Bedrock):** `cpvpnetwork.net`
 - **Bedrock / Console Port:** `19132`
-- **Discord:** `discord.gg/cpvpnetwork`
-- **Core Modes:** Crystal PvP, Ranked Duels (`/duel`), Crystal FFA (`/warp ffa`), Free Kits (`/kit`)
+- **Discord:** `discord.gg/cpvpnetwork` · **Store:** `store.cpvpnetwork.net`
+- **Core Modes (Verified Live):** DonutSMP-style **Shop Survival** + **Crystal PvP Arena** (`Arena Cpvp`), with verified commands `/kit`, `/daily`, `/rtp`, `/shop`, `/afk`, `/shardshop`, `/tools`, `/ah`, `/order`, `/advent`, `/cf`, `/spawn` — full live server encyclopedia in [[02b-Server-Encyclopedia]]
 
 ## Visual Palette (`src/config/brand.ts`)
 - Primary End Crystal Magenta: `#FF2AEF`

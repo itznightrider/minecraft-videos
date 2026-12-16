@@ -1,40 +1,43 @@
-# AI Agent Onboarding — `minecraft-videos`
+# AGENTS.md — CPVP Network Video Factory (`cpvpnetwork.net`, Port `19132`)
 
-Welcome! This repository is an automated short-form Minecraft advertising video factory (`1080×1920`, `30fps` TikTok/Shorts/Reels).
+**First step for every AI session:**
+1. Read `UPDATES.md` (and on an existing clone run `powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1 -Check`).
+2. Read `vault/10-Lessons-Learned.md` and `vault/06-Production-Log.md`.
+3. Load both repo skills: `.agents/skills/minecraft-creator/SKILL.md` and `.agents/skills/cpvp-ad-factory/SKILL.md`.
+4. Read `vault/02-Server-Brand-Guide.md` and `vault/02b-Server-Encyclopedia.md` before writing any script so every claim matches real server mechanics (`cpvpnetwork.net:19132`, kit layout editor via right-click, `/sell` paying top player order above `/worth`, `/duel` W/L streaks, `/rtp`, Bamboo Farm).
 
-## Immediate Reading Order
-1. **Check Updates First (`UPDATES.md`):** On any existing clone (e.g. your laptop), run:
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1 -Check
-   powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1
-   ```
-   This pulls **only important updates** (skills, Obsidian vault, AI rules, scripts, `src/`, `public/fonts/`, `package*.json`) without overwriting your local footage, audio, renders, or mods.
-2. Read `.agents/skills/minecraft-creator/SKILL.md` (viral hooks, editing craft, footage reuse) AND `.agents/skills/cpvp-ad-factory/SKILL.md` (pipeline & rendering).
-3. **Reuse-First Footage Check:** Before launching Minecraft to film new clips, ALWAYS run `node scripts/catalog-footage.mjs` and inspect `public/footage/catalog.json` + `vault/17-Footage-Library-and-Reuse.md`. Reuse/remix accumulated footage whenever it fits the beat.
-4. Read `vault/10-Lessons-Learned.md` and `vault/13`–`23` for empirical benchmarks, creator case studies, anti-ad copywriting, multi-mood BGM/SFX, Solo-Only Filming Rule, Zero Pulsating, VoiceStudio `"The Neighbor"` default, bundled Montserrat reference captions, real `/shop` & `/kits` GUIs, and swarm SOP.
-5. Read `src/config/brand.ts` to verify target server branding (`CPVP Network`, IP `cpvpnetwork.net`, Bedrock port `19132`, Discord `discord.gg/cpvpnetwork`).
-6. Browse `vault/` (Obsidian vault) for reference benchmarks (`07-TikTok-Reference-Brief.md`), viral scripts (`03-Viral-Hooks-and-Scripts.md`, `08-Video-01-Script-and-Shotlist.md`, `11-Video-02-Script-and-Shotlist.md`), and Flashback shot recipes (`04-Flashback-Shot-Recipes.md`).
+---
 
-## Non-Negotiable Rules
-1. **Solo-Only Filming Rule:** NEVER write scripts or shotlists that require other players (no sparring partners, staged 1v1 opponents, or second accounts). Every shot must be 100% solo-filmable on one account.
-2. **Zero Pulsating & Reference Polish:** Keep `beatPulse = false` and `exitZoom = false` in `SceneTransition`, no `MicroShake` wobble, use locally bundled `Montserrat` (`src/config/fonts.ts`), pure white sentence-case centered captions, real `/shop` & `/kits` GUI screenshots, and VoiceStudio **`"The Neighbor"`** default VO (`scripts/generate-voice.mjs`).
-3. **Hands-Free Minecraft Configs:** In Prism Launcher (`<instance>/minecraft/config/`), ensure:
-   - `flashback/flashback.json`: `"automaticallyStart": true`, `"automaticallyFinish": true`
-   - `flashback-director-mcp.json`: `{"autoStart": true}`
-   - `mcpfabric.config.json`: `"enableUiControl": true`, `"enableMenuUiControl": true`, `"enableSupervisedControl": true`
-   - In-game: windowed mode (`F11`) + `F3 + P` (Pause on Lost Focus: OFF).
-4. **Always Run a Strict Reviewer Pass:** Audit finished MP4s + VO audio via `read_file` on all 6 criteria in `vault/07-TikTok-Reference-Brief.md` (`>= 8.0/10` per criterion) before delivering.
+## How to Start With Your AI
+Users cloning this repo can paste this into Antigravity, Gemini CLI, Claude Code, or Codex:
+> *"Look at this repository (`README.md`, `AGENTS.md`, `UPDATES.md`, `vault/`, `.agents/skills/`). Guide me through setup (`.env`, `scripts/setup.ps1`, Prism Fabric 26.3, OBS WebSocket + `start-factory.ps1`), check what footage is already in `public/footage/`, and help me create a new vertical 60fps CPVP Network video."*
 
-## First-Time Machine Setup
-If `mods-26.3/*.jar`, `mcp/flashback/flashback-director-mcp.mjs`, or `node_modules/` are missing (they are gitignored), run:
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1
-```
-Then merge the printed `flashback-director` and `mcpfabric` entries into the user's MCP config.
+---
 
-## Standard 5-Agent Swarm Workflow (Proven on Video 01)
-1. **`researcher`** → Distills TikTok/benchmark patterns into `vault/` (no `src/` edits).
-2. **`scripter`** → Writes 17–20s solo-only VO script + shotlist + `src/config/*.json`.
-3. **`filmer`** → Captures solo gameplay via `mcpfabric` + directs collision-checked 9:16 shots via `flashback-director` into `public/footage/` (keep explosion orbits `4.8–5.5` blocks out, `+1.2–1.5` blocks up).
-4. **`editor`** → Generates SFX (`node scripts/generate-sfx.mjs`), multi-mood BGM (`node scripts/generate-bgm.mjs --all`), VoiceStudio `"The Neighbor"` VO (`node scripts/generate-voice.mjs --text "..." --out public/audio/<slug>`), wires Remotion (`Video02Ad` / `CustomScriptAd`), renders on Windows with `--gl=angle`, and runs `node scripts/analyze-video.mjs out/<slug>.mp4`.
-5. **`reviewer`** → Read-only audit of the rendered MP4 via `read_file` against benchmarks; rejects any criterion `< 8/10` back to `filmer`/`editor` until approved.
+## Architecture & Pipeline Standards (`1080×1920 @ 60fps`, `16–22s`)
+
+### 1. Voiceover & Audio Mastering (`scripts/generate-voice.mjs`)
+- **Required engine:** `--engine gemini-live` (Gemini 4 Live WebSocket native audio, presets like `Charon`, `Fenrir`, `Puck`, `Aoede`) with `GEMINI_API_KEY` in `.env`. Do **NOT** revert to VoiceStudio or synthetic `"The Neighbor"` unless the user explicitly asks.
+- **Mastering:** Gentle `highpass=f=80`, `dynaudnorm`, `alimiter` only — never apply crushing `acompressor` that kills natural breaths.
+- **Word Timings:** Generate `.timings.json` via Whisper (`generate-voice.mjs`) so `WordCaptions.tsx` locks onto exact spoken frames.
+- **SFX & BGM Mixing (Critical for Video 11+):** Keep punchy SFX clearly audible (`0.34–0.52` in Remotion props) over lower BGM (`0.12–0.15`), targeting `-16` to `-17 dB` overall mean loudness in `analyze-video.mjs`. Vanilla MC sounds are extracted via `node scripts/extract-mc-sfx.mjs` alongside synthetic WAVs from `node scripts/generate-sfx.mjs`.
+
+### 2. Filming: Flashback Director + Live OBS / Desktop Mouse Bridge
+- **Solo-Only Rule:** Every shot must be filmable solo on one account — never script fake multi-player Crystal PvP duels requiring another opponent.
+- **Reuse-First Rule:** Run `node scripts/catalog-footage.mjs` before filming; reuse/trim good clips from `public/footage/`.
+- **Flashback Director (`director_*`):** Use **only** for smooth 3D world B-roll and hero flythroughs (`CHANGE_ASPECT_RATIO` / `ASPECT_9_16` supported in keyframe sweeps). Set `automaticallyStart=true` & `automaticallyFinish=true` in `flashback.json`.
+- **Live GUI & Hover Capture (`obs-record.mjs` + `mc-mouse.mjs`):** Never fake chest GUIs in React! Record real in-game hovering, right-click kit layout editing, `/sell` order execution, and bamboo farming via OBS:
+  1. Start `.\scripts\start-factory.ps1` so `scripts/mc-desktop-bridge.py` (`127.0.0.1:8787`) is running and OBS WebSocket (`4455`) is checked.
+  2. **Important:** Never run `python scripts/mc-desktop-bridge.py` directly from CLI (it blocks in `ThreadingHTTPServer`); always check `Invoke-RestMethod http://127.0.0.1:8787/health` or launch via `start-factory.ps1`.
+  3. The HTTP `/move` & `/click` bridge uses camelCase `containerRows` (`mc-mouse.mjs` translates `--rows` to `containerRows`). Wait ~`2.4s` after closing any UI before opening the next menu so Minecraft fades cleanly.
+
+### 3. Remotion Editing & Reference Style (`src/`)
+- **Zero Pulsating (`1080×1920 @ 60fps`):** Always set `beatPulse = false` and `exitZoom = false` on video wrappers.
+- **Transitions & VFX:** Use `SmoothTransition.tsx` (`whip`, `zoom-punch`, `flash`, `crossfade`) with crisp transition SFX, plus `ReferenceVfx.tsx` (`RtpFlash` teleport whiteout on `/rtp`, `CommandPopup` for slash commands like `/kits`, `/sell`, `/duel`, `/rtp`).
+- **Typography & Captions:** Bundled `Montserrat` (`src/config/fonts.ts`), pure white sentence-case centered captions (`WordCaptions.tsx`), crisp subtle drop-shadow/outline. End every ad with `CleanCtaOverlay.tsx` showing `cpvpnetwork.net` + Port `19132` (Java & Bedrock).
+
+### 4. Windows PowerShell 5.1 & Verification Rules
+- Use `;` instead of `&&`; invoke `npm.cmd` / `npx.cmd` when `.ps1` shims are blocked.
+- Always render with `--gl=angle`: `npx.cmd remotion render <CompId> out/<name>.mp4 --gl=angle`.
+- Always verify finished MP4s with `node scripts/analyze-video.mjs out/<name>.mp4` + `ffmpeg` contact sheets inspected visually before shipping.
+- Keep `.env`, `out/*.mp4`, `public/footage/*.mp4`, `public/audio/*`, `public/sfx/*.wav`, `scratch/`, and `scripts/__pycache__/` out of Git.

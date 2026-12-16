@@ -1,5 +1,6 @@
 param(
-  [switch]$IncludeVoiceStudio
+  [switch]$IncludeVoiceStudio,
+  [switch]$SkipObs
 )
 
 $ErrorActionPreference = "Stop"
@@ -67,11 +68,39 @@ $flashbackSkillDir = Join-Path $env:USERPROFILE ".gemini\config\skills\flashback
 New-Item -ItemType Directory -Path $flashbackSkillDir -Force | Out-Null
 curl.exe -L --fail -o (Join-Path $flashbackSkillDir "SKILL.md") "https://raw.githubusercontent.com/seetch/flashback-director-mcp/main/skills/flashback-director/SKILL.md"
 
-$cpvpLocalSkill = Join-Path $RepoRoot ".agents\skills\cpvp-ad-factory\SKILL.md"
-if (Test-Path $cpvpLocalSkill) {
-  $cpvpGlobalSkillDir = Join-Path $env:USERPROFILE ".gemini\config\skills\cpvp-ad-factory"
-  New-Item -ItemType Directory -Path $cpvpGlobalSkillDir -Force | Out-Null
-  Copy-Item $cpvpLocalSkill (Join-Path $cpvpGlobalSkillDir "SKILL.md") -Force
+$skillsRoot = Join-Path $RepoRoot ".agents\skills"
+if (Test-Path $skillsRoot) {
+  Get-ChildItem $skillsRoot -Directory | ForEach-Object {
+    $localSkill = Join-Path $_.FullName "SKILL.md"
+    if (Test-Path $localSkill) {
+      $globalSkillDir = Join-Path $env:USERPROFILE (".gemini\config\skills\" + $_.Name)
+      New-Item -ItemType Directory -Path $globalSkillDir -Force | Out-Null
+      Copy-Item $localSkill (Join-Path $globalSkillDir "SKILL.md") -Force
+      Write-Host "Mirrored skill '$($_.Name)' to $globalSkillDir" -ForegroundColor Green
+    }
+  }
+}
+
+# Check OBS Studio (for live GUI/gameplay capture) and Python 3 (for mc-desktop-bridge.py)
+if (-not $SkipObs) {
+  $obsExe = @("$env:ProgramFiles\obs-studio\bin\64bit\obs64.exe", "${env:ProgramFiles(x86)}\obs-studio\bin\64bit\obs64.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+  if (-not $obsExe) {
+    if (Get-Command winget -ErrorAction SilentlyContinue) {
+      Write-Host "Installing OBS Studio via winget..." -ForegroundColor Yellow
+      & winget install --id OBSProject.OBSStudio --accept-package-agreements --accept-source-agreements
+    } else {
+      Write-Warning "OBS Studio not found and winget unavailable. Install OBS Studio manually for live mc-mouse/obs-record capture."
+    }
+  } else {
+    Write-Host "OBS Studio found: $obsExe" -ForegroundColor Green
+  }
+}
+
+$pyCmd = if (Get-Command py -ErrorAction SilentlyContinue) { "py -3" } elseif (Get-Command python -ErrorAction SilentlyContinue) { "python" } else { $null }
+if (-not $pyCmd) {
+  Write-Warning "Python 3 not found in PATH. Install Python 3 for scripts/mc-desktop-bridge.py (Windows mouse/window bridge)."
+} else {
+  Write-Host "Python found ($pyCmd)" -ForegroundColor Green
 }
 
 # 5. Optional VoiceStudio installer
@@ -97,6 +126,10 @@ try {
   Write-Host "Generating SFX WAVs..." -ForegroundColor Yellow
   & node scripts/generate-sfx.mjs
   if ($LASTEXITCODE -ne 0) { throw "generate-sfx failed" }
+
+  Write-Host "Extracting vanilla Minecraft SFX (if local MC assets exist)..." -ForegroundColor Yellow
+  & node scripts/extract-mc-sfx.mjs
+  if ($LASTEXITCODE -ne 0) { throw "extract-mc-sfx failed" }
 
   Write-Host "Generating 128 BPM background music..." -ForegroundColor Yellow
   & node scripts/generate-bgm.mjs
@@ -150,9 +183,13 @@ if ($mcpfabricEntry) {
 }
 "@
 }
-Write-Host "`nNext: Open Prism Launcher -> create a Fabric 26.3 instance -> copy the 6 JARs from mods-26.3\ into its mods\ folder." -ForegroundColor Cyan
-Write-Host "For hands-free capture & auto-saving in <instance>/minecraft/config/:" -ForegroundColor Cyan
-Write-Host "  - mcpfabric.config.json: enableUiControl=true, enableMenuUiControl=true, enableSupervisedControl=true" -ForegroundColor Cyan
-Write-Host "  - flashback/flashback.json: automaticallyStart=true, automaticallyFinish=true" -ForegroundColor Cyan
-Write-Host "  - flashback-director-mcp.json: {`"autoStart`": true}" -ForegroundColor Cyan
-Write-Host "Launch Minecraft in windowed mode (F11) + press F3+P (Pause on Lost Focus OFF)!" -ForegroundColor Cyan
+Write-Host "`nNext Steps:" -ForegroundColor Cyan
+Write-Host "  1. API Key: copy .env.example to .env and set GEMINI_API_KEY (used by --engine gemini-live & analyze-video.mjs)." -ForegroundColor Cyan
+Write-Host "  2. Prism Launcher: create a Fabric 26.3 instance -> copy the JARs from mods-26.3\ into its mods\ folder." -ForegroundColor Cyan
+Write-Host "     In <instance>/minecraft/config/ set:" -ForegroundColor Cyan
+Write-Host "       - mcpfabric.config.json: enableUiControl=true, enableMenuUiControl=true, enableSupervisedControl=true" -ForegroundColor Cyan
+Write-Host "       - flashback/flashback.json: automaticallyStart=true, automaticallyFinish=true" -ForegroundColor Cyan
+Write-Host "       - flashback-director-mcp.json: {`"autoStart`": true}" -ForegroundColor Cyan
+Write-Host "  3. OBS Studio: enable Tools -> WebSocket Server Settings (port 4455, auth OFF or matching OBS_WS_PASSWORD), create Scene 'record' with Game Capture source 'Minecraft', 1080x1920 vertical canvas (or 16:9 cropped to 9:16 in Remotion)." -ForegroundColor Cyan
+Write-Host "  4. Launch Minecraft in windowed mode (F11) + press F3+P (Pause on Lost Focus OFF)." -ForegroundColor Cyan
+Write-Host "  5. Start the live desktop mouse bridge: .\scripts\start-factory.ps1" -ForegroundColor Cyan

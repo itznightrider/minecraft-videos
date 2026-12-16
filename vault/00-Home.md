@@ -5,6 +5,7 @@ Welcome to the **CPVP Network** (`cpvpnetwork.net`, Bedrock Port `19132`) automa
 ---
 
 ## 1. Viral Research, Case Studies & Analytics
+- [[27-Drive-Reference-Videos-Teardown]] — Teardown of 4 Google Drive reference videos (`2.mp4`–`5.mp4`) with empirical metrics & editing takeaways
 - [[19-Empirical-Benchmark-Teardown]] — Real FFmpeg/FFprobe cut-cadence & loudness teardown of benchmark ads vs our renders
 - [[20-Creator-Case-Studies-Deep-Dive]] — Camman18, DrDonutt/DonutSMP, Wemmbu/Marlowww, Console Tutorials & `@itznightrider`
 - [[13-Viral-Minecraft-Shorts-Anatomy]] — TikTok/Shorts algorithm gatekeepers & anti-AI-slop standards
@@ -26,6 +27,7 @@ Welcome to the **CPVP Network** (`cpvpnetwork.net`, Bedrock Port `19132`) automa
 - [[10-Lessons-Learned]] — Solo-only rule, zero-pulsating rule, VoiceStudio `"The Neighbor"`, hands-free configs & swarm SOP
 - [[01-Quick-Start]] — Friend onboarding: clone -> `setup.ps1` -> Prism Launcher -> render
 - [[02-Server-Brand-Guide]] — CPVP Network IP, port, colors, and how to swap branding for another server
+- [[02b-Server-Encyclopedia]] — Living CPVP Network command, GUI, economy, event & capture encyclopedia (updated every video)
 - [[05-Multi-Instance-Scaling]] — Running 2–4 Prism Launcher instances + parallel AI subagents
 
 ## 4. Video Blueprints & Reviews
@@ -34,6 +36,12 @@ Welcome to the **CPVP Network** (`cpvpnetwork.net`, Bedrock Port `19132`) automa
 - [[09-Video-01-Review]] — Video 01 Pass 1 vs Pass 2 viral review (`53.0/60` APPROVED)
 - [[11-Video-02-Script-and-Shotlist]] — Video 02 (`@itznightrider` Reference-Match Overhaul) blueprint
 - [[12-Video-02-Review]] — Video 02 Pass 3 `"The Neighbor"` review (`56.5/60` APPROVED)
+- [[24-Video-03-Research-Brief]] — Video 03 concept evaluation & research brief
+- [[25-Video-03-Script-and-Shotlist]] — Video 03 AFK Shard economy script & shotlist
+- [[26-Video-03-Review]] — Video 03 Pass 3 review & QA scorecard (`<OffthreadVideo>`, `GenZ Creator`)
+- [[28-Video-04-Script-and-Shotlist]] — Video 04 (*Most Family-Friendly Server* deadpan 60fps ad) blueprint & QA
+- [[29-Video-05-Script-and-Shotlist]] — Video 05 (*Day-1 Starter Guide: `/kit`, `/daily`, `/rtp`, Bamboo Farm* w/ Gemini 3.8 TTS) blueprint & QA
+- [[30-Video-06-Script-and-Shotlist]] — Video 06 (*60-Second Secret Money Method: live OBS Bamboo Harvest + `/sell` +`\$1.56K` payout*) blueprint & QA
 
 ---
 
@@ -50,8 +58,10 @@ node scripts/catalog-footage.mjs
 node scripts/generate-sfx.mjs
 node scripts/generate-bgm.mjs --all
 
-# 3. Synthesize VO + exact word timings (VoiceStudio "The Neighbor" default)
-node scripts/generate-voice.mjs --text "..." --out public/audio/<slug>
+# 3. Synthesize VO (Gemini 3.8 Flash TTS, local Kokoro-82M free creator voice, or VoiceStudio omnivoice)
+node scripts/generate-voice.mjs --engine gemini --voice "Puck" --text "..." --out public/audio/<slug>
+node scripts/generate-voice.mjs --engine kokoro --voice "am_michael:0.55,am_puck:0.45" --speed 1.08 --text "..." --out public/audio/<slug>
+node scripts/generate-voice.mjs --engine voicestudio --engine-id omnivoice --voice "GenZ Creator" --speed 1.06 --text "..." --out public/audio/<slug>
 
 # 4. Render vertical 1080x1920 ad (Windows ANGLE flag required) & run quantitative QA
 npx.cmd remotion render Video02Ad out/video-02-final.mp4 --gl=angle

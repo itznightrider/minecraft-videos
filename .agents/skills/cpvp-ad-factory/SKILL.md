@@ -9,7 +9,7 @@ description: >-
 
 # CPVP Network Ad Factory (`minecraft-videos`)
 
-Use this skill whenever the user asks to create, batch-generate, or iterate on short-form Minecraft advertising videos (TikTok / YouTube Shorts / Instagram Reels, `1080×1920`, `30fps`). **Also load the `minecraft-creator` skill** (`.agents/skills/minecraft-creator/SKILL.md`) for viral hook psychology, editing cadence, sound design, and footage reuse rules, and read `vault/10-Lessons-Learned.md`.
+Use this skill whenever the user asks to create, batch-generate, or iterate on short-form Minecraft advertising videos (TikTok / YouTube Shorts / Instagram Reels, `1080×1920`, `30fps` or `60fps`). **Also load the `minecraft-creator` skill** (`.agents/skills/minecraft-creator/SKILL.md`), read **`vault/02b-Server-Encyclopedia.md`** for live verified `cpvpnetwork.net` commands/GUIs, and read `vault/10-Lessons-Learned.md`.
 
 ## 1. Brand & Workspace
 - **Repo Path:** `C:\Users\loren\.gemini\antigravity\scratch\minecraft-videos`
@@ -35,11 +35,13 @@ Use this skill whenever the user asks to create, batch-generate, or iterate on s
    - Windowed mode (`F11`) + `F3 + P` (**Pause on Lost Focus: OFF**).
    - Launch Prism Launcher visibly from your normal Windows desktop (AI shells run on an isolated `exebox-...` desktop).
    - If MC closes before saving, chunks survive in `flashback/temp/recording/<uuid>/` and recover on relaunch.
+5. **Grow the Server Encyclopedia, Vault & Skills Every Video:** Every time you scout `cpvpnetwork.net`, film, or finish a video, record newly verified commands, GUIs, economy loops, seasonal events, TTS findings, and capture quirks in `vault/02b-Server-Encyclopedia.md` + `vault/10-Lessons-Learned.md`, update both skills, and mirror them to `C:\Users\loren\.gemini\config\skills\`.
+6. **Mandatory End-Card Rule:** ALWAYS show both `IP: CPVPNETWORK.NET` and `PORT: 19132` clearly at the end of every video (`CleanCtaOverlay` `variant="drive-blur"`, with `WordCaptions` hidden via `hideAfterSec`).
 
 ## 3. Production Pipeline (Step-by-Step)
 
 ### Step A — Hook & Script (`16–19s` sweet spot, `38–50` words)
-Pick or adapt a proven archetype (`vault/03-Viral-Hooks-and-Scripts.md`, `vault/08-Video-01-Script-and-Shotlist.md`, `vault/11-Video-02-Script-and-Shotlist.md`):
+Pick or adapt a proven archetype (`vault/02b-Server-Encyclopedia.md`, `vault/03-Viral-Hooks-and-Scripts.md`, `vault/08-Video-01-Script-and-Shotlist.md`, `vault/11-Video-02-Script-and-Shotlist.md`, `vault/28-Video-04-Script-and-Shotlist.md`):
 1. **`@itznightrider` Reference-Match Hybrid (`Video02Ad`, `56.5/60`):** Boring-grind grayscale opening (`grayscale(1)`) -> transparent `public/brand/logo.png` over unblurred `/spawn` -> real live `/shop` & `/kits` Minecraft GUIs (`MinecraftGuiScene`) -> 1-frame naked-to-Netherite `/kit` snap -> solo pearl-obsidian-crystal combo & elevated Totem pop -> minimal `CleanCtaOverlay` (`cpvpnetwork.net` + `Java & Bedrock • Port 19132`).
 2. **Zero-Grind Crystal PvP (`Video01Ad`, `53.0/60`):** Glowing crystal pre-detonation hook -> `/kit` gear-up -> `/warp ffa` combo -> wide totem-pop shockwave -> `0 -> 2,400 ELO` counter -> `IpCtaBanner`.
 3. **How-To-Join (`HowToJoinAd`)**, **Tier List (`TierListAd`)**, **Zero-to-Hero (`ProgressionAd`)**, and **JSON-driven (`CustomScriptAd`)**.
@@ -47,7 +49,8 @@ Pick or adapt a proven archetype (`vault/03-Viral-Hooks-and-Scripts.md`, `vault/
 ### Step B — Reuse-First Footage Check & Solo Capture (`catalog-footage` / `mcpfabric` + Flashback)
 1. **Check Existing Footage First (MANDATORY):** Run `node scripts/catalog-footage.mjs` and check `public/footage/catalog.json` + `vault/17-Footage-Library-and-Reuse.md`. Reuse & remix existing clips (`startFromSec`, `playbackRate`, `flipX`, `grayscale`, `SplitComparison`) whenever they fit the script—only film new clips for missing visuals.
 2. When filming new clips, ensure Minecraft 26.3 Fabric is running visibly via Prism Launcher with the 6 JARs from `mods-26.3/` and **MCP: ON**.
-3. Use `mcpfabric` to join `cpvpnetwork.net`, run solo commands (`/kit`, `/warp ffa`, `/duel`, `/spawn`), and capture real `/shop` & `/kits` GUI PNGs hands-free via `screenshot` into `public/footage/`. For Flashback replay recording, disconnect cleanly (`Esc -> Disconnect`) to auto-save the `.zip` replay.
+3. Use `mcpfabric` to join `cpvpnetwork.net`, call `close_screen` first if `screen: "chat"`, run ONLY live-verified commands (`/kit`, `/daily`, `/rtp`, `/rtp overworld`, `/shop`, `/sell`, `/afk`, `/shardshop`, `/tools`, `/ah`, `/order`, `/advent`, `/spawn` — see `vault/02b-Server-Encyclopedia.md`), navigate chest submenus via `container_transfer({ direction: "take", item: "minecraft:...", count: 1 })`, and **act out complete gameplay loops live** when featured (breaking bamboo, picking up drops, opening `/sell`, and selling).
+4. **Live `1920×1080 @ 60fps` OBS + `mc-mouse.mjs` Playbook (Default Over Static PNGs):** When `scripts/start-factory.ps1` is running on the user's desktop (`mc-desktop-bridge.py` filtered to `javaw.exe`/`java.exe` via `_is_java_process`), record gameplay and menus at **full `1920×1080 @ 60fps`** via `node scripts/obs-record.mjs` (skip `--crop-vertical` pre-cropping so chest tooltips never clip; wait `~1s` after `stop` before copying/trimming `hybrid_mp4` from `C:\Users\loren\Videos\` so OBS finishes the `mdat` atom; re-encode trimmed clips with `-bf 0 -g 30` for glitch-free `<OffthreadVideo>` seeking). Read `options.txt` `guiScale` (`guiScale:3`) and ALWAYS pass `--gui-scale 3` plus exact container `--rows` (`Kits`/`Random Teleport` = `--rows 3`; `SELL MENU` = `--rows 5` with `SELL MULTIPLIER` emerald at `--row 4 --col 4`) to `node scripts/mc-mouse.mjs hover-slot` (zero `"AI has control"` banner). Probe `/kit` tooltips with `--click none` before recording to avoid triggering 15-minute cooldowns; wait `2.5s` after any `mcpfabric` movement before starting OBS; walk **backward** (or clear via `/sell`) when using `drop_slot`/`drop_held_item`; and in `/shop` (`BUYING Bamboo`), click `Add 64` (`row 1 col 8`) + `Confirm` (`row 2 col 5`) directly with `mc-mouse.mjs`. For Flashback replay recording (`quicksave: true` in `flashback.json`), keep `showChat: false`, `showHotbar: false`, `showScoreboard: false`, and use `mc-mouse.mjs disconnect` + `mcpfabric` `click_widget("Disconnect")`.
 
 ### Step C — Direct & Export 9:16 Shots (`flashback-director`)
 1. Load `flashback-director` skill before calling `director_*` tools.
@@ -55,38 +58,45 @@ Pick or adapt a proven archetype (`vault/03-Viral-Hooks-and-Scripts.md`, `vault/
 3. **Proven Framing Rules:**
    - **Explosion Orbits:** Stay **4.8–5.5 blocks away and +1.2–1.5 blocks elevated** so white blast particles never hide the player or Totem pop.
    - **Hook Timing:** Include `~0.6s` of the glowing End Crystal *before* detonation so the explosion lands right on the spoken hook impact.
-   - **Shader Sharpness:** Keep gameplay, `/spawn`, and GUI clips crisp (`blurPx: 0`, `dim: 0.12–0.18`). Avoid fake neon-purple web cards (`GuiPopupCard` / giant purple CTA boxes) when matching `@itznightrider`'s reference style.
+   - **Shader Sharpness, Live GUI Framing & Smooth Backgrounds:** Always render background video with Remotion `<OffthreadVideo>` (NEVER `<Video>`) at `playbackRate: 1.0` on `60fps` clips so backgrounds never stutter/lag. Keep gameplay, `/spawn`, and GUI crops sharp (`blurPx: 0`, `dim: 0.08–0.16`). Frame live `1920×1080` menu recordings via `LiveGuiVideoLayer` (`guiScaleWidth: ~2420`, `guiShiftX: -50` to `-75` for unclipped right-side tooltips over a darkened, blurred live duplicate `<OffthreadVideo>`) and full-bleed `"cover"` world/combat clips with `objectPosition: "56%–62% 50%"` to push left-side chat off-screen—never fall back to static PNG chest cards when live capture is possible. Always capture authentic tools/actions (hold a **Sword** for `1-tick` Bamboo insta-slicing, click the Spawn `RANDOM TELEPORT` globe, open `E` inventory after claiming `/kit`) and **in-game visual stagecraft** (`vault/27`). Pop transparent `logo.png` on a dedicated top-down birds-eye spawn beat with captions paused (or `top: 340`), and hide `WordCaptions` (`hideAfterSec`) when the 2-line blur CTA (`CleanCtaOverlay`) appears.
 
-### Step D — Voiceover (VoiceStudio `"The Neighbor"` Default) + BGM + SFX
-1. Generate SFX & all 3 BGM moods (`hype` `128 BPM`, `upbeat` `122 BPM`, `chill` `104 BPM`):
-   ```powershell
-   node scripts/generate-sfx.mjs
-   node scripts/generate-bgm.mjs --all
-   ```
-2. Synthesize VO + exact word timestamps via local **VoiceStudio CLI** (`voicestudio.exe speak/transcribe`, defaulting to **`"The Neighbor"`** `fba1e89e`, with `msedge-tts` fallback only if VoiceStudio is unavailable):
-   ```powershell
-   node scripts/generate-voice.mjs --text "..." --out public/audio/<slug>
-   ```
-   - Write natural spoken English for TTS (e.g. `"C P V P Network"`, `"cpvpnetwork dot net"`, `"free kits"`), then normalize display captions cleanly. If using a custom cloned voice tagged `German` in VoiceStudio DB (like `nightrider`), pass `--language English`. Listen to the `.mp3` via `read_file` before rendering!
+### Step D — Voiceover (`--engine gemini`, `--engine kokoro`, or VoiceStudio) + BGM + SFX
+1. Generate base SFX & BGM (`node scripts/generate-sfx.mjs` / `generate-bgm.mjs`), and check the user's creator asset folder `C:\Users\loren\Desktop\Videos\` (`SFX\`: `Button_Plate Click`, `level-up`, `Minecraft Anvil`, `pop-sfx`, `Riser`, `typing-sound-effect`, `camera shutter`, `Vine Boom`; `Backround Music\`: e.g. `bgm-infraction-rock.mp3`). Layer sound effects actively across UI clicks, typing/commands, item pickups, transitions, and punchlines.
+2. Synthesize calm, natural creator VO (~`2.8–3.1` words/sec, matching `2.mp4`–`5.mp4` tone) via:
+   - **Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`, requires `GEMINI_API_KEY` in env or `.env`):**
+     ```powershell
+     node scripts/generate-voice.mjs --engine gemini --voice "Puck" --text "..." --out public/audio/<slug>
+     ```
+   - **Local Kokoro-82M (`kokoro-onnx`, free/unlimited, 0 VRAM, <1s):**
+     ```powershell
+     node scripts/generate-voice.mjs --engine kokoro --voice "am_michael:0.55,am_puck:0.45" --speed 1.08 --text "..." --out public/audio/<slug>
+     ```
+   - **Or local VoiceStudio CLI** (`omnivoice`, **`"GenZ Creator"`** `4dd1ff9f`, `2.4 GB` VRAM, run `voicestudio.exe stop` before render):
+     ```powershell
+     node scripts/generate-voice.mjs --engine voicestudio --engine-id omnivoice --voice "GenZ Creator" --speed 1.06 --text "..." --out public/audio/<slug>
+     ```
+   - Never stack generic radio-commercial `--instruct` onto saved profiles, transcribe **post-polish `.mp3`** for exact timestamps, write natural spoken English (`"C P V P Network"`, `"cpvpnetwork dot net"`, `"free Crate Keys"`), and always listen to the `.mp3` via `read_file` before rendering!
 
 ### Step E — Compose, Render & Viral Audit
 - Use locally bundled `Montserrat` (`useBundledFonts()` in `src/config/fonts.ts`) so Headless Chrome never falls back to `Arial Black`.
 - For `@itznightrider` reference style, set `WordCaptions` `mode="reference-center"`: pure `#FFFFFF` white, natural sentence case, `0°` straight, `10px #000000` stroke, 1 word dead-center (`50%` Y). Keep `bottomOffsetPx: 340` for lower-caption compositions (`Video01Ad`).
-- Cut every `1.0–2.2s`, mix audio to **`-16` to `-17 dB` mean / `<= -1.5 dB` peak**, and end **`~0.3s`** after the final word.
-- Always pass `--gl=angle` on Windows:
+- Cut every `1.0–2.2s`, blend intentional non-pulsating scene-to-scene transitions (`whip`, `zoom-punch`, `flash` via `SceneTransition` with `beatPulse: false`, `exitZoom: false`, synced with punchy SFX at `0.34–0.52` clearly above `0.12–0.15` BGM — protect `<= -1.5 dB` peak with BGM ducking or FFmpeg soft-limiting rather than muting SFX), mix audio to **`-16` to `-17 dB` mean / `<= -1.5 dB` peak**, and end **`~0.15–0.3s`** after the final word.
+- Always pass `--gl=angle --concurrency=2` on Windows (avoids `<OffthreadVideo>` B-frame seek errors when mixing older clips):
   ```powershell
-  npx.cmd remotion render Video02Ad out/video-02-final.mp4 --gl=angle
+  npx.cmd remotion render Video06Ad out/video-06-final.mp4 --gl=angle --concurrency=2
   ```
-- Run quantitative FFmpeg/FFprobe QA before visual inspection:
+- Run quantitative FFmpeg/FFprobe QA and verify tight `~1s` UI beats (`E` Inventory, `+$` popup) with mid-scene PNG extraction before shipping:
   ```powershell
-  node scripts/analyze-video.mjs out/video-02-final.mp4
+  node scripts/analyze-video.mjs out/video-06-final.mp4
+  ffmpeg -ss <beatSec> -i out/video-06-final.mp4 -frames:v 1 -update 1 <verify.png>
   ```
 - Inspect the rendered MP4 + audio via `read_file` and score all 6 criteria from `vault/07-TikTok-Reference-Brief.md` (`>= 8.0/10` on every criterion before shipping).
 
-## 4. Recommended 5-Agent `/swarm` Pipeline
-Run `/swarm` with strict non-overlapping ownership and `@mention` handoffs:
-- `researcher` -> `vault/07-TikTok-Reference-Brief.md`
-- `scripter` -> `vault/08-...md` + `src/config/...json`
-- `filmer` -> `public/footage/*` (MCP capture + Flashback export)
-- `editor` -> `src/*`, `scripts/*`, `public/audio/*`, `public/sfx/*`, `out/*`
-- `reviewer` -> read-only audit into `vault/09-...md` (rejects `< 8/10` back to `filmer`/`editor`)
+## 4. Workflow Modes (Direct Single-Agent Default vs Optional `/swarm`)
+- **Direct Single-Agent Mode (Preferred for fast iteration):** Execute scripts, TTS (`--engine kokoro`), Remotion renders, QA checks, and vault updates directly in one turn without swarm overhead unless the user explicitly invokes `/swarm`.
+- **Optional 5-Agent `/swarm` Pipeline** (use strict non-overlapping ownership and `@mention` handoffs):
+  - `researcher` *(pin to high-reasoning model)* -> Scouts trends + `cpvpnetwork.net` (`mcpfabric` + `catalog-footage.mjs`), evaluates on fit/autonomous feasibility/uniqueness -> hands off to `scripter`
+  - `scripter` -> `vault/XX-...md` + `src/config/...json`
+  - `filmer` -> `public/footage/*` (MCP capture + Flashback export)
+  - `editor` -> `src/*`, `scripts/*`, `public/audio/*`, `public/sfx/*`, `out/*`
+  - `reviewer` -> read-only audit into `vault/XX-...md` (rejects `< 8/10` back to `filmer`/`editor`)
