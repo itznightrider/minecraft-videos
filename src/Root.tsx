@@ -12,6 +12,9 @@ import video07Script from "./config/video-07-script.json";
 import video08Script from "./config/video-08-script.json";
 import video09Script from "./config/video-09-script.json";
 import video10Script from "./config/video-10-script.json";
+import video10EngineConfig from "./config/video-10.engine.json";
+import type { ShortsEngineProps } from "./config/shorts-schema";
+import { ShortsEngine } from "./compositions/ShortsEngine";
 import {
   HowToJoinAd,
   HOW_TO_JOIN_SCRIPT,
@@ -612,6 +615,48 @@ export const RemotionRoot: React.FC = () => {
           );
           return {
             durationInFrames: Math.max(Math.round(sceneTotal * 60), meta.durationInFrames),
+            props: {
+              ...typed,
+              hasAudio: meta.hasAudio,
+              words: meta.words,
+            },
+          };
+        }}
+      />
+      <Composition
+        id="ShortsEngine"
+        component={ShortsEngine as unknown as React.FC<Record<string, unknown>>}
+        durationInFrames={Math.round(17.92 * 60)}
+        fps={60}
+        width={WIDTH}
+        height={HEIGHT}
+        defaultProps={{
+          ...(video10EngineConfig as unknown as ShortsEngineProps),
+          hasAudio: false,
+          words: fallbackWords(video10EngineConfig.captionDisplayText, 15.84),
+        } satisfies ShortsEngineProps}
+        calculateMetadata={async ({ props }) => {
+          const typed = props as unknown as ShortsEngineProps;
+          const engineFps = typed.fps ?? 60;
+          const audioPath = typed.audioPath || video10EngineConfig.audioPath;
+          const timingsPath =
+            typed.timingsPath || audioPath.replace(/\.(mp3|wav)$/i, ".timings.json");
+          const sceneTotal = (typed.scenes || []).reduce(
+            (max, s) => Math.max(max, s.startSec + s.durationSec),
+            16
+          );
+          const fallbackScript = typed.captionDisplayText || "CPVP Network";
+          const meta = await resolveAudioAndTimings(
+            audioPath,
+            timingsPath,
+            fallbackScript,
+            sceneTotal,
+            typed.endPadSec ?? 2.0,
+            engineFps
+          );
+          return {
+            fps: engineFps,
+            durationInFrames: Math.max(Math.round(sceneTotal * engineFps), meta.durationInFrames),
             props: {
               ...typed,
               hasAudio: meta.hasAudio,

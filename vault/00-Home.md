@@ -5,6 +5,7 @@ Welcome to the **CPVP Network** (`cpvpnetwork.net`, Bedrock Port `19132`) automa
 ---
 
 ## 1. Viral Research, Case Studies & Analytics
+- [[35-YouTube-Shorts-Reference-Teardown]] — Multimodal teardown of 8 viral YouTube Shorts references (songs/BPMs, SFX, VFX, captions, hooks & `ShortsEngine` recipes)
 - [[27-Drive-Reference-Videos-Teardown]] — Teardown of 4 Google Drive reference videos (`2.mp4`–`5.mp4`) with empirical metrics & editing takeaways
 - [[19-Empirical-Benchmark-Teardown]] — Real FFmpeg/FFprobe cut-cadence & loudness teardown of benchmark ads vs our renders
 - [[20-Creator-Case-Studies-Deep-Dive]] — Camman18, DrDonutt/DonutSMP, Wemmbu/Marlowww, Console Tutorials & `@itznightrider`

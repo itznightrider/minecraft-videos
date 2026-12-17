@@ -32,12 +32,14 @@ Users cloning this repo can paste this into Antigravity, Gemini CLI, Claude Code
   3. The HTTP `/move` & `/click` bridge uses camelCase `containerRows` (`mc-mouse.mjs` translates `--rows` to `containerRows`). Wait ~`2.4s` after closing any UI before opening the next menu so Minecraft fades cleanly.
 
 ### 3. Remotion Editing & Reference Style (`src/`)
+- **JSON-Driven Engine (Video 11+ Default):** Use `ShortsEngine` (`src/compositions/ShortsEngine.tsx`) driven by `src/config/video-XX.engine.json` (`ShortsEngineProps` in `src/config/shorts-schema.ts`) instead of copying ~600-line `VideoXXAd.tsx` files. Render with `node scripts/render-fast.mjs --comp ShortsEngine --config src/config/video-XX.engine.json`.
 - **Zero Pulsating (`1080×1920 @ 60fps`):** Always set `beatPulse = false` and `exitZoom = false` on video wrappers.
-- **Transitions & VFX:** Use `SmoothTransition.tsx` (`whip`, `zoom-punch`, `flash`, `crossfade`) with crisp transition SFX, plus `ReferenceVfx.tsx` (`RtpFlash` teleport whiteout on `/rtp`, `CommandPopup` for slash commands like `/kits`, `/sell`, `/duel`, `/rtp`).
+- **Transitions & VFX:** Use `SmoothTransition.tsx` (`whip`, `zoom-punch`, `flash`, `crossfade`) with crisp transition SFX, plus `ReferenceVfx.tsx` (`CenterLogoSmash`, `ImpactFlashOverlay`, `RadialWarpBlurEntry`).
 - **Typography & Captions:** Bundled `Montserrat` (`src/config/fonts.ts`), pure white sentence-case centered captions (`WordCaptions.tsx`), crisp subtle drop-shadow/outline. End every ad with `CleanCtaOverlay.tsx` showing `cpvpnetwork.net` + Port `19132` (Java & Bedrock).
 
-### 4. Windows PowerShell 5.1 & Verification Rules
+### 4. Windows PowerShell 5.1, Speed & Verification Rules
 - Use `;` instead of `&&`; invoke `npm.cmd` / `npx.cmd` when `.ps1` shims are blocked.
-- Always render with `--gl=angle`: `npx.cmd remotion render <CompId> out/<name>.mp4 --gl=angle`.
+- **Fast Drafts & Final Renders:** Use `node scripts/render-fast.mjs --comp ShortsEngine --config src/config/<name>.engine.json --draft` for rapid timing previews (`50%` scale, `ultrafast`, `75%` JPEG, tuned concurrency) and `--final --analyze` for full `1080×1920 @ 60fps` output + QA. Optimize raw heavy OBS/Flashback clips with `node scripts/prep-footage.mjs <clip|dir>`.
+- **Reference Video Ingestion:** When new reference videos arrive in `vault/references/`, run `node scripts/ingest-reference.mjs <file.mp4>` to generate cut/loudness JSON + a `4×3` contact sheet in `scratch/ref-sheets/`.
 - Always verify finished MP4s with `node scripts/analyze-video.mjs out/<name>.mp4` + `ffmpeg` contact sheets inspected visually before shipping.
 - Keep `.env`, `out/*.mp4`, `public/footage/*.mp4`, `public/audio/*`, `public/sfx/*.wav`, `scratch/`, and `scripts/__pycache__/` out of Git.

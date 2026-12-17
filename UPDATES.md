@@ -1,6 +1,6 @@
 # AI Updates & Selective Sync Log
 
-**Latest Update ID:** `2026-12-16-v5`
+**Latest Update ID:** `2026-12-17-v6`
 
 > **For any AI agent (Antigravity, Claude Code, Cursor, Codex) starting on another machine (e.g. your laptop):**
 > Run `-Check` first to see what changed without touching local files, then run `sync-updates.ps1` to pull **only important repo updates** (skills, Obsidian vault, AI rules, scripts, Remotion `src/`, `public/fonts/`, `package*.json`) while leaving your local `public/footage/`, `public/audio/`, `out/`, and `mods-26.3/` completely untouched!
@@ -15,6 +15,23 @@ powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1
 # 3. Pull ONLY skills + Obsidian vault + AI rules (zero code edits)
 powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1 -SkillsAndVaultOnly
 ```
+
+---
+
+## [2026-12-17-v6] `ShortsEngine`, Fast Draft/HW Render & Footage Optimizer, Reference Ingestion & 8 YouTube Shorts Teardown
+
+### Key New Capabilities & Learnings
+1. **JSON-Driven `ShortsEngine` (`src/compositions/ShortsEngine.tsx`, `src/config/shorts-schema.ts`, `src/config/video-10.engine.json`):**
+   - Replaced writing new ~600-line `VideoXXAd.tsx` files with one reusable 60fps composition driven purely by `--props=src/config/<name>.engine.json` (retaining `LiveGuiLayer`, `#1/#2/#3` `ReasonBadge`, `TopLogoPop`, `CenterLogoSmash`, `ImpactFlashOverlay`, `RadialWarpBlurEntry`, impact silence ducking, Whisper `WordCaptions`, and `CleanCtaOverlay`).
+2. **Faster Remotion Renders & Clip Optimization (`remotion.config.ts`, `scripts/render-fast.mjs`, `scripts/prep-footage.mjs`):**
+   - Added hardware-accelerated final rendering (`14M` bitrate + tuned concurrency + `1 GB` `<OffthreadVideo>` cache, `67.0s` verified on Video 10), rapid `--draft` previews, and `h264_nvenc` constant-60fps short-GOP clip optimization (`prep:footage`).
+3. **Reference Video & YouTube Shorts Analyzers (`scripts/ingest-reference.mjs`, `scripts/analyze-youtube-refs.mjs`):**
+   - Automated `4×3` contact sheets + FFmpeg metrics for local MP4s (`ingest:ref`) and native Gemini video+audio + YouTube credit extraction (`analyze:yt`).
+4. **8 YouTube Shorts Teardown (`vault/35-YouTube-Shorts-Reference-Teardown.md`, `vault/22`, `vault/10`, synced skills):**
+   - Documented music/BPM patterns (Drake — *Janice STFU* `130 BPM` trap + `115–124 BPM` synth-pop + `95 BPM` chill listicles), SFX hits (cash/emerald pops, Advancement chimes, error buzzes, counter ticks), passive micro-UI VFX, semantic caption coloring, and 2-rival elimination / year-typo hooks.
+
+### Selective Sync Action (For Any Machine / Laptop Running `sync-updates.ps1`)
+- Run `powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1` to pull `ShortsEngine`, new scripts, updated vault notes (`vault/35`), and synced skills while keeping local footage, audio, `.env`, and renders untouched.
 
 ---
 

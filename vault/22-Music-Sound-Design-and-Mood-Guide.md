@@ -37,3 +37,26 @@ node scripts/generate-bgm.mjs --all
 - [[15-Viral-Editing-and-Pacing-Craft]]
 - [[19-Empirical-Benchmark-Teardown]]
 - [[21-Scriptwriting-Voice-and-Anti-Ad-Language]]
+- [[35-YouTube-Shorts-Reference-Teardown]]
+
+---
+
+## 3. YouTube Shorts Reference Song, Mood & SFX Discoveries (`vault/35`)
+
+Cross-referencing 8 high-performing YouTube Shorts server promos (`vcQXR9afHvk`, `CRk1BBQJ2VQ`, `qYfCYo_IGZ4`, `h1H-zKlgBt0`, `AcnP7Jr1LZ8`, `o7uU2v3br1I`, `_Bg-qrMdYcY`, `wl4mJwhm95A`) revealed three clear audio tiers:
+
+1. **Dominant Promo Sweet Spot (`5/8` videos): Upbeat Indie Synth-Pop (`115–124 BPM`)**
+   - Clean plucky synths + punchy kick/clap (`h1H-zKlgBt0`, `qYfCYo_IGZ4`, `AcnP7Jr1LZ8`, `o7uU2v3br1I`, `wl4mJwhm95A`).
+   - Always place a clear **pivot beat drop** (`3.5s`, `7.2–8.0s`, or `9.5–11.4s`) right when flipping from competitor pain points to your server showcase/CTA.
+2. **Fast Progression / Elimination Trap (`2/8` videos): `130–135 BPM` Trap Instrumentals**
+   - **Verified Official Track (`CRk1BBQJ2VQ`):** *Janice STFU* — **Drake** (`~130 BPM` energetic trap bed, ducked `-15` to `-18 dB` beneath crisp narration).
+   - **Rapid Progression Loop (`_Bg-qrMdYcY`):** `~135 BPM` upbeat trap ducked `-18` to `-22 dB` under `1.25s`-cut progression beats (`19 cuts`).
+3. **Calm Honest Listicle (`1/8` videos): Chill Lo-Fi Synthwave (`~95 BPM`)**
+   - Used in `vcQXR9afHvk` to let a rapid competitor pros/cons voiceover breathe without drum fatigue.
+
+### High-Leverage SFX Triggers From the 8 Shorts
+- **Cash Register / Coin Zing / Emerald Pop:** Accent economy proof (`+$`, `/worth`, `$1T` scoreboard zooms, money stacks — `o7uU2v3br1I`, `_Bg-qrMdYcY`, `wl4mJwhm95A`).
+- **Minecraft Advancement Chime:** Trigger at `~1.6s` alongside a passive top-right `"Advancement Made!"` toast (`o7uU2v3br1I`).
+- **Negative Error Buzz:** Fire with an animated Red `❌` stamp over competitor flaws (`CRk1BBQJ2VQ`).
+- **Mouse Click + Bell Ding / Pinned-Comment Highlight:** Pair with subtle `2.6s–5.9s` Sub+Bell overlays or blurred end-card comment highlights (`h1H-zKlgBt0`, `_Bg-qrMdYcY`).
+- **Mechanical Year-Counter Ticks & Vanilla TNT Boom:** Pair `0.0s` year counters (`qYfCYo_IGZ4`) or grief/raid hooks (`AcnP7Jr1LZ8`) with crisp foley ticks/impacts.

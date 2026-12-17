@@ -157,3 +157,21 @@ Enable these in the Prism Launcher Fabric `26.3` instance (`<instance>/minecraft
    - Pair `CenterLogoSmash` with `WordCaptions` `hideWindows` on the top-down Spawn beat so captions never collide with the logo, add `ImpactFlashOverlay` (`6f`) on End Crystal/Totem pops, and wrap the `drive-blur` CTA background in `RadialWarpBlurEntry` (`6f` `SmoothCrossWrapper` gives tight `1.79s` average cut cadence).
    - Ensure `src/Root.tsx` sets `durationInFrames = Math.max(Math.round(sceneTotal * fps), meta.durationInFrames)` so a `15.9s` VO never truncates a `17.92s` visual CTA outro.
 
+---
+
+## 11. Learnings From the 8 YouTube Shorts References (`vault/35`)
+
+Distilled from multimodal analysis of 8 user-selected YouTube Shorts (`vcQXR9afHvk`, `CRk1BBQJ2VQ`, `qYfCYo_IGZ4`, `h1H-zKlgBt0`, `AcnP7Jr1LZ8`, `o7uU2v3br1I`, `_Bg-qrMdYcY`, `wl4mJwhm95A` — full breakdowns in **`vault/35-YouTube-Shorts-Reference-Teardown.md`**):
+
+1. **Top-Converting Hook Archetypes (100% Solo-Filmable):**
+   - **2-Rival Elimination Funnel (`CRk1BBQJ2VQ`, `vcQXR9afHvk`):** Hook on *DonutSMP* / *2b2t* flaws -> Red `❌` stamp / queue proof -> pivot to **CPVP Network** (`cpvpnetwork.net:19132`).
+   - **Intentional Year-Typo Bait (`wl4mJwhm95A`):** *"Best Minecraft SMP to join in 2027?"* boosts comments.
+   - **Rapid Year Counter + Fake Chat (`qYfCYo_IGZ4`):** `2019 -> 2026` mechanical tick counter + live Multiplayer IP typing in an ultra-tight `11s` loop.
+2. **Audio & Music Sweet Spot:**
+   - **Upbeat Indie Synth-Pop (`115–124 BPM`, `5/8` videos)** with a mid-video beat drop (`3.5s` / `7.2–8.0s` / `9.5–11.4s`) is the dominant server-promo meta alongside `130–135 BPM` trap (`CRk1BBQJ2VQ` — *Drake: Janice STFU*, `_Bg-qrMdYcY`) and `95 BPM` chill lo-fi listicles (`vcQXR9afHvk`).
+   - Add crisp **Cash/Emerald pops**, **Advancement chimes**, **Error buzzes**, **Mouse click + Bell dings**, and **Mechanical ticks** on matching UI beats.
+3. **High-Retention Visual Mechanics to Build Into `ShortsEngine`:**
+   - **F5 Front-Facing Sprint Anchor:** Cut back to your skin running toward camera 2–3x between B-roll/GUI clips (`CRk1BBQJ2VQ`, `wl4mJwhm95A`).
+   - **Semantic Caption Coloring:** Keep base captions pure white, highlighting danger/PvP terms in **Red** and money/perk numbers (`$1T`, `5%`, `Free`) in **Green/Gold/Cyan**.
+   - **Non-Intrusive Passive UI & Proof Overlays:** Top-right `"Advancement Made! Like the video!"` toast (`1.6s`), Sub+Bell cursor click (`2.6s–5.9s`), Server-List banner dividers, cropped Scoreboard balance zoom, 2D Emerald/Cash pops, and Blurred Pinned-Comment highlight CTA.
+

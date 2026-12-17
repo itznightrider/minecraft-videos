@@ -15,6 +15,7 @@ Use this skill alongside `cpvp-ad-factory` whenever creating, scripting, editing
 **Knowledge Base (`vault/`):**
 - [02b-Server-Encyclopedia.md](../../../vault/02b-Server-Encyclopedia.md) — Living verified CPVP Network command, GUI, economy, event & capture knowledge base
 - [27-Drive-Reference-Videos-Teardown.md](../../../vault/27-Drive-Reference-Videos-Teardown.md) — Empirical & visual teardown of 4 Google Drive CPVP ads (`2.mp4`–`5.mp4`)
+- [35-YouTube-Shorts-Reference-Teardown.md](../../../vault/35-YouTube-Shorts-Reference-Teardown.md) — Multimodal teardown of 8 viral YouTube Shorts promos (songs/BPMs, SFX, passive toast/UI VFX, semantic caption colors & solo hooks)
 - [19-Empirical-Benchmark-Teardown.md](../../../vault/19-Empirical-Benchmark-Teardown.md) — Real FFmpeg/FFprobe cut-cadence & loudness benchmarks
 - [20-Creator-Case-Studies-Deep-Dive.md](../../../vault/20-Creator-Case-Studies-Deep-Dive.md) — Camman18, DrDonutt/DonutSMP, Wemmbu/Marlowww, Console & `@itznightrider`
 - [21-Scriptwriting-Voice-and-Anti-Ad-Language.md](../../../vault/21-Scriptwriting-Voice-and-Anti-Ad-Language.md) — Anti-ad cliché bans & VoiceStudio phrasing

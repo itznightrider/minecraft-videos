@@ -9,7 +9,7 @@ description: >-
 
 # CPVP Network Ad Factory (`minecraft-videos`)
 
-Use this skill whenever the user asks to create, batch-generate, or iterate on short-form Minecraft advertising videos (TikTok / YouTube Shorts / Instagram Reels, `1080×1920`, `30fps` or `60fps`). **Also load the `minecraft-creator` skill** (`.agents/skills/minecraft-creator/SKILL.md`), read **`vault/02b-Server-Encyclopedia.md`** for live verified `cpvpnetwork.net` commands/GUIs, and read `vault/10-Lessons-Learned.md`.
+Use this skill whenever the user asks to create, batch-generate, or iterate on short-form Minecraft advertising videos (TikTok / YouTube Shorts / Instagram Reels, `1080×1920`, `30fps` or `60fps`). **Also load the `minecraft-creator` skill** (`.agents/skills/minecraft-creator/SKILL.md`), read **`vault/02b-Server-Encyclopedia.md`** for live verified `cpvpnetwork.net` commands/GUIs, **`vault/35-YouTube-Shorts-Reference-Teardown.md`** for the 8 YouTube Shorts song/SFX/VFX patterns, and **`vault/10-Lessons-Learned.md`**.
 
 ## 1. Brand & Workspace
 - **Repo Path:** `C:\Users\loren\.gemini\antigravity\scratch\minecraft-videos`
@@ -78,13 +78,16 @@ Pick or adapt a proven archetype (`vault/02b-Server-Encyclopedia.md`, `vault/03-
    - Never stack generic radio-commercial `--instruct` onto saved profiles, transcribe **post-polish `.mp3`** for exact timestamps, write natural spoken English (`"C P V P Network"`, `"cpvpnetwork dot net"`, `"free Crate Keys"`), and always listen to the `.mp3` via `read_file` before rendering!
 
 ### Step E — Compose, Render & Viral Audit
+- **Use `ShortsEngine` for Video 11+:** Define scenes cleanly in `src/config/video-XX.engine.json` (`ShortsEngineProps`) instead of cloning 600-line `VideoXXAd.tsx` compositions. Optimize heavy raw OBS/Flashback clips once with `node scripts/prep-footage.mjs <clip|dir>`. When new references are dropped into `vault/references/`, run `node scripts/ingest-reference.mjs <file.mp4>` to extract metrics and `4×3` contact sheets.
 - Use locally bundled `Montserrat` (`useBundledFonts()` in `src/config/fonts.ts`) so Headless Chrome never falls back to `Arial Black`.
 - For `@itznightrider` reference style, set `WordCaptions` `mode="reference-center"`: pure `#FFFFFF` white, natural sentence case, `0°` straight, `10px #000000` stroke, 1 word dead-center (`50%` Y). Keep `bottomOffsetPx: 340` for lower-caption compositions (`Video01Ad`).
 - Cut every `1.0–2.2s`, blend intentional non-pulsating scene-to-scene transitions (`whip`, `zoom-punch`, `flash` via `SceneTransition` with `beatPulse: false`, `exitZoom: false`, synced with punchy SFX at `0.34–0.52` clearly above `0.12–0.15` BGM — protect `<= -1.5 dB` peak with BGM ducking or FFmpeg soft-limiting rather than muting SFX), mix audio to **`-16` to `-17 dB` mean / `<= -1.5 dB` peak**, and end **`~0.15–0.3s`** after the final word.
-- Always pass `--gl=angle --concurrency=2` on Windows (avoids `<OffthreadVideo>` B-frame seek errors when mixing older clips):
+- Render fast previews (`--draft`) and QA-verified finals (`--final --analyze`) with `render-fast.mjs` (automatically handles `--gl=angle`, tuned concurrency, and `--props`):
   ```powershell
-  npx.cmd remotion render Video06Ad out/video-06-final.mp4 --gl=angle --concurrency=2
+  node scripts/render-fast.mjs --comp ShortsEngine --config src/config/video-11.engine.json --out out/video-11-draft.mp4 --draft
+  node scripts/render-fast.mjs --comp ShortsEngine --config src/config/video-11.engine.json --out out/video-11-final.mp4 --final --analyze
   ```
+  *(Pass `--concurrency=2 --no-hw` if older mixed B-frame clips hit `<OffthreadVideo>` seek errors, or pre-transcode them with `prep-footage.mjs`.)*
 - Run quantitative FFmpeg/FFprobe QA and verify tight `~1s` UI beats (`E` Inventory, `+$` popup) with mid-scene PNG extraction before shipping:
   ```powershell
   node scripts/analyze-video.mjs out/video-06-final.mp4
