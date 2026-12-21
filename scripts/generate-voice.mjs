@@ -42,7 +42,7 @@ function parseArgs(argv) {
     profileId: "",
     language: "English",
     speed: "1.0",
-    instruct: "",
+    instruct: null,
     seed: "",
     engineId: "omnivoice",
     raw: false,
@@ -68,7 +68,7 @@ function parseArgs(argv) {
     else if (key === "--transcribe-language" && val !== undefined) { args.transcribeLanguage = val; i++; }
   }
   if (!args.text) {
-    console.error("Usage: node scripts/generate-voice.mjs --text \"...\" --out public/audio/my-ad [--voice \"Puck\"] [--engine auto|gemini-live|gemini|kokoro|voicestudio|edge] [--engine-id omnivoice] [--language English] [--speed 1.08] [--instruct \"...\"] [--seed 42] [--raw]");
+    console.error("Usage: node scripts/generate-voice.mjs --text \"...\" --out public/audio/my-ad [--voice \"Puck\"] [--engine auto|gemini-live|gemini|voicestudio|edge] [--engine-id omnivoice] [--language English] [--speed 1.08] [--instruct \"...\"] [--seed 42] [--raw]");
     process.exit(1);
   }
   return args;
@@ -99,11 +99,6 @@ function resolveTool(name) {
     }
   }
   return null;
-}
-
-function resolveKokoroPython() {
-  const kokoroPy = path.join(os.homedir(), ".cache", "kokoro-onnx", ".venv", "Scripts", "python.exe");
-  return fs.existsSync(kokoroPy) ? kokoroPy : null;
 }
 
 function writePcm24kMonoWav(pcmBuffer, outPath) {
@@ -478,6 +473,28 @@ async function generateWithEdge(args, outBase) {
   }
 }
 
+async function transcribeWords(outBase, audioPath, language) {
+  const cliPath = resolveVoiceStudioCli();
+  if (!cliPath || !(await isVoiceStudioAlive())) return [];
+  const transcribePath = `${outBase}.transcribe.json`;
+  try {
+    execFileSync(
+      cliPath,
+      ["transcribe", "--format", "verbose_json", "--language", language || "en", "--overwrite", "-o", transcribePath, audioPath],
+      { stdio: "inherit", timeout: 45000 }
+    );
+    return extractWordsFromVerboseJson(JSON.parse(fs.readFileSync(transcribePath, "utf8")));
+  } catch (err) {
+    console.warn(`VoiceStudio transcribe failed (${err.message}); using weighted word timings fallback.`);
+    return [];
+  }
+}
+
+// Vocal tags such as <laugh> or <short pause> are performed, not spoken, so captions must not show them.
+function stripVocalTags(text) {
+  return text.replace(/<[a-z][a-z -]*>/gi, " ").replace(/\s+/g, " ").trim();
+}
+
 async function generateWithGemini(args, outBase) {
   const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
   if (!apiKey) {
@@ -487,9 +504,8 @@ async function generateWithGemini(args, outBase) {
   const wavPath = `${outBase}.wav`;
   const mp3Path = `${outBase}.mp3`;
   const voiceName = args.voice || "Puck";
-  const style =
-    args.instruct ||
-    "high-energy, punchy, genuinely hyped young American Minecraft TikTok/Shorts creator; explosive excited opening hook, fast engaging delivery, authentic excitement (never flat or sleepy)";
+  // Google advises a short style or none: long director's notes make delivery drift and sound acted.
+  const style = args.instruct ?? "excited, talking to a friend";
 
   console.log(`Gemini 3.8 Flash TTS (${voiceName}) -> synthesizing...`);
   const interaction = await client.interactions.create({
@@ -501,7 +517,7 @@ async function generateWithGemini(args, outBase) {
           {
             type: "text",
             text: args.text,
-            annotations: [{ type: "speech_metadata", style }],
+            ...(style ? { annotations: [{ type: "speech_metadata", style }] } : {}),
           },
         ],
       },
@@ -528,12 +544,14 @@ async function generateWithGemini(args, outBase) {
     getAudioDurationSec(wavPath) ||
     Math.max(2, args.text.split(/\s+/).length * 0.36);
 
+  const words = await transcribeWords(outBase, finalPath, args.transcribeLanguage);
+
   return {
     engine: "gemini-3.8-flash-tts",
     voice: voiceName,
     audioFile: path.basename(finalPath),
     durationSec: Number(durationSec.toFixed(3)),
-    words: estimateWordTimings(args.text, durationSec),
+    words: words.length > 0 ? words : estimateWordTimings(stripVocalTags(args.text), durationSec),
   };
 }
 
@@ -685,31 +703,7 @@ async function generateWithGeminiLive(args, outBase) {
     console.log(`Live transcript: ${transcriptClean}`);
   }
 
-  let words = [];
-  const transcribePath = `${outBase}.transcribe.json`;
-  const cliPath = resolveVoiceStudioCli();
-  if (cliPath && (await isVoiceStudioAlive())) {
-    try {
-      execFileSync(
-        cliPath,
-        [
-          "transcribe",
-          "--format", "verbose_json",
-          "--language", args.transcribeLanguage || "en",
-          "--overwrite",
-          "-o", transcribePath,
-          finalPath,
-        ],
-        { stdio: "inherit", timeout: 45000 }
-      );
-      if (fs.existsSync(transcribePath)) {
-        const parsed = JSON.parse(fs.readFileSync(transcribePath, "utf8"));
-        words = extractWordsFromVerboseJson(parsed);
-      }
-    } catch (err) {
-      console.warn(`VoiceStudio transcribe failed (${err.message}); using weighted word timings fallback.`);
-    }
-  }
+  let words = await transcribeWords(outBase, finalPath, args.transcribeLanguage);
   if (words.length === 0) {
     words = estimateWordTimings(args.text, durationSec);
   }
@@ -724,51 +718,6 @@ async function generateWithGeminiLive(args, outBase) {
   };
 }
 
-async function generateWithKokoro(args, outBase) {
-  const kokoroPython = resolveKokoroPython();
-  if (!kokoroPython) {
-    throw new Error("Kokoro Python venv not found at ~/.cache/kokoro-onnx/.venv/Scripts/python.exe");
-  }
-  const wavPath = `${outBase}.wav`;
-  const mp3Path = `${outBase}.mp3`;
-  const voiceName = args.voice || "am_michael";
-  const lang = args.language?.toLowerCase().startsWith("en")
-    ? "en-us"
-    : (args.language || "en-us");
-
-  execFileSync(
-    kokoroPython,
-    [
-      path.join(rootDir, "scripts", "kokoro-tts.py"),
-      "--text", args.text,
-      "--out", wavPath,
-      "--voice", voiceName,
-      "--speed", String(args.speed || "1.08"),
-      "--lang", lang,
-    ],
-    { stdio: "inherit" }
-  );
-
-  const ffmpeg = resolveTool("ffmpeg");
-  if (ffmpeg) {
-    polishWavToMp3(ffmpeg, wavPath, mp3Path, args.raw, true, args.speed);
-  }
-
-  const finalPath = ffmpeg ? mp3Path : wavPath;
-  const durationSec =
-    getAudioDurationSec(finalPath) ||
-    getAudioDurationSec(wavPath) ||
-    Math.max(2, args.text.split(/\s+/).length * 0.36);
-
-  return {
-    engine: "kokoro-onnx",
-    voice: voiceName,
-    audioFile: path.basename(finalPath),
-    durationSec: Number(durationSec.toFixed(3)),
-    words: estimateWordTimings(args.text, durationSec),
-  };
-}
-
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const outBase = path.resolve(rootDir, args.out.replace(/\.(mp3|wav|json)$/i, ""));
@@ -779,8 +728,6 @@ async function main() {
     result = await generateWithGeminiLive(args, outBase);
   } else if (args.engine === "gemini") {
     result = await generateWithGemini(args, outBase);
-  } else if (args.engine === "kokoro") {
-    result = await generateWithKokoro(args, outBase);
   } else if (args.engine === "voicestudio") {
     result = await generateWithVoiceStudio(args, outBase);
   } else if (args.engine === "edge") {
@@ -802,7 +749,7 @@ async function main() {
 
   const timingsPath = `${outBase}.timings.json`;
   fs.writeFileSync(timingsPath, JSON.stringify({
-    text: args.text,
+    text: stripVocalTags(args.text),
     ...result,
   }, null, 2));
 

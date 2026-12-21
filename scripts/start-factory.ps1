@@ -1,44 +1,51 @@
+# Opens OBS and starts the Minecraft instance directly with the right account. No Python.
+# -InstallShortcut only creates the Start menu entry "CPVP Factory" and starts nothing.
+param(
+  [string]$Instance = "",
+  [string]$Account = "",
+  [switch]$InstallShortcut
+)
 $ErrorActionPreference = "Stop"
 
-$repoDir = Split-Path -Parent $PSScriptRoot
-$obsDir = "C:\Program Files\obs-studio\bin\64bit"
-$obsExe = Join-Path $obsDir "obs64.exe"
-$pyExe = "C:\Users\loren\AppData\Local\Programs\Python\Python313\python.exe"
-$bridgeScript = Join-Path $PSScriptRoot "mc-desktop-bridge.py"
+# Personal defaults live in local/factory.json (not in Git)
+$localCfg = Join-Path $PSScriptRoot "..\local\factory.json"
+if (Test-Path $localCfg) {
+  $cfg = Get-Content $localCfg -Raw | ConvertFrom-Json
+  if (-not $Instance) { $Instance = $cfg.instance }
+  if (-not $Account) { $Account = $cfg.account }
+}
+if (-not $Instance) { $Instance = "CPVP-26.3-Fabric" }
+$launchArgs = "--launch `"$Instance`""
+if ($Account) { $launchArgs += " --profile `"$Account`"" }
+$accountText = if ($Account) { "account $Account" } else { "Prism default account" }
 
-if (-not (Get-Process obs64 -ErrorAction SilentlyContinue)) {
-  if (Test-Path $obsExe) {
-    Write-Host "Starting OBS Studio..."
-    Start-Process -FilePath $obsExe -WorkingDirectory $obsDir
-  } else {
-    Write-Warning "OBS Studio not found at $obsExe"
-  }
+$prism = @(
+  (Join-Path $env:LOCALAPPDATA "Programs\PrismLauncher\prismlauncher.exe"),
+  (Join-Path $env:ProgramFiles "PrismLauncher\prismlauncher.exe")
+) | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $prism) { throw "Prism Launcher not found. Run scripts\setup.ps1 first." }
+
+if ($InstallShortcut) {
+  $lnkPath = Join-Path ([Environment]::GetFolderPath("Programs")) "CPVP Factory.lnk"
+  $lnk = (New-Object -ComObject WScript.Shell).CreateShortcut($lnkPath)
+  $lnk.TargetPath = $prism
+  $lnk.Arguments = $launchArgs
+  $lnk.WorkingDirectory = Split-Path $prism
+  $lnk.IconLocation = "$prism,0"
+  $lnk.Save()
+  Write-Host "Start menu entry created: CPVP Factory ($Instance, $accountText)" -ForegroundColor Green
+  return
+}
+
+$obs = Join-Path $env:ProgramFiles "obs-studio\bin\64bit\obs64.exe"
+if (Get-Process obs64 -ErrorAction SilentlyContinue) {
+  Write-Host "OBS is already running."
+} elseif (Test-Path $obs) {
+  Start-Process -FilePath $obs -WorkingDirectory (Split-Path $obs)
+  Write-Host "OBS started."
 } else {
-  Write-Host "OBS Studio is already running."
+  Write-Warning "OBS not found at $obs"
 }
 
-$bridgeUp = $false
-try {
-  $res = Invoke-RestMethod -Uri "http://127.0.0.1:17492/status" -TimeoutSec 2
-  $bridgeUp = $true
-  Write-Host "mc-desktop-bridge already running (PID $($res.pid))."
-} catch {
-  $bridgeUp = $false
-}
-
-if (-not $bridgeUp) {
-  if (Test-Path $pyExe) {
-    Write-Host "Starting mc-desktop-bridge (press F9 anytime for panic-stop)..."
-    Start-Process -FilePath "powershell.exe" `
-      -WorkingDirectory $repoDir `
-      -ArgumentList @("-NoExit", "-Command", "& '$pyExe' '$bridgeScript'")
-  } else {
-    Write-Warning "Python 3.13 not found at $pyExe"
-  }
-}
-
-Write-Host ""
-Write-Host "Hands-Free Video Factory Ready:"
-Write-Host "  1. Open Prism Launcher -> CPVP-26.3-Fabric in windowed mode (F11)."
-Write-Host "  2. Select the 'record' scene in OBS Studio."
-Write-Host "  3. Press F9 anytime to stop the mouse companion immediately."
+Start-Process -FilePath $prism -WorkingDirectory (Split-Path $prism) -ArgumentList $launchArgs
+Write-Host "Minecraft is starting: $Instance, $accountText"

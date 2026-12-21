@@ -1,0 +1,623 @@
+{
+  "id": "Video16Ad",
+  "title": "I Lost My Kit And I Don't Even Care — CPVP Network",
+  "audioPath": "audio/video-16.mp3",
+  "timingsPath": "audio/video-16.timings.json",
+  "voiceVolume": 0.95,
+  "bgm": {
+    "path": "audio/bgm-funk-breakbeat.mp3",
+    "startFromSec": 8,
+    "volume": 0.13,
+    "fadeOutFrames": 18,
+    "impactSilence": {
+      "startSec": 8.56,
+      "endSec": 8.96,
+      "duckVolume": 0.01,
+      "rampFrames": 5
+    }
+  },
+  "fps": 60,
+  "overlapFrames": 4,
+  "semanticCaptions": false,
+  "captionWordColors": {
+    "gone": "#FF425E",
+    "free": "#4ADE80"
+  },
+  "pixelCaptions": false,
+  "pixelCta": false,
+  "ctaFontScale": 1.32,
+  "ctaStartSec": 20.398,
+  "endPadSec": 0.4,
+  "captionShifts": [
+    {
+      "startSec": 6.251,
+      "endSec": 6.881,
+      "offsetPx": -190
+    },
+    {
+      "startSec": 7.74,
+      "endSec": 8.958,
+      "offsetPx": -660
+    },
+    {
+      "startSec": 15.121,
+      "endSec": 16.59,
+      "offsetPx": 560
+    }
+  ],
+  "captionHideWindows": [
+    {
+      "startSec": 16.94,
+      "endSec": 17.96
+    }
+  ],
+  "screenFlashes": [
+    {
+      "triggerSec": 0,
+      "color": "white",
+      "durationFrames": 7,
+      "peakOpacity": 0.6
+    },
+    {
+      "triggerSec": 8.958,
+      "color": "white",
+      "durationFrames": 9,
+      "peakOpacity": 0.7
+    }
+  ],
+  "commandLabels": [
+    {
+      "triggerSec": 16.69,
+      "durationSec": 3.71,
+      "text": "IP: CPVPNETWORK.NET",
+      "topPx": 1500,
+      "fontSize": 66,
+      "color": "#FFFFFF",
+      "plain": true
+    },
+    {
+      "triggerSec": 16.69,
+      "durationSec": 3.71,
+      "text": "PORT: 19132",
+      "topPx": 1575,
+      "fontSize": 66,
+      "color": "#FFFFFF",
+      "plain": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "startSec": 0,
+      "durationSec": 1.353,
+      "footage": "footage/v16-fb-hook2.mp4",
+      "startFromSec": 0.32,
+      "framing": "cover",
+      "dim": 0,
+      "zoomFrom": 1,
+      "zoomAmount": 0.04,
+      "enterStyle": "hook-slam",
+      "exitStyle": "cut",
+      "sfx": "sfx/mc-explode.wav",
+      "sfxVolume": 0.5,
+      "impactShake": true
+    },
+    {
+      "id": "hook-b",
+      "startSec": 1.353,
+      "durationSec": 1.309,
+      "footage": "footage/v16-fb-hook.mp4",
+      "startFromSec": 0,
+      "framing": "cover",
+      "dim": 0,
+      "zoomFrom": 1,
+      "zoomAmount": 0.04,
+      "enterStyle": "cut",
+      "exitStyle": "cut",
+      "extraSfx": [
+        {
+          "src": "sfx/mc-explode.wav",
+          "delaySec": 0.62,
+          "volume": 0.44
+        }
+      ],
+      "impactShake": false
+    },
+    {
+      "id": "dont-care",
+      "startSec": 2.662,
+      "durationSec": 1.197,
+      "footage": "footage/v16-fb-bare.mp4",
+      "startFromSec": 2.45,
+      "framing": "cover",
+      "dim": 0,
+      "zoomFrom": 1,
+      "zoomAmount": 0.04,
+      "enterStyle": "cut",
+      "exitStyle": "cut",
+      "extraSfx": [
+        {
+          "src": "sfx/pop.wav",
+          "delaySec": 0,
+          "volume": 0.4
+        }
+      ]
+    },
+    {
+      "id": "most-servers",
+      "startSec": 3.859,
+      "durationSec": 0.99,
+      "footage": "footage/v16-fb-chop.mp4",
+      "startFromSec": 1.35,
+      "framing": "cover",
+      "dim": 0,
+      "zoomFrom": 1,
+      "zoomAmount": 0.04,
+      "enterStyle": "cut",
+      "exitStyle": "cut",
+      "saturation": {
+        "from": 0.35,
+        "to": 0.3,
+        "brightness": 1.15
+      },
+      "extraSfx": [
+        {
+          "src": "sfx/snap.wav",
+          "delaySec": 0.15,
+          "volume": 0.38
+        }
+      ]
+    },
+    {
+      "id": "hours",
+      "startSec": 4.849,
+      "durationSec": 1.402,
+      "footage": "footage/v16-fb-chop.mp4",
+      "startFromSec": 2.55,
+      "framing": "cover",
+      "dim": 0,
+      "zoomFrom": 1.22,
+      "zoomAmount": 0.04,
+      "enterStyle": "cut",
+      "exitStyle": "cut",
+      "saturation": {
+        "from": 0.3,
+        "to": 0.25,
+        "brightness": 1.15
+      },
+      "flipX": true,
+      "extraSfx": [
+        {
+          "src": "sfx/snap.wav",
+          "delaySec": 0.1,
+          "volume": 0.38
+        },
+        {
+          "src": "sfx/snap.wav",
+          "delaySec": 0.6,
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "id": "gone",
+      "startSec": 6.251,
+      "durationSec": 0.63,
+      "footage": "footage/v16-live-death-cut.mp4",
+      "startFromSec": 1.55,
+      "framing": "gui-push",
+      "dim": 0,
+      "zoomFrom": 1,
+      "zoomAmount": 0.04,
+      "enterStyle": "zoom-punch",
+      "exitStyle": "cut",
+      "guiViews": [
+        {
+          "atSec": 0,
+          "x": 960,
+          "y": 515,
+          "scale": 2.05
+        },
+        {
+          "atSec": 0.8,
+          "x": 960,
+          "y": 515,
+          "scale": 2.25
+        }
+      ],
+      "extraSfx": [
+        {
+          "src": "sfx/user-vineboom.wav",
+          "delaySec": 0,
+          "volume": 0.36,
+          "durationSec": 0.42
+        }
+      ]
+    },
+    {
+      "id": "watch",
+      "startSec": 6.881,
+      "durationSec": 0.859,
+      "footage": "footage/v16-fb-armor.mp4",
+      "startFromSec": 1.2,
+      "framing": "cover",
+      "dim": 0,
+      "zoomFrom": 1,
+      "zoomAmount": 0.04,
+      "enterStyle": "cut",
+      "exitStyle": "cut",
+      "extraSfx": []
+    },
+    {
+      "id": "kit-menu",
+      "startSec": 7.74,
+      "durationSec": 1.218,
+      "footage": "footage/v16-live-kit-cut.mp4",
+      "startFromSec": 1.28,
+      "framing": "gui-push",
+      "dim": 0,
+      "zoomFrom": 1,
+      "zoomAmount": 0.04,
+      "enterStyle": "zoom-punch",
+      "exitStyle": "cut",
+      "guiViews": [
+        {
+          "atSec": 0,
+          "x": 960,
+          "y": 560,
+          "scale": 1.95
+        },
+        {
+          "atSec": 0.3,
+          "x": 990,
+          "y": 560,
+          "scale": 1.98
+        },
+        {
+          "atSec": 0.8,
+          "x": 1170,
+          "y": 570,
+          "scale": 2.05
+        },
+        {
+          "atSec": 1.3,
+          "x": 1175,
+          "y": 570,
+          "scale": 2.12
+        }
+      ],
+      "extraSfx": [
+        {
+          "src": "sfx/mc-click.wav",
+          "delaySec": 0,
+          "volume": 0.44
+        },
+        {
+          "src": "sfx/mc-click.wav",
+          "delaySec": 0.92,
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "id": "boom",
+      "startSec": 8.958,
+      "durationSec": 0.743,
+      "footage": "footage/v16-fb-armor.mp4",
+      "startFromSec": 2.5,
+      "framing": "cover",
+      "dim": 0,
+      "zoomFrom": 1,
+      "zoomAmount": 0.04,
+      "enterStyle": "cut",
+      "exitStyle": "cut",
+      "impactShake": true,
+      "extraSfx": [
+        {
+          "src": "sfx/mc-equip-netherite.wav",
+          "delaySec": 0.36,
+          "volume": 0.36
+        },
+        {
+          "src": "sfx/mc-levelup.wav",
+          "delaySec": 0.4,
+          "volume": 0.34
+        }
+      ]
+    },
+    {
+      "id": "diamond",
+      "startSec": 9.701,
+      "durationSec": 0.897,
+      "footage": "footage/v16-fb-hold.mp4",
+      "startFromSec": 1.45,
+      "framing": "cover",
+      "dim": 0,
+      "zoomFrom": 1,
+      "zoomAmount": 0.04,
+      "enterStyle": "cut",
+      "exitStyle": "cut",
+      "extraSfx": [
+        {
+          "src": "sfx/mc-equip-netherite.wav",
+          "delaySec": 0,
+          "volume": 0.42
+        }
+      ]
+    },
+    {
+      "id": "sharp",
+      "startSec": 10.598,
+      "durationSec": 0.935,
+      "footage": "footage/v16-live-kit-cut.mp4",
+      "startFromSec": 18.5,
+      "framing": "gui-push",
+      "dim": 0,
+      "zoomFrom": 1,
+      "zoomAmount": 0.04,
+      "enterStyle": "cut",
+      "exitStyle": "cut",
+      "guiViews": [
+        {
+          "atSec": 0,
+          "x": 985,
+          "y": 830,
+          "scale": 2
+        },
+        {
+          "atSec": 0.9,
+          "x": 985,
+          "y": 850,
+          "scale": 2.2
+        }
+      ],
+      "extraSfx": [
+        {
+          "src": "sfx/mc-click.wav",
+          "delaySec": 0,
+          "volume": 0.42
+        }
+      ]
+    },
+    {
+      "id": "totems",
+      "startSec": 11.533,
+      "durationSec": 0.411,
+      "footage": "footage/v16-fb-rain.mp4",
+      "startFromSec": 2.55,
+      "framing": "cover",
+      "dim": 0,
+      "zoomFrom": 1,
+      "zoomAmount": 0.04,
+      "enterStyle": "cut",
+      "exitStyle": "cut",
+      "extraSfx": [
+        {
+          "src": "sfx/mc-totem.wav",
+          "delaySec": 0,
+          "volume": 0.38,
+          "durationSec": 1
+        }
+      ]
+    },
+    {
+      "id": "crystals",
+      "startSec": 11.944,
+      "durationSec": 0.456,
+      "footage": "footage/v16-fb-hold.mp4",
+      "startFromSec": 4,
+      "framing": "cover",
+      "dim": 0,
+      "zoomFrom": 1.12,
+      "zoomAmount": 0.04,
+      "enterStyle": "cut",
+      "exitStyle": "cut",
+      "objectPosition": "center 60%",
+      "extraSfx": [
+        {
+          "src": "sfx/mc-glass.wav",
+          "delaySec": 0,
+          "volume": 0.38
+        }
+      ]
+    },
+    {
+      "id": "free",
+      "startSec": 12.4,
+      "durationSec": 0.796,
+      "footage": "footage/v16-live-kit-cut.mp4",
+      "startFromSec": 5.2,
+      "framing": "gui-push",
+      "dim": 0,
+      "zoomFrom": 1,
+      "zoomAmount": 0.04,
+      "enterStyle": "zoom-punch",
+      "exitStyle": "cut",
+      "guiViews": [
+        {
+          "atSec": 0,
+          "x": 960,
+          "y": 560,
+          "scale": 1.9
+        },
+        {
+          "atSec": 1,
+          "x": 960,
+          "y": 600,
+          "scale": 2.1
+        }
+      ],
+      "extraSfx": [
+        {
+          "src": "sfx/mc-orb.wav",
+          "delaySec": 0.18,
+          "volume": 0.44
+        }
+      ]
+    },
+    {
+      "id": "best-part",
+      "startSec": 13.196,
+      "durationSec": 1.252,
+      "footage": "footage/v16-fb-rain.mp4",
+      "startFromSec": 3.35,
+      "framing": "cover",
+      "dim": 0,
+      "zoomFrom": 1,
+      "zoomAmount": 0.04,
+      "enterStyle": "cut",
+      "exitStyle": "cut",
+      "extraSfx": [
+        {
+          "src": "sfx/mc-orb.wav",
+          "delaySec": 0.75,
+          "volume": 0.34
+        }
+      ]
+    },
+    {
+      "id": "again",
+      "startSec": 14.448,
+      "durationSec": 0.673,
+      "footage": "footage/v16-fb-hook2.mp4",
+      "startFromSec": 0.35,
+      "framing": "cover",
+      "dim": 0,
+      "zoomFrom": 1,
+      "zoomAmount": 0.04,
+      "enterStyle": "cut",
+      "exitStyle": "cut",
+      "impactShake": true,
+      "extraSfx": [
+        {
+          "src": "sfx/mc-explode.wav",
+          "delaySec": 0.12,
+          "volume": 0.4
+        }
+      ]
+    },
+    {
+      "id": "fifteen",
+      "startSec": 15.121,
+      "durationSec": 1.469,
+      "footage": "footage/v16-live-kit-cut.mp4",
+      "startFromSec": 1.34,
+      "framing": "gui-push",
+      "dim": 0,
+      "zoomFrom": 1,
+      "zoomAmount": 0.04,
+      "enterStyle": "cut",
+      "exitStyle": "cut",
+      "guiViews": [
+        {
+          "atSec": 0,
+          "x": 1165,
+          "y": 590,
+          "scale": 2
+        },
+        {
+          "atSec": 0.5,
+          "x": 1178,
+          "y": 610,
+          "scale": 2.14
+        }
+      ],
+      "extraSfx": [
+        {
+          "src": "sfx/mc-click.wav",
+          "delaySec": 0,
+          "volume": 0.4
+        },
+        {
+          "src": "sfx/mc-orb.wav",
+          "delaySec": 0.5,
+          "volume": 0.4
+        }
+      ]
+    },
+    {
+      "id": "join",
+      "startSec": 16.59,
+      "durationSec": 2.132,
+      "footage": "footage/v16-fb-spawn.mp4",
+      "startFromSec": 0.1,
+      "framing": "cover",
+      "dim": 0,
+      "zoomFrom": 1,
+      "zoomAmount": 0.04,
+      "enterStyle": "zoom-punch",
+      "exitStyle": "cut",
+      "overlay": "center-logo",
+      "extraSfx": [
+        {
+          "src": "sfx/whoosh.wav",
+          "delaySec": 0,
+          "volume": 0.38
+        },
+        {
+          "src": "sfx/impact.wav",
+          "delaySec": 0.37,
+          "volume": 0.36
+        }
+      ],
+      "logoStartSec": 0.37,
+      "logoEndSec": 1.42,
+      "logoWidth": 760
+    },
+    {
+      "id": "first-one",
+      "startSec": 18.722,
+      "durationSec": 1.676,
+      "footage": "footage/v16-fb-armor.mp4",
+      "startFromSec": 1.55,
+      "framing": "cover",
+      "dim": 0,
+      "zoomFrom": 1,
+      "zoomAmount": 0.04,
+      "enterStyle": "cut",
+      "exitStyle": "cut",
+      "extraSfx": [
+        {
+          "src": "sfx/mc-click.wav",
+          "delaySec": 0,
+          "volume": 0.4
+        },
+        {
+          "src": "sfx/mc-equip-netherite.wav",
+          "delaySec": 0.95,
+          "volume": 0.46
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "startSec": 20.398,
+      "durationSec": 1.572,
+      "footage": "footage/v16-fb-hold.mp4",
+      "startFromSec": 1.9,
+      "framing": "cover",
+      "dim": 0,
+      "zoomFrom": 1,
+      "zoomAmount": 0.04,
+      "enterStyle": "zoom-punch",
+      "exitStyle": "cut",
+      "overlay": "drive-blur-cta",
+      "blurPx": 10,
+      "ctaPrimary": "IP: CPVPNETWORK.NET",
+      "ctaSecondary": "PORT: 19132",
+      "ctaShowPrimaryAfterSec": 0.02,
+      "extraSfx": [
+        {
+          "src": "sfx/whoosh.wav",
+          "delaySec": 0,
+          "volume": 0.34
+        },
+        {
+          "src": "sfx/mc-levelup.wav",
+          "delaySec": 1,
+          "volume": 0.34
+        }
+      ]
+    }
+  ]
+}

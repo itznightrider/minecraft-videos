@@ -9,6 +9,10 @@ description: >-
 
 # CPVP Network Ad Factory (`minecraft-videos`)
 
+> **Start with `START-HERE.md`.** It holds the current setup, style and workflow (Video 16 standard, 2026-12-21) and overrides anything older below, including pixel captions, toasts, like requests and `F1/F5` rules.
+
+> **Current rule (2026-12-21), overrides anything older below:** No Python. Start with `scripts/start-factory.ps1` (instance `CPVP-26.3-Fabric`, account from `local/factory.json`). Mouse and menus run through **computer use** (Claude) — there is no Python bridge any more. Never start or recreate `mc-desktop-bridge.py` or `mc-mouse.mjs`. `--engine kokoro` is removed. For `--engine gemini`, keep `--instruct` to a few words or empty, use tags like `<laugh>` and `<short pause>` in the text, and compare voices with `node scripts/audition-voices.mjs`.
+
 Use this skill whenever the user asks to create, batch-generate, or iterate on short-form Minecraft advertising videos (TikTok / YouTube Shorts / Instagram Reels, `1080×1920`, `30fps` or `60fps`). **Also load the `minecraft-creator` skill** (`.agents/skills/minecraft-creator/SKILL.md`), read **`vault/02b-Server-Encyclopedia.md`** for live verified `cpvpnetwork.net` commands/GUIs, **`vault/35-YouTube-Shorts-Reference-Teardown.md`** for the 8 YouTube Shorts song/SFX/VFX patterns, and **`vault/10-Lessons-Learned.md`**.
 
 ## 1. Brand & Workspace
@@ -61,7 +65,7 @@ Pick or adapt a proven archetype (`vault/02b-Server-Encyclopedia.md`, `vault/03-
    - **Flashy First 5s, Selective Flashback & `F1/F5` Live Footage (`Video 13+`):** Open on Frame 0 with `enterStyle: "hook-slam"` (`scale 1.28→1.0`, `blur 10→0`, `brightness 1.55→1.0`) + white radial `ScreenTintFlash` (`peakOpacity: 0.78`) + `impactShake` + layered `user-vineboom` + `whoosh` + `user-shutter`, followed by gold/green beat flashes in `0–5s` and a spoken **reason to like** (*"Like right now so you don't lose this IP."*) synced with the **`620×124` `AdvancementToast`** (`"Like to save this IP!"`, `72×72` icon, `23px`/`22–25px` `Silkscreen`) + `mc-levelup`/`mc-orb`. Keep standalone `PixelEmojiPop` icons (like `clock.png`) around **`160–168px`** so they read clearly on phones. Prefer **HUD-free `F1` + `F5` front-facing live OBS clips** (`F1` also hides `mcpfabric`'s `"AI has control"` banner!) and eye-level Spawn NPC walks over sterile empty distant Flashback flyovers (keep Flashback selective for dynamic action/orbit moments); never set `flipX: true` over readable world holograms, and use `guiShiftX: -95` on wide right-side tooltips like `SAVE LAYOUT`. **Never drop loud `mc-explode.wav`/`mc-totem.wav` or abrupt BGM cutouts over unrelated narration (like `"Mace duels"`)** — match SFX strictly to the spoken beat (`whoosh` + `mc-orb` for clean bridges). (Pass `-update 1` to FFmpeg `9.1` single-frame PNG extractions, `level=false` on `alimiter=limit=0.83:level=false:attack=1:release=40`, and join Survival via the `Server Selector` End Crystal slot if a lobby NPC temporarily says `Maintenance`.)
    - **Shader Sharpness, Live GUI Framing & Smooth Backgrounds:** Always render background video with Remotion `<OffthreadVideo>` (NEVER `<Video>`) at `playbackRate: 1.0` on `60fps` clips so backgrounds never stutter/lag. Keep gameplay, `/spawn`, and GUI crops sharp (`blurPx: 0`, `dim: 0.08–0.16`). Frame live `1920×1080` menu recordings via `LiveGuiVideoLayer` (`guiScaleWidth: ~2420`, `guiShiftX: -50` to `-75` for unclipped right-side tooltips over a darkened, blurred live duplicate `<OffthreadVideo>`) and full-bleed `"cover"` world/combat clips with `objectPosition: "56%–62% 50%"` to push left-side chat off-screen—never fall back to static PNG chest cards when live capture is possible. Always capture authentic tools/actions (hold a **Sword** for `1-tick` Bamboo insta-slicing, click the Spawn `RANDOM TELEPORT` globe, open `E` inventory after claiming `/kit`) and **in-game visual stagecraft** (`vault/27`). Pop transparent `logo.png` on a dedicated top-down birds-eye spawn beat with captions paused (or `top: 340`), and hide `WordCaptions` (`hideAfterSec`) when the 2-line blur CTA (`CleanCtaOverlay`) appears.
 
-### Step D — Voiceover (`--engine gemini`, `--engine kokoro`, or VoiceStudio) + BGM + SFX
+### Step D — Voiceover (`--engine gemini`, or VoiceStudio) + BGM + SFX
 1. Generate base SFX & BGM (`node scripts/generate-sfx.mjs` / `generate-bgm.mjs`), and check the user's creator asset folder `C:\Users\loren\Desktop\Videos\` (`SFX\`: `Button_Plate Click`, `level-up`, `Minecraft Anvil`, `pop-sfx`, `Riser`, `typing-sound-effect`, `camera shutter`, `Vine Boom`; `Backround Music\`: e.g. `bgm-infraction-rock.mp3`). Layer sound effects actively across UI clicks, typing/commands, item pickups, transitions, and punchlines.
 2. Synthesize **high-energy, punchy creator VO** (explosive scroll-stopping energy right from syllable 1, bright excited inflection — default in `scripts/generate-voice.mjs` for both `gemini-live` and `gemini`, never flat or sleepy, never cheesy radio-announcer) via:
    - **Gemini 4 Live (`gemini-4-live`, DEFAULT, requires `GEMINI_API_KEY` in env or `.env`):**
@@ -71,10 +75,6 @@ Pick or adapt a proven archetype (`vault/02b-Server-Encyclopedia.md`, `vault/03-
    - **Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`, fallback):**
      ```powershell
      node scripts/generate-voice.mjs --engine gemini --voice "Puck" --text "..." --out public/audio/<slug>
-     ```
-   - **Local Kokoro-82M (`kokoro-onnx`, free/unlimited, 0 VRAM, <1s):**
-     ```powershell
-     node scripts/generate-voice.mjs --engine kokoro --voice "am_michael:0.55,am_puck:0.45" --speed 1.08 --text "..." --out public/audio/<slug>
      ```
    - **Or local VoiceStudio CLI** (`omnivoice`, **`"GenZ Creator"`** `4dd1ff9f`, `2.4 GB` VRAM, run `voicestudio.exe stop` before render):
      ```powershell
@@ -101,10 +101,28 @@ Pick or adapt a proven archetype (`vault/02b-Server-Encyclopedia.md`, `vault/03-
 - Inspect the rendered MP4 + audio via `read_file` and score all 6 criteria from `vault/07-TikTok-Reference-Brief.md` (`>= 8.0/10` on every criterion before shipping).
 
 ## 4. Workflow Modes (Direct Single-Agent Default vs Optional `/swarm`)
-- **Direct Single-Agent Mode (Preferred for fast iteration):** Execute scripts, TTS (`--engine kokoro`), Remotion renders, QA checks, and vault updates directly in one turn without swarm overhead unless the user explicitly invokes `/swarm`.
+- **Direct Single-Agent Mode (Preferred for fast iteration):** Execute scripts, TTS, Remotion renders, QA checks, and vault updates directly in one turn without swarm overhead unless the user explicitly invokes `/swarm`.
 - **Optional 5-Agent `/swarm` Pipeline** (use strict non-overlapping ownership and `@mention` handoffs):
   - `researcher` *(pin to high-reasoning model)* -> Scouts trends + `cpvpnetwork.net` (`mcpfabric` + `catalog-footage.mjs`), evaluates on fit/autonomous feasibility/uniqueness -> hands off to `scripter`
   - `scripter` -> `vault/XX-...md` + `src/config/...json`
   - `filmer` -> `public/footage/*` (MCP capture + Flashback export)
   - `editor` -> `src/*`, `scripts/*`, `public/audio/*`, `public/sfx/*`, `out/*`
   - `reviewer` -> read-only audit into `vault/XX-...md` (rejects `< 8/10` back to `filmer`/`editor`)
+
+## Style Standard From The Real TikToks (2026-12-21, overrides older style rules here)
+
+Read `vault/43-TikTok-Deep-Analysis-Nightrider-Spruce.md` before writing any script. Short version:
+
+- **Script:** claim with stakes -> "You see..." -> complication -> "and that's not even the worst part" -> "so I found a solution" -> ONE benefit -> IP on screen. 55-75 words. No feature list.
+- **Picture:** show the spoken word literally with a staged in-game gag. New shot about every 1.7s, player large and centred, daylight, slow camera move. At most one dark or grey shot.
+- **Text:** one white Montserrat word dead centre. One red bad word and one green good word at most. Logo pop on "CPVP Network", then a 2s blurred IP/PORT card.
+- **Leave out unless the user asks:** like request, toast, counter, emoji pops, command labels.
+- **Never:** unproven claims about real people, or other creators' face cams.
+- Show the user script and shotlist and get a yes before filming.
+- **AIDA check before showing any script:** action on frame 0 plus an open question; a new turn before halfway; the reward shown on the player; exact join steps with a reason to do it now and the IP visible 4s+. Any "no" = rewrite. Full list in `vault/44-Video-16-Concept.md`.
+
+## New Song + New Format Every Video (user rule, 2026-12-21)
+Read `vault/45-Fresh-Ideas-and-Song-Rotation.md` before every script. Never repeat an earlier song or format; bring original ideas. The Video 16 look is a quality base, not a template.
+
+## Improvement Loop (user rule, 2026-12-21)
+Read `vault/46-Improvement-Loop.md` before every script: three fixes from the last review plus one experiment, self-review after the render, real stats after posting.

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
 const ROOT = process.cwd();
@@ -73,31 +74,28 @@ function main() {
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const chosenJar = jars[0].full;
-  const pyCmd = process.platform === "win32" ? "python" : "python3";
+  // A JAR is a ZIP: the bsdtar that ships with Windows 10/11 and macOS reads it, Linux uses unzip.
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "mc-icons-"));
+  const summary = { extracted: 0, total: Object.keys(ICON_MAP).length, missing: [] };
+  try {
+    for (const [entry, outName] of Object.entries(ICON_MAP)) {
+      try {
+        if (process.platform === "linux") {
+          execFileSync("unzip", ["-qo", chosenJar, entry, "-d", tmpDir], { stdio: "ignore" });
+        } else {
+          const tar = process.platform === "win32" ? path.join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe") : "tar";
+          execFileSync(tar, ["-xf", chosenJar, "-C", tmpDir, entry], { stdio: "ignore" });
+        }
+        fs.copyFileSync(path.join(tmpDir, ...entry.split("/")), path.join(OUT_DIR, outName));
+        summary.extracted++;
+      } catch {
+        summary.missing.push(entry);
+      }
+    }
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 
-  const pyScript = `
-import json, os, sys, zipfile
-jar_path, out_dir, mapping_json = sys.argv[1], sys.argv[2], sys.argv[3]
-mapping = json.loads(mapping_json)
-extracted = 0
-missing = []
-with zipfile.ZipFile(jar_path, "r") as z:
-    names = set(z.namelist())
-    for zip_entry, out_name in mapping.items():
-        if zip_entry not in names:
-            missing.append(zip_entry)
-            continue
-        with z.open(zip_entry) as src, open(os.path.join(out_dir, out_name), "wb") as dst:
-            dst.write(src.read())
-        extracted += 1
-print(json.dumps({"extracted": extracted, "total": len(mapping), "missing": missing}))
-`;
-
-  const outJson = execFileSync(pyCmd, ["-c", pyScript, chosenJar, OUT_DIR, JSON.stringify(ICON_MAP)], {
-    encoding: "utf8",
-  }).trim();
-
-  const summary = JSON.parse(outJson);
   console.log(
     `[extract-mc-icons] Extracted ${summary.extracted}/${summary.total} vanilla sprites from ${path.basename(chosenJar)} -> public/icons/mc/`,
   );

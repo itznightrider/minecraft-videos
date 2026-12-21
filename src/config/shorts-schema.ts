@@ -88,12 +88,44 @@ export interface ShortsHideWindow {
   endSec: number;
 }
 
+export interface ShortsMoneyTrack {
+  startSec: number;
+  endSec: number;
+  from: number;
+  steps: Array<{ atSec: number; to: number; countSec?: number; color?: string }>;
+  label?: string;
+  color?: string;
+  topPx?: number;
+  fontSize?: number;
+}
+
+export interface ShortsCommandLabel {
+  triggerSec: number;
+  durationSec?: number;
+  text: string;
+  topPx?: number;
+  fontSize?: number;
+  color?: string;
+  /** No quotes, no fly-out: a line that simply stays on screen. */
+  plain?: boolean;
+}
+
+/** Camera view on a 1920x1080 capture: centre in source pixels + scale. */
+export interface ShortsGuiView {
+  atSec: number;
+  x: number;
+  y: number;
+  scale: number;
+}
+
 export interface ShortsSceneConfig {
   id: string;
   startSec: number;
   durationSec: number;
   footage: string;
-  framing: "cover" | "gui-live";
+  framing: "cover" | "gui-live" | "gui-push";
+  guiViews?: ShortsGuiView[];
+  saturation?: { from: number; to: number; durationSec?: number; brightness?: number };
   startFromSec?: number;
   playbackRate?: number;
   filter?: string;
@@ -145,7 +177,16 @@ export interface ShortsEngineProps {
   fps?: number;
   overlapFrames?: number;
   semanticCaptions?: boolean;
+  /** Colours single caption words (lower-case key) when semanticCaptions is off. */
+  captionWordColors?: Record<string, string>;
+  /** Moves centred captions up/down for a while so they do not cover menu text. */
+  captionShifts?: Array<ShortsHideWindow & { offsetPx: number }>;
   pixelCaptions?: boolean;
+  /** Overrides pixelCaptions for the IP/PORT end card. */
+  pixelCta?: boolean;
+  ctaFontScale?: number;
+  moneyTracks?: ShortsMoneyTrack[];
+  commandLabels?: ShortsCommandLabel[];
   ctaStartSec?: number;
   endPadSec?: number;
   captionHideWindows?: ShortsHideWindow[];

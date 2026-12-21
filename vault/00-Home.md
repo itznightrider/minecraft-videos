@@ -72,3 +72,7 @@ node scripts/generate-voice.mjs --engine voicestudio --engine-id omnivoice --voi
 npx.cmd remotion render Video02Ad out/video-02-final.mp4 --gl=angle
 node scripts/analyze-video.mjs out/video-02-final.mp4
 ```
+- [[43-TikTok-Deep-Analysis-Nightrider-Spruce]] — Style standard from 17 real TikToks
+- [[44-Video-16-Concept]] — Draft concept
+- [[45-Fresh-Ideas-and-Song-Rotation]]
+- [[46-Improvement-Loop]]

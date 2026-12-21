@@ -1,6 +1,6 @@
 # AI Updates & Selective Sync Log
 
-**Latest Update ID:** `2026-12-21-v8`
+**Latest Update ID:** `2026-12-21-v9`
 
 > **For any AI agent (Antigravity, Claude Code, Cursor, Codex) starting on another machine (e.g. your laptop):**
 > Run `-Check` first to see what changed without touching local files, then run `sync-updates.ps1` to pull **only important repo updates** (skills, Obsidian vault, AI rules, scripts, Remotion `src/`, `public/fonts/`, `public/icons/`, `package*.json`) while leaving your local `public/footage/`, `public/audio/`, `out/`, and `mods-26.3/` completely untouched!
@@ -15,6 +15,18 @@ powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1
 # 3. Pull ONLY skills + Obsidian vault + AI rules (zero code edits)
 powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1 -SkillsAndVaultOnly
 ```
+
+---
+
+## [2026-12-21-v9] START-HERE.md, Video 14-16, New Style Standard & Safe Personal Folder
+
+- **`START-HERE.md`:** one guide from zero to first video. Wins over older notes. New install prompt in `README.md` and `AGENTS.md`.
+- **New style (approved with Video 16):** story script, player large, daylight, one white Montserrat word, logo pop, IP/port 4s+. No like request, toast or counter by default (`vault/43`, `44`).
+- **Song and idea rotation (`vault/45`) and improvement loop (`vault/46`).**
+- **`local/`:** own account, music folder and log. Not in Git, never overwritten. `start-factory.ps1` reads `local/factory.json`.
+- **Engine:** `captionWordColors`, `captionShifts`, plain command labels, story overlays. Example builder in `scripts/examples/`.
+- **No Python:** mouse and menus run through computer use. `mc-desktop-bridge.py`, `mc-mouse.mjs` and `kokoro-tts.py` are gone.
+- **`.mcp.json`** for Claude Code, `scripts/audition-voices.mjs` to compare voices.
 
 ---
 

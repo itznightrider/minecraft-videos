@@ -8,6 +8,7 @@ $ErrorActionPreference = "Stop"
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 
 $DocsAndSkillsPaths = @(
+  "START-HERE.md",
   "UPDATES.md",
   "AGENTS.md",
   "GEMINI.md",
@@ -20,6 +21,7 @@ $DocsAndSkillsPaths = @(
 
 $CoreCodePaths = @(
   "scripts",
+  ".mcp.json",
   "src",
   "public/fonts",
   "public/icons",
@@ -80,18 +82,33 @@ try {
     return
   }
 
+  # Files removed upstream cannot be checked out, so only take files that still exist there
+  $toCheckout = @(& git diff --name-only --diff-filter=d HEAD "origin/$Branch" -- @ImportantPaths | Where-Object { $_ -and $_.Trim().Length -gt 0 })
+
+  # Back up locally edited files before anything is overwritten
+  $edited = @(& git diff --name-only HEAD | Where-Object { $toCheckout -contains $_ -and (Test-Path $_) })
+  if ($edited.Count -gt 0) {
+    $backupDir = Join-Path $RepoRoot ("local\backup-" + (Get-Date -Format "yyyyMMdd-HHmmss"))
+    foreach ($f in $edited) {
+      $dest = Join-Path $backupDir $f
+      New-Item -ItemType Directory -Path (Split-Path $dest) -Force | Out-Null
+      Copy-Item $f $dest -Force
+    }
+    Write-Host "Saved $($edited.Count) locally edited file(s) to $backupDir" -ForegroundColor Yellow
+  }
+
   $dirtyTracked = @(& git status --porcelain --untracked-files=no | Where-Object { $_ -and $_.Trim().Length -gt 0 })
   if ($dirtyTracked.Count -eq 0 -and -not $SkillsAndVaultOnly -and $behindCount -gt 0) {
     Write-Host "`nClean tracked working tree -> fast-forwarding via git pull --ff-only origin $Branch..." -ForegroundColor Yellow
     & git pull --ff-only origin $Branch
     if ($LASTEXITCODE -ne 0) {
       Write-Host "Fast-forward skipped; selectively checking out only important files..." -ForegroundColor Yellow
-      & git checkout "origin/$Branch" -- @changedImportant
+      & git checkout "origin/$Branch" -- @toCheckout
       if ($LASTEXITCODE -ne 0) { throw "Selective checkout failed" }
     }
   } else {
     Write-Host "`nSelectively updating ONLY important paths from origin/$Branch (local footage/audio/out/mods untouched)..." -ForegroundColor Yellow
-    & git checkout "origin/$Branch" -- @changedImportant
+    & git checkout "origin/$Branch" -- @toCheckout
     if ($LASTEXITCODE -ne 0) { throw "Selective checkout failed" }
   }
 

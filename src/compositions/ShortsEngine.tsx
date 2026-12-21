@@ -29,6 +29,7 @@ import {
   ScreenTintFlash,
 } from "../components/ReferenceVfx";
 import { SmoothCrossWrapper } from "../components/SmoothTransition";
+import { CommandLabel, GuiPushLayer, MoneyTrack, SaturationRamp } from "../components/StoryOverlays";
 import { WordCaptions } from "../components/WordCaptions";
 
 interface LiveGuiLayerProps {
@@ -272,8 +273,14 @@ export const ShortsEngine: React.FC<ShortsEngineProps> = ({
   overlapFrames = 6,
   semanticCaptions = false,
   pixelCaptions = false,
+  pixelCta,
+  ctaFontScale,
+  moneyTracks = [],
+  commandLabels = [],
   ctaStartSec,
   captionHideWindows = [],
+  captionWordColors,
+  captionShifts,
   impactFlashes = [],
   screenFlashes = [],
   advancementToasts = [],
@@ -321,8 +328,15 @@ export const ShortsEngine: React.FC<ShortsEngineProps> = ({
         const baseDur = Math.max(20, Math.round(scene.durationSec * fps));
         const seqDur = isLast ? baseDur : baseDur + overlapFrames;
 
-        const mediaNode =
-          scene.framing === "gui-live" ? (
+        const rawMedia =
+          scene.framing === "gui-push" ? (
+            <GuiPushLayer
+              footage={scene.footage}
+              startFromSec={scene.startFromSec ?? 0}
+              playbackRate={scene.playbackRate ?? 1}
+              views={scene.guiViews ?? [{ atSec: 0, x: 960, y: 540, scale: 1.87 }]}
+            />
+          ) : scene.framing === "gui-live" ? (
             <LiveGuiLayer
               footage={scene.footage}
               startFromSec={scene.startFromSec ?? 0}
@@ -352,6 +366,18 @@ export const ShortsEngine: React.FC<ShortsEngineProps> = ({
               objectPosition={scene.objectPosition ?? "center center"}
             />
           );
+        const mediaNode = scene.saturation ? (
+          <SaturationRamp
+            from={scene.saturation.from}
+            to={scene.saturation.to}
+            brightness={scene.saturation.brightness}
+            durationSec={scene.saturation.durationSec ?? scene.durationSec}
+          >
+            {rawMedia}
+          </SaturationRamp>
+        ) : (
+          rawMedia
+        );
 
         return (
           <React.Fragment key={scene.id}>
@@ -444,7 +470,8 @@ export const ShortsEngine: React.FC<ShortsEngineProps> = ({
                       primary={scene.ctaPrimary ?? "IP: CPVPNETWORK.NET"}
                       secondary={scene.ctaSecondary ?? "PORT: 19132"}
                       showPrimaryAfterSec={scene.ctaShowPrimaryAfterSec ?? 0.1}
-                      pixelFont={pixelCaptions}
+                      pixelFont={pixelCta ?? pixelCaptions}
+                      fontScale={ctaFontScale}
                     />
                   ) : null}
                 </IntroDropZoom>
@@ -487,6 +514,14 @@ export const ShortsEngine: React.FC<ShortsEngineProps> = ({
         />
       ))}
 
+      {moneyTracks.map((track, idx) => (
+        <MoneyTrack key={`money-${idx}`} track={track} />
+      ))}
+
+      {commandLabels.map((label, idx) => (
+        <CommandLabel key={`cmd-${idx}`} label={label} />
+      ))}
+
       {advancementToasts.map((toast, idx) => (
         <AdvancementToast
           key={`adv-toast-${idx}`}
@@ -504,6 +539,8 @@ export const ShortsEngine: React.FC<ShortsEngineProps> = ({
           words={words}
           mode="reference-center"
           semanticColors={semanticCaptions}
+          wordColors={captionWordColors}
+          shifts={captionShifts}
           pixelFont={pixelCaptions}
           hideWindows={captionHideWindows}
           hideAfterSec={ctaStartSec}
