@@ -175,3 +175,33 @@ Distilled from multimodal analysis of 8 user-selected YouTube Shorts (`vcQXR9afH
    - **Semantic Caption Coloring:** Keep base captions pure white, highlighting danger/PvP terms in **Red** and money/perk numbers (`$1T`, `5%`, `Free`) in **Green/Gold/Cyan**.
    - **Non-Intrusive Passive UI & Proof Overlays:** Top-right `"Advancement Made! Like the video!"` toast (`1.6s`), Sub+Bell cursor click (`2.6s–5.9s`), Server-List banner dividers, cropped Scoreboard balance zoom, 2D Emerald/Cash pops, and Blurred Pinned-Comment highlight CTA.
 
+---
+
+## 12. Authentic Minecraft Pixel Icons & UI Style (`vault/37`)
+
+1. **Minecraft-Native Visuals Only (Zero SaaS Pills or Unicode Emojis):**
+   - Never render generic Unicode emojis, soft rounded SaaS pills, or non-Minecraft meme PNGs. Every toast, metric card, and stamp in `ShortsEngine` (`ReferenceVfx.tsx`) uses **pixel-art sprites rendered with `imageRendering: "pixelated"`** inside authentic Minecraft chrome (`toast-advancement.png` backing, dark-purple `#5000FF` hover tooltip borders, or crisp pixel-bordered crimson stamps).
+2. **Curated Library (`public/icons/mc/` + `public/icons/mc-emoji/`):**
+   - `public/icons/mc/` holds 14 official vanilla `minecraft-26.3-client.jar` textures (extracted via `node scripts/extract-mc-icons.mjs`: `toast-advancement.png`, `emerald.png`, `totem.png`, `end-crystal.png`, `diamond-sword.png`, `bamboo.png`, `barrier.png`, etc.).
+   - `public/icons/mc-emoji/` holds **only** the 31 clean Minecraft pixel-art icons from the CPVP Discord pack (`money-stack.png`, `edit-kit.png`, `red-x.png`, `warning.png`, `check.png`, `crown.png`, `trophy.png`, `medal-1/2/3.png`, colored crystals, `earth.png`, `gavel.png`, etc.) — all off-style meme/photo tiles intentionally excluded. Only pick icons that genuinely match the beat.
+3. **Permanent Quality & Authenticity Rules (Video 12+):**
+   - **Real Footage Authenticity Rule:** Never talk about or critique another server (e.g., DonutSMP / 2b2t) unless showing **real footage captured inside that actual server** — otherwise keep 100% of claims and visuals focused on `cpvpnetwork.net`.
+   - **Green / Red Screen Flash + SFX Rule:** Whenever a green checkmark / win appears (`CheckmarkStamp`), trigger a brief green `ScreenTintFlash` + Minecraft XP ding (`mc-orb.wav` / `mc-levelup.wav`); whenever a red X / negative callout appears (`RedRejectionStamp`), trigger a brief red `ScreenTintFlash` + `error-buzz.wav`.
+   - **Selective Emoji Usage + Custom Gemini Generation:** Use Minecraft pixel emojis sparingly (only where an emoji genuinely elevates the beat — never overuse or use meme emojis). If a needed scene emoji isn't in `public/icons/mc/` or `mc-emoji/`, generate a custom 16-bit Minecraft pixel-art sprite using `image-generator` matching our library style and save it to `public/icons/mc-emoji/`.
+   - **Minecraft-Font Toast Banner:** `AdvancementToast` now renders `CPVPMinecraft` (`Silkscreen`, bundled in `public/fonts/Silkscreen-*.ttf`) over `toast-advancement.png` + `emerald.png` for a true in-game look.
+
+---
+
+## 13. Video 13 Upgrades — Explosive Frame-0 Hooks, `F1/F5` Live Clips, Reason to Like & Pass 2 Polish
+
+1. **Flashy First 5 Seconds (`hook-slam` + Multi-Flash Opener):**
+   - Never open flat on a distant slow flyover. Use `enterStyle: "hook-slam"` (`scale 1.28→1.0`, `blur 10→0`, `brightness 1.55→1.0` over `10f`, non-periodic single hit) + radial **white camera flash (`0.78`)** + `impactShake` + layered **`user-vineboom` + `whoosh` + `user-shutter`** on Frame 0, followed by gold/green tint flashes across the first 3 rapid beats (`~1.1–1.9s` each) before the `CenterLogoSmash`.
+2. **Give Viewers an Explicit Reason to Like & Bigger Mobile-Readable Popups:**
+   - Replace passive *"Like the video!"* asks with a value-tied spoken line (*"Like right now so you don't lose this IP."*) synced with `AdvancementToast` (`"Like to save this IP!"`), green `ScreenTintFlash`, and `mc-levelup` + `mc-orb` chimes.
+   - Default **`AdvancementToast` to `620×124`** (`72×72` icon, `23px`/`22–25px` `Silkscreen`, `whiteSpace: "nowrap"`) and standalone **`PixelEmojiPop` icons (like `clock.png`) to `160–168px`** so they read cleanly on phones.
+3. **Selective Flashback + Player-Centric `F1/F5` Live Clips + Beat-Matched SFX:**
+   - Flashback is still valuable for dynamic action/orbit moments — avoid sterile empty distant spawn flyovers where HUD-free `F1/F5` live player clips look more alive.
+   - Toggling `F1` hides the HUD, chat, scoreboard, **and** `mcpfabric`'s `"AI has control"` banner during `set_movement`. Never set `flipX: true` over readable world holograms, and use `guiShiftX: -95` on wide right-side tooltips like `SAVE LAYOUT`.
+   - **Never fire loud `mc-explode.wav`/`mc-totem.wav` or abrupt BGM cutouts over unrelated narration** (like `"Mace duels"`) — use clean `whoosh.wav` + `mc-orb.wav` bridges instead. Master final audio with `alimiter=limit=0.83:level=false:attack=1:release=40`.
+   - Note: Use the `Server Selector` End Crystal (`row 1 col 4`) to join Survival even if the lobby NPC hologram temporarily reads `Maintenance`. Always pass `-update 1` to FFmpeg `9.1` single-frame PNG extraction.
+

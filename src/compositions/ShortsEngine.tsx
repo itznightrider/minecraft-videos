@@ -18,9 +18,15 @@ import type { ShortsEngineProps, ShortsReasonBadge } from "../config/shorts-sche
 import { BackdropLayer } from "../components/BackdropLayer";
 import { CleanCtaOverlay } from "../components/CleanCtaOverlay";
 import {
+  AdvancementToast,
   CenterLogoSmash,
+  CheckmarkStamp,
+  FloatingMetricPop,
   ImpactFlashOverlay,
+  PixelEmojiPop,
   RadialWarpBlurEntry,
+  RedRejectionStamp,
+  ScreenTintFlash,
 } from "../components/ReferenceVfx";
 import { SmoothCrossWrapper } from "../components/SmoothTransition";
 import { WordCaptions } from "../components/WordCaptions";
@@ -264,9 +270,13 @@ export const ShortsEngine: React.FC<ShortsEngineProps> = ({
   voiceVolume = 0.92,
   bgm,
   overlapFrames = 6,
+  semanticCaptions = false,
+  pixelCaptions = false,
   ctaStartSec,
   captionHideWindows = [],
   impactFlashes = [],
+  screenFlashes = [],
+  advancementToasts = [],
   scenes = [],
   words = [],
 }) => {
@@ -373,6 +383,45 @@ export const ShortsEngine: React.FC<ShortsEngineProps> = ({
 
                   {scene.reasonBadge ? <ReasonBadge badge={scene.reasonBadge} /> : null}
 
+                  {scene.rejectionStamp ? (
+                    <RedRejectionStamp
+                      triggerSec={scene.rejectionStamp.triggerSec}
+                      durationSec={scene.rejectionStamp.durationSec}
+                      label={scene.rejectionStamp.label}
+                      iconSrc={scene.rejectionStamp.iconSrc}
+                    />
+                  ) : null}
+
+                  {scene.checkmarkStamp ? (
+                    <CheckmarkStamp
+                      triggerSec={scene.checkmarkStamp.triggerSec}
+                      durationSec={scene.checkmarkStamp.durationSec}
+                      label={scene.checkmarkStamp.label}
+                      iconSrc={scene.checkmarkStamp.iconSrc}
+                    />
+                  ) : null}
+
+                  {scene.floatingMetric ? (
+                    <FloatingMetricPop
+                      triggerSec={scene.floatingMetric.triggerSec}
+                      durationSec={scene.floatingMetric.durationSec}
+                      text={scene.floatingMetric.text}
+                      color={scene.floatingMetric.color}
+                      iconSrc={scene.floatingMetric.iconSrc}
+                    />
+                  ) : null}
+
+                  {scene.pixelPop ? (
+                    <PixelEmojiPop
+                      iconSrc={scene.pixelPop.iconSrc}
+                      triggerSec={scene.pixelPop.triggerSec}
+                      durationSec={scene.pixelPop.durationSec}
+                      size={scene.pixelPop.size}
+                      topPx={scene.pixelPop.topPx}
+                      rotateDeg={scene.pixelPop.rotateDeg}
+                    />
+                  ) : null}
+
                   {scene.overlay === "center-logo" ? (
                     <CenterLogoSmash
                       startSec={scene.logoStartSec ?? 0.02}
@@ -395,6 +444,7 @@ export const ShortsEngine: React.FC<ShortsEngineProps> = ({
                       primary={scene.ctaPrimary ?? "IP: CPVPNETWORK.NET"}
                       secondary={scene.ctaSecondary ?? "PORT: 19132"}
                       showPrimaryAfterSec={scene.ctaShowPrimaryAfterSec ?? 0.1}
+                      pixelFont={pixelCaptions}
                     />
                   ) : null}
                 </IntroDropZoom>
@@ -427,10 +477,34 @@ export const ShortsEngine: React.FC<ShortsEngineProps> = ({
         />
       ))}
 
+      {screenFlashes.map((flash, idx) => (
+        <ScreenTintFlash
+          key={`screen-flash-${idx}`}
+          triggerSec={flash.triggerSec}
+          color={flash.color}
+          durationFrames={flash.durationFrames}
+          peakOpacity={flash.peakOpacity}
+        />
+      ))}
+
+      {advancementToasts.map((toast, idx) => (
+        <AdvancementToast
+          key={`adv-toast-${idx}`}
+          triggerSec={toast.triggerSec}
+          durationSec={toast.durationSec}
+          title={toast.title}
+          subtitle={toast.subtitle}
+          accentColor={toast.accentColor}
+          iconSrc={toast.iconSrc}
+        />
+      ))}
+
       {words.length > 0 ? (
         <WordCaptions
           words={words}
           mode="reference-center"
+          semanticColors={semanticCaptions}
+          pixelFont={pixelCaptions}
           hideWindows={captionHideWindows}
           hideAfterSec={ctaStartSec}
         />

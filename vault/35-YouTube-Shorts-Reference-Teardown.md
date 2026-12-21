@@ -113,3 +113,6 @@ These 8 YouTube Shorts (`11s–24s`) represent top-performing Minecraft server p
    - **Cropped Multiplayer Server-List Banner** as listicle chapter divider (`vcQXR9afHvk`).
    - **Blurred Pinned-Comment Highlight** alongside our IP + Port CTA (`_Bg-qrMdYcY`).
    - **Sprint Biome Match Cut** (sprinting cleanly from Spawn into Jungle/Arena at identical player scale, `h1H-zKlgBt0`).
+5. **Pixel Captions & Authentic Advancement Plaques (`Video 12+` Standard):**
+   - Enable `"pixelCaptions": true` (`Pixelify Sans` via `PIXEL_CAPTION_FONT_FAMILY` + thick `#000000` stroke & pixel drop shadow) for center captions and end-card CTAs.
+   - Render checkmarks, rejections, and economy callouts inside the shared `MinecraftAdvancementPlaque` (`toast-advancement.png`, `620×124`) using pure RGBA standalone pixel sprites (`public/icons/mc-emoji/` — keyed with zero black corners), eliminating dark CSS glass boxes and neon borders.

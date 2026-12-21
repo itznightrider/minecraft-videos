@@ -22,6 +22,7 @@ Welcome to the **CPVP Network** (`cpvpnetwork.net`, Bedrock Port `19132`) automa
 - [[16-Story-Archetypes-and-Formats]] — 10 repeatable solo-filmable viral video formats (9 buildable 100% from reused footage)
 - [[03-Viral-Hooks-and-Scripts]] — Core CPVP Network starter script templates
 - [[04-Flashback-Shot-Recipes]] — 9:16 vertical camera paths, shader settings, and highlight scanning
+- [[37-Minecraft-Pixel-Icons-and-Emoji-Library]] — Extracted vanilla MC 26.3 sprites + 31 curated CPVP pixel emojis (`public/icons/mc/` & `mc-emoji/`) and authentic UI frame rules
 
 ## 3. Production & Footage Systems
 - [[17-Footage-Library-and-Reuse]] — **Reuse-First policy**, 5 pro remix techniques, and accumulated clip catalog
@@ -43,6 +44,9 @@ Welcome to the **CPVP Network** (`cpvpnetwork.net`, Bedrock Port `19132`) automa
 - [[28-Video-04-Script-and-Shotlist]] — Video 04 (*Most Family-Friendly Server* deadpan 60fps ad) blueprint & QA
 - [[29-Video-05-Script-and-Shotlist]] — Video 05 (*Day-1 Starter Guide: `/kit`, `/daily`, `/rtp`, Bamboo Farm* w/ Gemini 3.8 TTS) blueprint & QA
 - [[30-Video-06-Script-and-Shotlist]] — Video 06 (*60-Second Secret Money Method: live OBS Bamboo Harvest + `/sell` +`\$1.56K` payout*) blueprint & QA
+- [[36-Video-11-Script-and-Shotlist]] — Video 11 (*Best Minecraft Server in 2027?* 2-Rival Elimination Funnel via `ShortsEngine` + `vault/35` VFX/SFX)
+- [[37-Minecraft-Pixel-Icons-and-Emoji-Library]] — Curated 16-bit Minecraft pixel emoji whitelist + Gemini `crate-key.png` generation workflow
+- [[38-Video-12-Script-and-Shotlist]] — Video 12 (*Never Lose Your Grind When You Die* — 100% live CPVP Network scouted footage + Minecraft Advancement toast + green/red flashes + `5/5 PASS`)
 
 ---
 

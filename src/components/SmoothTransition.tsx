@@ -10,6 +10,7 @@ import {
 import { useSequenceDuration } from "./SceneTransition";
 
 export type SmoothCrossStyle =
+  | "hook-slam"
   | "whip-left"
   | "whip-right"
   | "whip-up"
@@ -55,10 +56,23 @@ export const SmoothCrossWrapper: React.FC<SmoothCrossWrapperProps> = ({
   let scale = 1;
   let rotateDeg = 0;
   let blurPx = 0;
+  let brightness = 1;
   let opacity = 1;
 
+  // Flashy Frame-0 hook slam entry over [0, 10] frames (non-periodic single hit)
+  if (enterStyle === "hook-slam" && frame < 10) {
+    const t = interpolate(frame, [0, 10], [0, 1], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+      easing: Easing.out(Easing.exp),
+    });
+    scale = interpolate(t, [0, 1], [1.28, 1.0]);
+    blurPx = interpolate(t, [0, 1], [10, 0]);
+    brightness = interpolate(t, [0, 1], [1.55, 1.0]);
+  }
+
   // Kinetic entry over [0, overlap]
-  if (enterStyle !== "cut" && frame < overlap) {
+  if (enterStyle !== "cut" && enterStyle !== "hook-slam" && frame < overlap) {
     if (enterStyle === "whip-left" || enterStyle === "whip-right" || enterStyle === "whip-up") {
       const t = interpolate(frame, [0, overlap], [0, 1], {
         extrapolateLeft: "clamp",
@@ -201,12 +215,16 @@ export const SmoothCrossWrapper: React.FC<SmoothCrossWrapperProps> = ({
     }
   }
 
+  const filters: string[] = [];
+  if (blurPx > 0.2) filters.push(`blur(${blurPx.toFixed(1)}px)`);
+  if (brightness > 1.01) filters.push(`brightness(${brightness.toFixed(2)})`);
+
   return (
     <AbsoluteFill
       style={{
         overflow: "hidden",
         opacity,
-        filter: blurPx > 0.2 ? `blur(${blurPx.toFixed(1)}px)` : undefined,
+        filter: filters.length > 0 ? filters.join(" ") : undefined,
         transform: `translate(${tx}px, ${ty}px) scale(${scale}) rotate(${rotateDeg}deg)`,
         transformOrigin: "center center",
       }}

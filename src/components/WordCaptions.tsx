@@ -1,15 +1,41 @@
 import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { BRAND, WordTiming } from "../config/brand";
-import { REFERENCE_FONT_FAMILY } from "../config/fonts";
+import { REFERENCE_FONT_FAMILY, PIXEL_CAPTION_FONT_FAMILY } from "../config/fonts";
 
 interface WordCaptionsProps {
   words: WordTiming[];
   bottomOffsetPx?: number;
   uppercase?: boolean;
   mode?: "default" | "reference-center";
+  semanticColors?: boolean;
+  pixelFont?: boolean;
   hideAfterSec?: number;
   hideWindows?: Array<{ startSec: number; endSec: number }>;
+}
+
+function getSemanticCenterColor(raw: string): string {
+  const clean = raw.trim();
+  const alpha = clean.replace(/[.,!?;:]+$/g, "").replace(/[^a-z0-9/+$%.-]/gi, "").toLowerCase();
+  if (
+    /^(2027|boring|removed|slow|hackers|cheaters|unplayable|dead|suck|laggy|broke|steals|killed|stop|wipe|die|scrolling|lose|wait)$/i.test(
+      alpha
+    )
+  ) {
+    return "#FF425E";
+  }
+  if (/^(free|rich|highest|auto-sells|auto|fresh|join|now|best|online|instantly|respawn|swing|like|save|stacked|custom|sixty|seconds)$/i.test(alpha) || /^\+\$[\d.]+k?$/i.test(alpha)) {
+    return "#4ADE80";
+  }
+  if (
+    /^\/[a-z]+$/i.test(alpha) ||
+    /^(cpvp|network|crystal|duels|duel|totems|totem|java|bedrock|19132|donutsmp|2b2t|layout|bamboo|pvp|shards|sell|axe|chests|elytras|crate|key|\$60m|everything|ip|mace|sword|order|orders|kit)$/i.test(
+      alpha
+    )
+  ) {
+    return "#FACC15";
+  }
+  return "#FFFFFF";
 }
 
 function getWordColor(raw: string): string {
@@ -45,6 +71,8 @@ export const WordCaptions: React.FC<WordCaptionsProps> = ({
   bottomOffsetPx = 220,
   uppercase = true,
   mode = "default",
+  semanticColors = false,
+  pixelFont = false,
   hideAfterSec,
   hideWindows,
 }) => {
@@ -79,7 +107,14 @@ export const WordCaptions: React.FC<WordCaptionsProps> = ({
       config: { damping: 16, stiffness: 340, mass: 0.4 },
     });
     const scale = interpolate(pop, [0, 1], [0.9, 1]);
-    const fontSize = cleanWord.length > 12 ? 68 : 82;
+    const fontSize = pixelFont
+      ? cleanWord.length > 11
+        ? 74
+        : 90
+      : cleanWord.length > 12
+        ? 68
+        : 82;
+    const textColor = semanticColors ? getSemanticCenterColor(cleanWord) : "#FFFFFF";
 
     return (
       <AbsoluteFill
@@ -92,18 +127,20 @@ export const WordCaptions: React.FC<WordCaptionsProps> = ({
       >
         <div
           style={{
-            fontFamily: REFERENCE_FONT_FAMILY,
-            fontWeight: 800,
+            fontFamily: pixelFont ? PIXEL_CAPTION_FONT_FAMILY : REFERENCE_FONT_FAMILY,
+            fontWeight: pixelFont ? 700 : 800,
             fontSize,
             lineHeight: 1.05,
-            letterSpacing: "-0.02em",
+            letterSpacing: pixelFont ? "0.01em" : "-0.02em",
             textAlign: "center",
-            color: "#FFFFFF",
+            color: textColor,
             transform: `scale(${scale})`,
             padding: "8px 24px",
-            WebkitTextStroke: "10px #000000",
+            WebkitTextStroke: pixelFont ? "12px #000000" : "10px #000000",
             paintOrder: "stroke fill",
-            textShadow: "0 6px 18px rgba(0,0,0,0.85)",
+            textShadow: pixelFont
+              ? "5px 6px 0 #000000, 0 10px 24px rgba(0,0,0,0.85)"
+              : "0 6px 18px rgba(0,0,0,0.85)",
             maxWidth: 960,
           }}
         >

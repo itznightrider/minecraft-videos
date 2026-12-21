@@ -1,12 +1,13 @@
 import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { REFERENCE_FONT_FAMILY } from "../config/fonts";
+import { REFERENCE_FONT_FAMILY, PIXEL_CAPTION_FONT_FAMILY } from "../config/fonts";
 
 interface CleanCtaOverlayProps {
   primary?: string;
   secondary?: string;
   showPrimaryAfterSec?: number;
   variant?: "default" | "drive-blur";
+  pixelFont?: boolean;
 }
 
 /**
@@ -19,6 +20,7 @@ export const CleanCtaOverlay: React.FC<CleanCtaOverlayProps> = ({
   secondary = "Java & Bedrock • Port 19132",
   showPrimaryAfterSec = 1.28,
   variant = "default",
+  pixelFont = false,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -59,30 +61,34 @@ export const CleanCtaOverlay: React.FC<CleanCtaOverlayProps> = ({
       >
         <div
           style={{
-            fontFamily: REFERENCE_FONT_FAMILY,
-            fontWeight: 800,
-            fontSize: isDriveBlur ? 54 : 64,
+            fontFamily: pixelFont ? PIXEL_CAPTION_FONT_FAMILY : REFERENCE_FONT_FAMILY,
+            fontWeight: pixelFont ? 700 : 800,
+            fontSize: pixelFont ? (isDriveBlur ? 56 : 66) : (isDriveBlur ? 54 : 64),
             lineHeight: isDriveBlur ? 1.15 : 1.05,
-            letterSpacing: isDriveBlur ? "0.01em" : "-0.02em",
+            letterSpacing: pixelFont ? "0.01em" : (isDriveBlur ? "0.01em" : "-0.02em"),
             color: "#FFFFFF",
-            WebkitTextStroke: "9px #000000",
+            WebkitTextStroke: pixelFont ? "10px #000000" : "9px #000000",
             paintOrder: "stroke fill",
-            textShadow: "0 6px 18px rgba(0,0,0,0.85)",
+            textShadow: pixelFont
+              ? "4px 5px 0 #000000, 0 8px 20px rgba(0,0,0,0.85)"
+              : "0 6px 18px rgba(0,0,0,0.85)",
           }}
         >
           {primary}
         </div>
         <div
           style={{
-            fontFamily: REFERENCE_FONT_FAMILY,
-            fontWeight: isDriveBlur ? 800 : 700,
-            fontSize: isDriveBlur ? 54 : 32,
+            fontFamily: pixelFont ? PIXEL_CAPTION_FONT_FAMILY : REFERENCE_FONT_FAMILY,
+            fontWeight: pixelFont ? 700 : (isDriveBlur ? 800 : 700),
+            fontSize: pixelFont ? (isDriveBlur ? 56 : 36) : (isDriveBlur ? 54 : 32),
             lineHeight: 1.15,
             letterSpacing: "0.01em",
             color: isDriveBlur ? "#FFFFFF" : "#F3F4F6",
-            WebkitTextStroke: isDriveBlur ? "9px #000000" : "6px #000000",
+            WebkitTextStroke: pixelFont ? "10px #000000" : (isDriveBlur ? "9px #000000" : "6px #000000"),
             paintOrder: "stroke fill",
-            textShadow: isDriveBlur ? "0 6px 18px rgba(0,0,0,0.85)" : "0 4px 12px rgba(0,0,0,0.85)",
+            textShadow: pixelFont
+              ? "4px 5px 0 #000000, 0 8px 20px rgba(0,0,0,0.85)"
+              : (isDriveBlur ? "0 6px 18px rgba(0,0,0,0.85)" : "0 4px 12px rgba(0,0,0,0.85)"),
           }}
         >
           {secondary}

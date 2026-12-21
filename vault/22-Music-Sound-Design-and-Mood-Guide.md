@@ -60,3 +60,6 @@ Cross-referencing 8 high-performing YouTube Shorts server promos (`vcQXR9afHvk`,
 - **Negative Error Buzz:** Fire with an animated Red `❌` stamp over competitor flaws (`CRk1BBQJ2VQ`).
 - **Mouse Click + Bell Ding / Pinned-Comment Highlight:** Pair with subtle `2.6s–5.9s` Sub+Bell overlays or blurred end-card comment highlights (`h1H-zKlgBt0`, `_Bg-qrMdYcY`).
 - **Mechanical Year-Counter Ticks & Vanilla TNT Boom:** Pair `0.0s` year counters (`qYfCYo_IGZ4`) or grief/raid hooks (`AcnP7Jr1LZ8`) with crisp foley ticks/impacts.
+
+### Video 12 Audited Reference-Style Local Pick
+- **`public/audio/bgm-v12-martini.mp3`** (sourced from `Martini On The Run.mp3`, `startFromSec: 18.0`, `volume: 0.14`): Bright, modern nu-disco / marimba + crisp claps + synth bass groove (`~120 BPM`, zero distracting meme vocals), closely matching the clean upbeat energy of `vault/references/3.mp4`.

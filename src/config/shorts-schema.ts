@@ -1,5 +1,6 @@
 import { WordTiming } from "./brand";
 import type { SmoothCrossStyle } from "../components/SmoothTransition";
+import type { ScreenFlashColor } from "../components/ReferenceVfx";
 
 export interface ShortsExtraSfx {
   src: string;
@@ -33,6 +34,53 @@ export interface ShortsBgmConfig {
   volume?: number;
   fadeOutFrames?: number;
   impactSilence?: ShortsImpactSilence;
+}
+
+export interface ShortsAdvancementToast {
+  triggerSec: number;
+  durationSec?: number;
+  title?: string;
+  subtitle: string;
+  accentColor?: string;
+  iconSrc?: string;
+}
+
+export interface ShortsRejectionStamp {
+  triggerSec?: number;
+  durationSec?: number;
+  label?: string;
+  iconSrc?: string;
+}
+
+export interface ShortsFloatingMetric {
+  triggerSec?: number;
+  durationSec?: number;
+  text: string;
+  color?: string;
+  iconSrc?: string;
+}
+
+export interface ShortsScreenFlash {
+  triggerSec: number;
+  color: ScreenFlashColor;
+  durationFrames?: number;
+  peakOpacity?: number;
+}
+
+export interface ShortsCheckmarkStamp {
+  triggerSec?: number;
+  durationSec?: number;
+  label?: string;
+  iconSrc?: string;
+}
+
+export interface ShortsPixelPop {
+  iconSrc: string;
+  triggerSec?: number;
+  durationSec?: number;
+  size?: number;
+  topPx?: number;
+  rotateDeg?: number;
 }
 
 export interface ShortsHideWindow {
@@ -73,6 +121,10 @@ export interface ShortsSceneConfig {
   preLapVolume?: number;
   extraSfx?: ShortsExtraSfx[];
   reasonBadge?: ShortsReasonBadge;
+  rejectionStamp?: ShortsRejectionStamp;
+  checkmarkStamp?: ShortsCheckmarkStamp;
+  floatingMetric?: ShortsFloatingMetric;
+  pixelPop?: ShortsPixelPop;
   overlay?: "none" | "center-logo" | "top-logo" | "drive-blur-cta";
   logoStartSec?: number;
   logoEndSec?: number;
@@ -92,10 +144,14 @@ export interface ShortsEngineProps {
   bgm?: ShortsBgmConfig;
   fps?: number;
   overlapFrames?: number;
+  semanticCaptions?: boolean;
+  pixelCaptions?: boolean;
   ctaStartSec?: number;
   endPadSec?: number;
   captionHideWindows?: ShortsHideWindow[];
   impactFlashes?: ShortsImpactFlash[];
+  screenFlashes?: ShortsScreenFlash[];
+  advancementToasts?: ShortsAdvancementToast[];
   scenes: ShortsSceneConfig[];
   hasAudio?: boolean;
   words?: WordTiming[];

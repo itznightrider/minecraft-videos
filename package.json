@@ -7,6 +7,7 @@
     "studio": "remotion studio",
     "voice": "node scripts/generate-voice.mjs",
     "sfx": "node scripts/generate-sfx.mjs",
+    "icons": "node scripts/extract-mc-icons.mjs",
     "bgm": "node scripts/generate-bgm.mjs",
     "catalog": "node scripts/catalog-footage.mjs",
     "analyze": "node scripts/analyze-video.mjs",

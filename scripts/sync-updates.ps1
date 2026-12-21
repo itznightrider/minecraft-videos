@@ -22,6 +22,8 @@ $CoreCodePaths = @(
   "scripts",
   "src",
   "public/fonts",
+  "public/icons",
+  "remotion.config.ts",
   "package.json",
   "package-lock.json"
 )

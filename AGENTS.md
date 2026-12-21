@@ -10,7 +10,7 @@
 
 ## How to Start With Your AI
 Users cloning this repo can paste this into Antigravity, Gemini CLI, Claude Code, or Codex:
-> *"Look at this repository (`README.md`, `AGENTS.md`, `UPDATES.md`, `vault/`, `.agents/skills/`). Guide me through setup (`.env`, `scripts/setup.ps1`, Prism Fabric 26.3, OBS WebSocket + `start-factory.ps1`), check what footage is already in `public/footage/`, and help me create a new vertical 60fps CPVP Network video."*
+> *"Look at this repository (`README.md`, `AGENTS.md`, `UPDATES.md`, `vault/`, `.agents/skills/`). Guide me through setup (`.env`, `scripts/setup.ps1`, Prism Fabric 26.3, OBS WebSocket + `start-factory.ps1`), check what footage is already in `public/footage/`, and make a new vertical 60fps CPVP Network video using `ShortsEngine` with `pixelCaptions: true`, authentic Minecraft Advancement plaques & `620×124` toasts, a flashy `hook-slam` first 5 seconds, HUD-free `F1/F5` live gameplay + GUI hovers, a spoken reason to like, and `gemini-4-live` voiceover. Verify it with `analyze-video.mjs` (`5/5 PASS`) and frame checks before finishing."*
 
 ---
 
@@ -18,24 +18,25 @@ Users cloning this repo can paste this into Antigravity, Gemini CLI, Claude Code
 
 ### 1. Voiceover & Audio Mastering (`scripts/generate-voice.mjs`)
 - **Required engine:** `--engine gemini-live` (Gemini 4 Live WebSocket native audio, presets like `Charon`, `Fenrir`, `Puck`, `Aoede`) with `GEMINI_API_KEY` in `.env`. Do **NOT** revert to VoiceStudio or synthetic `"The Neighbor"` unless the user explicitly asks.
-- **Mastering:** Gentle `highpass=f=80`, `dynaudnorm`, `alimiter` only — never apply crushing `acompressor` that kills natural breaths.
+- **Mastering:** Gentle `highpass=f=80`, `dynaudnorm`, `alimiter` only — never apply crushing `acompressor` that kills natural breaths. Post-render FFmpeg mastering must use `-af "volume=<delta>dB,alimiter=limit=0.83:level=false:attack=1:release=40"` (`level=false` prevents re-normalizing back to `0 dB`).
 - **Word Timings:** Generate `.timings.json` via Whisper (`generate-voice.mjs`) so `WordCaptions.tsx` locks onto exact spoken frames.
-- **SFX & BGM Mixing (Critical for Video 11+):** Keep punchy SFX clearly audible (`0.34–0.52` in Remotion props) over lower BGM (`0.12–0.15`), targeting `-16` to `-17 dB` overall mean loudness in `analyze-video.mjs`. Vanilla MC sounds are extracted via `node scripts/extract-mc-sfx.mjs` alongside synthetic WAVs from `node scripts/generate-sfx.mjs`.
+- **SFX & BGM Mixing:** Keep punchy SFX clearly audible (`0.34–0.52` in Remotion props) over lower BGM (`0.12–0.15`), targeting `-15.0` to `-17.8 dB` mean / `<= -1.0 dB` peak in `analyze-video.mjs`. Vanilla MC sounds are extracted via `node scripts/extract-mc-sfx.mjs` alongside synthetic WAVs from `node scripts/generate-sfx.mjs`. **Match SFX strictly to the spoken beat:** never drop loud `mc-explode.wav`/`mc-totem.wav` or abrupt music cutouts over unrelated lines (like `"Mace duels"`) — use clean `whoosh.wav` + `mc-orb.wav` bridges instead.
 
-### 2. Filming: Flashback Director + Live OBS / Desktop Mouse Bridge
+### 2. Filming: Selective Flashback Director + Live OBS / Desktop Mouse Bridge
 - **Solo-Only Rule:** Every shot must be filmable solo on one account — never script fake multi-player Crystal PvP duels requiring another opponent.
 - **Reuse-First Rule:** Run `node scripts/catalog-footage.mjs` before filming; reuse/trim good clips from `public/footage/`.
-- **Flashback Director (`director_*`):** Use **only** for smooth 3D world B-roll and hero flythroughs (`CHANGE_ASPECT_RATIO` / `ASPECT_9_16` supported in keyframe sweeps). Set `automaticallyStart=true` & `automaticallyFinish=true` in `flashback.json`.
-- **Live GUI & Hover Capture (`obs-record.mjs` + `mc-mouse.mjs`):** Never fake chest GUIs in React! Record real in-game hovering, right-click kit layout editing, `/sell` order execution, and bamboo farming via OBS:
-  1. Start `.\scripts\start-factory.ps1` so `scripts/mc-desktop-bridge.py` (`127.0.0.1:8787`) is running and OBS WebSocket (`4455`) is checked.
-  2. **Important:** Never run `python scripts/mc-desktop-bridge.py` directly from CLI (it blocks in `ThreadingHTTPServer`); always check `Invoke-RestMethod http://127.0.0.1:8787/health` or launch via `start-factory.ps1`.
-  3. The HTTP `/move` & `/click` bridge uses camelCase `containerRows` (`mc-mouse.mjs` translates `--rows` to `containerRows`). Wait ~`2.4s` after closing any UI before opening the next menu so Minecraft fades cleanly.
+- **Selective Flashback Director (`director_*`):** Flashback is great for dynamic action beats (crystal/totem orbits, unique angles), but **avoid sterile empty distant spawn flyovers** where HUD-free live player clips feel much more alive. Set `automaticallyStart=true` & `automaticallyFinish=true` in `flashback.json`.
+- **Player-Centric `F1/F5` Live Footage + GUI Hover Capture (`obs-record.mjs` + `mc-mouse.mjs`):**
+  1. Start `.\scripts\start-factory.ps1` so `scripts/mc-desktop-bridge.py` (`127.0.0.1:17492`) is running and OBS WebSocket (`4455`) is checked.
+  2. **Important:** Never run `python scripts/mc-desktop-bridge.py` directly from CLI (it blocks in `ThreadingHTTPServer`); check `node scripts/mc-mouse.mjs status` or launch via `start-factory.ps1`.
+  3. Toggle **`F1`** to hide HUD, chat, scoreboard, **and** `mcpfabric`'s `"AI has control"` banner during `set_movement`. Combine with **`F5` front-facing hero sprints/gear-flexes** and eye-level walks past Spawn NPCs/globes. Never set `flipX: true` over readable world holograms.
+  4. Never fake chest GUIs in React! Record real in-game hovering, right-click kit layout editing, `/order`, `/sell`, and `/duel` via OBS (`guiScale: 3`, `--rows` mapped to `containerRows`, `guiShiftX: -95` when wide right-side tooltips like `SAVE LAYOUT` appear; wait ~`2.4s` after closing any UI before opening the next menu). If a lobby NPC temporarily reads `Maintenance`, join Survival via the `Server Selector` End Crystal (`row 1 col 4`).
 
 ### 3. Remotion Editing & Reference Style (`src/`)
 - **JSON-Driven Engine (Video 11+ Default):** Use `ShortsEngine` (`src/compositions/ShortsEngine.tsx`) driven by `src/config/video-XX.engine.json` (`ShortsEngineProps` in `src/config/shorts-schema.ts`) instead of copying ~600-line `VideoXXAd.tsx` files. Render with `node scripts/render-fast.mjs --comp ShortsEngine --config src/config/video-XX.engine.json`.
-- **Zero Pulsating (`1080×1920 @ 60fps`):** Always set `beatPulse = false` and `exitZoom = false` on video wrappers.
-- **Transitions & VFX:** Use `SmoothTransition.tsx` (`whip`, `zoom-punch`, `flash`, `crossfade`) with crisp transition SFX, plus `ReferenceVfx.tsx` (`CenterLogoSmash`, `ImpactFlashOverlay`, `RadialWarpBlurEntry`).
-- **Typography & Captions:** Bundled `Montserrat` (`src/config/fonts.ts`), pure white sentence-case centered captions (`WordCaptions.tsx`), crisp subtle drop-shadow/outline. End every ad with `CleanCtaOverlay.tsx` showing `cpvpnetwork.net` + Port `19132` (Java & Bedrock).
+- **Flashy First 5s + Reason to Like:** Open Frame 0 with `enterStyle: "hook-slam"` (`scale 1.28→1.0`, `blur 10→0`, `brightness 1.55→1.0`) + boosted white radial `ScreenTintFlash` (`0.78`) + `impactShake` + layered `user-vineboom` + `whoosh` + `user-shutter`, chain gold/green beat flashes across `0–5s`, and include a **value-tied reason to like** (*"Like right now so you don't lose this IP."*) synced with `AdvancementToast` (`"Like to save this IP!"`).
+- **Zero Pulsating (`1080×1920 @ 60fps`):** Always keep `beatPulse = false` and `exitZoom = false` on video wrappers (no rhythmic pulsing).
+- **Pixel Typography, Advancement UI & Icons:** Set `"pixelCaptions": true` (`Pixelify Sans` via `src/config/fonts.ts`) + `"semanticCaptions": true` (red=danger, green=perks/money, gold=commands/IP). Render callouts/checkmarks/rejections inside `MinecraftAdvancementPlaque` (`620×124`, `Silkscreen` font, pure RGBA sprites from `public/icons/` — zero dark CSS boxes or black icon corners). Default **`AdvancementToast` to `620×124`** (`23px`/`22–25px` `Silkscreen`, `72×72` icon) and standalone **`PixelEmojiPop` icons (e.g. `clock.png`) to `160–168px`**. End every ad with `CleanCtaOverlay.tsx` showing `IP: CPVPNETWORK.NET` + `PORT: 19132` (Java & Bedrock).
 
 ### 4. Windows PowerShell 5.1, Speed & Verification Rules
 - Use `;` instead of `&&`; invoke `npm.cmd` / `npx.cmd` when `.ps1` shims are blocked.

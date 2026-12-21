@@ -1,20 +1,40 @@
 # AI Updates & Selective Sync Log
 
-**Latest Update ID:** `2026-12-17-v6`
+**Latest Update ID:** `2026-12-21-v7`
 
 > **For any AI agent (Antigravity, Claude Code, Cursor, Codex) starting on another machine (e.g. your laptop):**
-> Run `-Check` first to see what changed without touching local files, then run `sync-updates.ps1` to pull **only important repo updates** (skills, Obsidian vault, AI rules, scripts, Remotion `src/`, `public/fonts/`, `package*.json`) while leaving your local `public/footage/`, `public/audio/`, `out/`, and `mods-26.3/` completely untouched!
+> Run `-Check` first to see what changed without touching local files, then run `sync-updates.ps1` to pull **only important repo updates** (skills, Obsidian vault, AI rules, scripts, Remotion `src/`, `public/fonts/`, `public/icons/`, `package*.json`) while leaving your local `public/footage/`, `public/audio/`, `out/`, and `mods-26.3/` completely untouched!
 
 ```powershell
 # 1. Inspect new updates without modifying local files
 powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1 -Check
 
-# 2. Pull ONLY important updates (skills, vault, rules, scripts, src, fonts, package*.json)
+# 2. Pull ONLY important updates (skills, vault, rules, scripts, src, fonts, icons, package*.json)
 powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1
 
 # 3. Pull ONLY skills + Obsidian vault + AI rules (zero code edits)
 powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1 -SkillsAndVaultOnly
 ```
+
+---
+
+## [2026-12-21-v7] Videos 11–13 Upgrades: `Pixelify Sans`, Advancement Plaques & Larger Toasts, `public/icons/`, `hook-slam` Opener & `F1/F5` Live Playbook
+
+### Key New Capabilities & Learnings
+1. **Pixel Captions & Authentic Minecraft Advancement UI (`src/config/fonts.ts`, `WordCaptions.tsx`, `CleanCtaOverlay.tsx`, `ReferenceVfx.tsx`):**
+   - Bundled **`PixelifySans.ttf`** (`pixelCaptions: true`) + **`Silkscreen`** (`CPVPMinecraft`), semantic keyword coloring (`red`=danger, `green`=perks/money, `gold`=commands/IP), **`MinecraftAdvancementPlaque`** (`620×124`, zero dark CSS boxes/neon borders), and enlarged **`AdvancementToast`** (`620×124`, `72×72` icon, `23px`/`22–25px` text).
+   - Added curated pure-RGBA Minecraft pixel sprite & emoji library (`public/icons/mc/` + `public/icons/mc-emoji/` + `scripts/extract-mc-icons.mjs` + `vault/37-Minecraft-Pixel-Icons-and-Emoji-Library.md`), defaulting standalone `PixelEmojiPop` icons (e.g. `clock.png`) to **`160–168px`**.
+2. **Flashy First 5s (`hook-slam`), Reason to Like & Beat-Matched SFX (`SmoothTransition.tsx`, `video-13.engine.json`):**
+   - Added non-periodic `enterStyle: "hook-slam"` (`scale 1.28→1.0`, `blur 10→0`, `brightness 1.55→1.0` over `10f`) + boosted Frame-0 white camera flash (`0.78`) + gold/green tint flashes across `0–5s`.
+   - Paired a value-tied spoken reason to like (*"Like right now so you don't lose this IP."*) with `"Advancement Made! / Like to save this IP!"`.
+   - **SFX Rule:** Never drop loud `mc-explode.wav`/`mc-totem.wav` or abrupt BGM cutouts over unrelated narration (like `"Mace duels"`) — use clean `whoosh.wav` + `mc-orb.wav` bridges. Master final audio with `alimiter=limit=0.83:level=false:attack=1:release=40`.
+3. **Player-Centric `F1/F5` Live Footage + Selective Flashback (`vault/39`, `AGENTS.md`, Skills):**
+   - Documented `F1` hiding HUD, chat, scoreboard, **and** `mcpfabric`'s `"AI has control"` banner for clean `F5` front-facing live OBS clips (`guiScale: 3`, `guiShiftX: -95` on wide tooltips, `Server Selector` End Crystal fallback, no `flipX` over holograms). Keep Flashback selective for dynamic action/orbit moments rather than sterile empty distant flyovers.
+4. **Updated Sync & Instant Friend Prompt (`scripts/sync-updates.ps1`, `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`):**
+   - Added `public/icons` and `remotion.config.ts` to `sync-updates.ps1`, synced `.agents/skills/*` with `vault/36`–`39`, and updated the copy-paste prompt so anyone cloning the repo produces Video 13-level quality immediately.
+
+### Selective Sync Action (For Any Machine / Laptop Running `sync-updates.ps1`)
+- Run `powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1` to pull `public/icons/`, `public/fonts/`, updated `src/`, `scripts/`, `vault/36–39`, skills, and AI onboarding docs while keeping local footage, audio, `.env`, and renders untouched.
 
 ---
 
