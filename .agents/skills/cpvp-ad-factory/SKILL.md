@@ -63,8 +63,12 @@ Pick or adapt a proven archetype (`vault/02b-Server-Encyclopedia.md`, `vault/03-
 
 ### Step D — Voiceover (`--engine gemini`, `--engine kokoro`, or VoiceStudio) + BGM + SFX
 1. Generate base SFX & BGM (`node scripts/generate-sfx.mjs` / `generate-bgm.mjs`), and check the user's creator asset folder `C:\Users\loren\Desktop\Videos\` (`SFX\`: `Button_Plate Click`, `level-up`, `Minecraft Anvil`, `pop-sfx`, `Riser`, `typing-sound-effect`, `camera shutter`, `Vine Boom`; `Backround Music\`: e.g. `bgm-infraction-rock.mp3`). Layer sound effects actively across UI clicks, typing/commands, item pickups, transitions, and punchlines.
-2. Synthesize calm, natural creator VO (~`2.8–3.1` words/sec, matching `2.mp4`–`5.mp4` tone) via:
-   - **Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`, requires `GEMINI_API_KEY` in env or `.env`):**
+2. Synthesize **high-energy, punchy creator VO** (explosive scroll-stopping energy right from syllable 1, bright excited inflection — default in `scripts/generate-voice.mjs` for both `gemini-live` and `gemini`, never flat or sleepy, never cheesy radio-announcer) via:
+   - **Gemini 4 Live (`gemini-4-live`, DEFAULT, requires `GEMINI_API_KEY` in env or `.env`):**
+     ```powershell
+     node scripts/generate-voice.mjs --engine gemini-live --voice "Puck" --text "Stop scrolling! ..." --out public/audio/<slug>
+     ```
+   - **Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`, fallback):**
      ```powershell
      node scripts/generate-voice.mjs --engine gemini --voice "Puck" --text "..." --out public/audio/<slug>
      ```

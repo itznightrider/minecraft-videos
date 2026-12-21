@@ -489,7 +489,7 @@ async function generateWithGemini(args, outBase) {
   const voiceName = args.voice || "Puck";
   const style =
     args.instruct ||
-    "fast, confident, conversational young American Minecraft creator giving a sharp starter tip to a friend; natural pacing, zero radio-commercial hype";
+    "high-energy, punchy, genuinely hyped young American Minecraft TikTok/Shorts creator; explosive excited opening hook, fast engaging delivery, authentic excitement (never flat or sleepy)";
 
   console.log(`Gemini 3.8 Flash TTS (${voiceName}) -> synthesizing...`);
   const interaction = await client.interactions.create({
@@ -553,13 +553,15 @@ async function generateWithGeminiLive(args, outBase) {
     ? args.language
     : "en-US";
   const targetLangName = languageCode.startsWith("de") ? "German" : "English";
+  const defaultDelivery =
+    "High-energy, punchy, genuinely hyped young American Minecraft TikTok/Shorts creator. Start IMMEDIATELY on the very first words with explosive scroll-stopping energy, urgency, and bright vocal punch! Maintain fast, upbeat, lively inflection and authentic human excitement throughout—never flat, sleepy, or monotone, and never cheesy radio-announcer.";
   const systemText = [
     `LANGUAGE LOCK: Speak strictly in ${targetLangName} (${languageCode}). Never switch languages.`,
     "You are a natural, genuinely human creator recording a short-form voiceover.",
-    "Speak with authentic human rhythm, relaxed conversational tone, and natural vocal warmth—never robotic or scripted-sounding.",
+    "Speak with authentic human rhythm, punchy creator energy, and bright vocal warmth—never robotic or scripted-sounding.",
     "CRITICAL: Read ONLY the exact script text the user sends, word for word, starting immediately on the first word.",
     "Do NOT translate, paraphrase, add greetings, or add commentary before or after the script.",
-    args.instruct ? `Delivery style guidance: ${args.instruct}` : "",
+    `Delivery style guidance: ${args.instruct || defaultDelivery}`,
   ].filter(Boolean).join(" ");
 
   const config = {
@@ -643,7 +645,7 @@ async function generateWithGeminiLive(args, outBase) {
           role: "user",
           parts: [
             {
-              text: `Read this exact script out loud naturally, word for word, starting immediately with zero preamble or extra words:\n\n${args.text}`,
+              text: `Read this exact script out loud with high energy, punchy excitement right from the very first word, and fast engaging Shorts pacing—word for word, starting immediately with zero preamble or extra words:\n\n${args.text}`,
             },
           ],
         },

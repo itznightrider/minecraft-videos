@@ -1,6 +1,6 @@
 # AI Updates & Selective Sync Log
 
-**Latest Update ID:** `2026-12-21-v7`
+**Latest Update ID:** `2026-12-21-v8`
 
 > **For any AI agent (Antigravity, Claude Code, Cursor, Codex) starting on another machine (e.g. your laptop):**
 > Run `-Check` first to see what changed without touching local files, then run `sync-updates.ps1` to pull **only important repo updates** (skills, Obsidian vault, AI rules, scripts, Remotion `src/`, `public/fonts/`, `public/icons/`, `package*.json`) while leaving your local `public/footage/`, `public/audio/`, `out/`, and `mods-26.3/` completely untouched!
@@ -15,6 +15,15 @@ powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1
 # 3. Pull ONLY skills + Obsidian vault + AI rules (zero code edits)
 powershell -ExecutionPolicy Bypass -File .\scripts\sync-updates.ps1 -SkillsAndVaultOnly
 ```
+
+---
+
+## [2026-12-21-v8] High-Energy `gemini-4-live` Voiceover Default & Energetic Video 13 Re-Sync
+
+### Key New Capabilities & Learnings
+- **`scripts/generate-voice.mjs` High-Energy Default:** Switched both `generateWithGeminiLive` and `generateWithGeminiTts` away from relaxed/calm phrasing to **high-energy, punchy, genuinely hyped creator delivery starting immediately on syllable 1** (ideal for `"Stop scrolling!"` Shorts hooks without cheesy radio-announcer tone).
+- **Video 13 Re-Voiced & Re-Synced (`src/config/video-13.engine.json`):** Re-recorded `Puck` VO with exclamation-driven hook energy (`18.636s`, tighter punchier pacing) and re-locked all 12 scenes, flashes, `AdvancementToast`, and `clock.png` pop to exact new timestamps.
+- Updated `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `vault/10-Lessons-Learned.md`, `vault/39-Video-13-Script-and-Shotlist.md`, `vault/06-Production-Log.md`, and mirrored `.agents/skills/*`.
 
 ---
 

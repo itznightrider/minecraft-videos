@@ -203,5 +203,6 @@ Distilled from multimodal analysis of 8 user-selected YouTube Shorts (`vcQXR9afH
    - Flashback is still valuable for dynamic action/orbit moments — avoid sterile empty distant spawn flyovers where HUD-free `F1/F5` live player clips look more alive.
    - Toggling `F1` hides the HUD, chat, scoreboard, **and** `mcpfabric`'s `"AI has control"` banner during `set_movement`. Never set `flipX: true` over readable world holograms, and use `guiShiftX: -95` on wide right-side tooltips like `SAVE LAYOUT`.
    - **Never fire loud `mc-explode.wav`/`mc-totem.wav` or abrupt BGM cutouts over unrelated narration** (like `"Mace duels"`) — use clean `whoosh.wav` + `mc-orb.wav` bridges instead. Master final audio with `alimiter=limit=0.83:level=false:attack=1:release=40`.
+   - **High-Energy Voiceover Default (`2026-12-21-v8`):** `scripts/generate-voice.mjs` (`gemini-live` & `gemini`) now prompts for **high-energy, punchy, genuinely hyped creator delivery starting immediately on syllable 1** (write exclamation-driven hooks like *"Stop scrolling!"* / *"EVERYTHING in sixty seconds!"* — never flat, sleepy, or monotone).
    - Note: Use the `Server Selector` End Crystal (`row 1 col 4`) to join Survival even if the lobby NPC hologram temporarily reads `Maintenance`. Always pass `-update 1` to FFmpeg `9.1` single-frame PNG extraction.
 

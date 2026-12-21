@@ -1,13 +1,13 @@
 # 39 — Video 13 Script & Shotlist (*Everything Free in 60 Seconds*)
 
 - **Composition:** `ShortsEngine` (`src/config/video-13.engine.json`)
-- **Output:** `out/video-13-final.mp4` (`1080×1920 @ 60fps`, `19.93s`, `32.19 MB`, `13.55 Mbps`, `-16.5 dB` mean / `-1.3 dB` peak, `0s` trailing silence, **`5/5 [PASS]`**)
-- **Voiceover:** `gemini-4-live` (`Puck`, `public/audio/video-13.mp3`, `56 words`, `19.566s`)
+- **Output:** `out/video-13-final.mp4` (`1080×1920 @ 60fps`, `19.05s`, `30.6 MB`, `13.47 Mbps`, `-16.2 dB` mean / `-1.5 dB` peak, `0s` trailing silence, `8` cuts `avg 2.12s`, **`5/5 [PASS]`**)
+- **Voiceover:** `gemini-4-live` high-energy default (`Puck`, `public/audio/video-13.mp3`, `56 words`, `18.636s`)
 - **BGM:** `public/audio/bgm-v13-jubilation.mp3` (*Jubilation*, `startFromSec: 0.5`, `volume: 0.14`, smooth continuous bed into CTA — no abrupt cutout over `"Mace duels"`)
 - **Goal:** Fix weak first frames, replace distant empty Flashback flyovers with player-centric HUD-free `F1/F5` live OBS Spawn clips, and give viewers an explicit reason to like.
 
 ## Spoken Script
-> *"Stop scrolling. This server gives you everything in sixty seconds. Like right now so you don't lose this IP. On CPVP Network, grab a free stacked Crystal kit, edit your exact slot layout, auto-sell to the highest player order, and grind Crystal, Sword, or Mace duels. Join now on Java or Bedrock."*
+> *"Stop scrolling! This server gives you everything in sixty seconds! Like right now so you don't lose this IP. On CPVP Network, grab a free stacked Crystal kit, edit your exact slot layout, auto-sell to the highest player order, and grind Crystal, Sword, or Mace duels! Join now on Java or Bedrock!"*
 
 ## Key Upgrades Introduced
 1. **Explosive Frame-0 Hook (`0.00s–4.53s`, 3 rapid beats):**
