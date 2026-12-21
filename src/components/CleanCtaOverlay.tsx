@@ -8,6 +8,7 @@ interface CleanCtaOverlayProps {
   showPrimaryAfterSec?: number;
   variant?: "default" | "drive-blur";
   pixelFont?: boolean;
+  fontScale?: number;
 }
 
 /**
@@ -21,6 +22,7 @@ export const CleanCtaOverlay: React.FC<CleanCtaOverlayProps> = ({
   showPrimaryAfterSec = 1.28,
   variant = "default",
   pixelFont = false,
+  fontScale = 1,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -55,7 +57,8 @@ export const CleanCtaOverlay: React.FC<CleanCtaOverlayProps> = ({
           alignItems: "center",
           textAlign: isDriveBlur ? "center" : undefined,
           gap: isDriveBlur ? 8 : 14,
-          transform: `scale(${scale})`,
+          transform: `scale(${scale * fontScale})`,
+          whiteSpace: fontScale > 1 ? "nowrap" : undefined,
           opacity,
         }}
       >

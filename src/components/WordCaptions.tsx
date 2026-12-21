@@ -9,6 +9,8 @@ interface WordCaptionsProps {
   uppercase?: boolean;
   mode?: "default" | "reference-center";
   semanticColors?: boolean;
+  wordColors?: Record<string, string>;
+  shifts?: Array<{ startSec: number; endSec: number; offsetPx: number }>;
   pixelFont?: boolean;
   hideAfterSec?: number;
   hideWindows?: Array<{ startSec: number; endSec: number }>;
@@ -18,18 +20,18 @@ function getSemanticCenterColor(raw: string): string {
   const clean = raw.trim();
   const alpha = clean.replace(/[.,!?;:]+$/g, "").replace(/[^a-z0-9/+$%.-]/gi, "").toLowerCase();
   if (
-    /^(2027|boring|removed|slow|hackers|cheaters|unplayable|dead|suck|laggy|broke|steals|killed|stop|wipe|die|scrolling|lose|wait)$/i.test(
+    /^(2027|boring|removed|slow|hackers|cheaters|unplayable|dead|suck|laggy|broke|steals|killed|stop|wipe|die|scrolling|lose|wait|miss)$/i.test(
       alpha
     )
   ) {
     return "#FF425E";
   }
-  if (/^(free|rich|highest|auto-sells|auto|fresh|join|now|best|online|instantly|respawn|swing|like|save|stacked|custom|sixty|seconds)$/i.test(alpha) || /^\+\$[\d.]+k?$/i.test(alpha)) {
+  if (/^(free|rich|highest|auto-sells|auto|fresh|join|now|best|online|instantly|respawn|swing|like|save|stacked|custom|sixty|seconds|boosted|five|hundred|thousand|dollars|half|million|cash|rewards|daily|keys|pick|\$500,000|\$500k)$/i.test(alpha) || /^\+\$[\d.]+k?$/i.test(alpha)) {
     return "#4ADE80";
   }
   if (
     /^\/[a-z]+$/i.test(alpha) ||
-    /^(cpvp|network|crystal|duels|duel|totems|totem|java|bedrock|19132|donutsmp|2b2t|layout|bamboo|pvp|shards|sell|axe|chests|elytras|crate|key|\$60m|everything|ip|mace|sword|order|orders|kit)$/i.test(
+    /^(cpvp|network|crystal|duels|duel|totems|totem|java|bedrock|19132|donutsmp|2b2t|layout|bamboo|pvp|shards|sell|axe|chests|elytras|crate|key|\$60m|everything|ip|mace|sword|order|orders|kit|advent|weekly|meta|pickles|sea|three)$/i.test(
       alpha
     )
   ) {
@@ -72,6 +74,8 @@ export const WordCaptions: React.FC<WordCaptionsProps> = ({
   uppercase = true,
   mode = "default",
   semanticColors = false,
+  wordColors,
+  shifts,
   pixelFont = false,
   hideAfterSec,
   hideWindows,
@@ -114,7 +118,7 @@ export const WordCaptions: React.FC<WordCaptionsProps> = ({
       : cleanWord.length > 12
         ? 68
         : 82;
-    const textColor = semanticColors ? getSemanticCenterColor(cleanWord) : "#FFFFFF";
+    const textColor = semanticColors ? getSemanticCenterColor(cleanWord) : wordColors?.[cleanWord.toLowerCase()] ?? "#FFFFFF";
 
     return (
       <AbsoluteFill
@@ -134,7 +138,7 @@ export const WordCaptions: React.FC<WordCaptionsProps> = ({
             letterSpacing: pixelFont ? "0.01em" : "-0.02em",
             textAlign: "center",
             color: textColor,
-            transform: `scale(${scale})`,
+            transform: `translateY(${shifts?.find((s) => currentSec >= s.startSec && currentSec < s.endSec)?.offsetPx ?? 0}px) scale(${scale})`,
             padding: "8px 24px",
             WebkitTextStroke: pixelFont ? "12px #000000" : "10px #000000",
             paintOrder: "stroke fill",

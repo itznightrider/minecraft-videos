@@ -10,6 +10,10 @@ description: >-
 
 # Minecraft Creator — Viral Shorts & TikTok Mastery
 
+> **Start with `START-HERE.md`.** It holds the current setup, style and workflow (Video 16 standard, 2026-12-21) and overrides anything older below, including pixel captions, toasts, like requests and `F1/F5` rules.
+
+> **Current rule (2026-12-21), overrides anything older below:** No Python. Start with `scripts/start-factory.ps1` (instance `CPVP-26.3-Fabric`, account from `local/factory.json`). Mouse and menus run through **computer use** (Claude) — there is no Python bridge any more. Never start or recreate `mc-desktop-bridge.py` or `mc-mouse.mjs`. `--engine kokoro` is removed. For `--engine gemini`, keep `--instruct` to a few words or empty, use tags like `<laugh>` and `<short pause>` in the text, and compare voices with `node scripts/audition-voices.mjs`.
+
 Use this skill alongside `cpvp-ad-factory` whenever creating, scripting, editing, or reviewing Minecraft short-form videos (`1080×1920`, `30fps` or `60fps` TikTok / YouTube Shorts / Reels).
 
 **Knowledge Base (`vault/`):**
@@ -65,7 +69,7 @@ Never launch Minecraft to re-film clips that already exist.
    - **Shares:** Duo triggers or chaotic Crystal PvP clutches.
    - **Comments:** `TierListAd` rankings or `Java vs Bedrock` `SplitComparison` debates.
    - **Replays (110%+ Watch):** Seamless-loop scripts where the last word flows directly into word 1 (and cut immediately after final payoff).
-4. **High-Energy Spoken Input (`--engine gemini-live` Default, or `gemini` / `kokoro` / VoiceStudio):** Deliver **high-energy, punchy, genuinely hyped creator voiceover right from syllable 1** (write exclamation-driven openings like *"Stop scrolling!"*, zero flat/sleepy reads, zero cheesy radio-announcer). `scripts/generate-voice.mjs` now defaults to this high-energy style on `--engine gemini-live --voice "Puck"` (requires `GEMINI_API_KEY`) and `--engine gemini`. Fallbacks: local Kokoro-82M (`--engine kokoro --voice "am_michael:0.55,am_puck:0.45" --speed 1.08`) or VoiceStudio `omnivoice` (`"GenZ Creator"`). Always write phonetic English (`"C P V P Network"`, `"cpvpnetwork dot net"`, `"port 19132"`), normalize display captions cleanly, and transcribe **post-polish `.mp3`**.
+4. **High-Energy Spoken Input (`--engine gemini-live` Default, or `gemini` / VoiceStudio):** Deliver **high-energy, punchy, genuinely hyped creator voiceover right from syllable 1** (write exclamation-driven openings like *"Stop scrolling!"*, zero flat/sleepy reads, zero cheesy radio-announcer). `scripts/generate-voice.mjs` now defaults to this high-energy style on `--engine gemini-live --voice "Puck"` (requires `GEMINI_API_KEY`) and `--engine gemini`. Fallbacks: VoiceStudio `omnivoice` (`"GenZ Creator"`). Always write phonetic English (`"C P V P Network"`, `"cpvpnetwork dot net"`, `"port 19132"`), normalize display captions cleanly, and transcribe **post-polish `.mp3`**.
 
 ---
 

@@ -1,7 +1,12 @@
 .env
 .env.local
 node_modules/
-out/*.mp4
+out/*
+!out/.gitkeep
+local/
+HANDOFF.md
+*.log
+public/audio/*/
 public/footage/*.mp4
 vault/references/*.mp4
 public/footage/*.png

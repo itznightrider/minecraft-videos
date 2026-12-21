@@ -1,0 +1,463 @@
+{
+  "id": "Video14Ad",
+  "title": "$500,000 Free Christmas Event + Weekly Meta — CPVP Network",
+  "audioPath": "audio/video-14.mp3",
+  "timingsPath": "audio/video-14.timings.json",
+  "voiceVolume": 0.92,
+  "captionDisplayText": "Stop! This Minecraft server is literally handing out five hundred thousand dollars for free right now! Like in three seconds so you don't miss it! On CPVP Network, open /advent for half a million cash and free Crate Keys, farm boosted Weekly Meta Sea Pickles, and pick three free /daily rewards! Join now on Java or Bedrock!",
+  "bgm": {
+    "path": "audio/bgm-v14-whirl.mp3",
+    "startFromSec": 12.0,
+    "volume": 0.14,
+    "fadeOutFrames": 12
+  },
+  "fps": 60,
+  "overlapFrames": 6,
+  "semanticCaptions": true,
+  "pixelCaptions": true,
+  "ctaStartSec": 18.33,
+  "endPadSec": 0.36,
+  "captionHideWindows": [
+    {
+      "startSec": 8.68,
+      "endSec": 9.92
+    }
+  ],
+  "impactFlashes": [
+    {
+      "triggerSec": 8.68,
+      "durationFrames": 8,
+      "peakOpacity": 0.7
+    },
+    {
+      "triggerSec": 17.7,
+      "durationFrames": 7,
+      "peakOpacity": 0.38
+    }
+  ],
+  "screenFlashes": [
+    {
+      "triggerSec": 0.0,
+      "color": "white",
+      "durationFrames": 8,
+      "peakOpacity": 0.78
+    },
+    {
+      "triggerSec": 1.73,
+      "color": "gold",
+      "durationFrames": 8,
+      "peakOpacity": 0.56
+    },
+    {
+      "triggerSec": 3.27,
+      "color": "green",
+      "durationFrames": 8,
+      "peakOpacity": 0.52
+    },
+    {
+      "triggerSec": 6.3,
+      "color": "green",
+      "durationFrames": 9,
+      "peakOpacity": 0.58
+    },
+    {
+      "triggerSec": 10.15,
+      "color": "gold",
+      "durationFrames": 9,
+      "peakOpacity": 0.52
+    },
+    {
+      "triggerSec": 12.48,
+      "color": "gold",
+      "durationFrames": 8,
+      "peakOpacity": 0.54
+    },
+    {
+      "triggerSec": 13.85,
+      "color": "green",
+      "durationFrames": 9,
+      "peakOpacity": 0.5
+    },
+    {
+      "triggerSec": 16.1,
+      "color": "green",
+      "durationFrames": 9,
+      "peakOpacity": 0.48
+    }
+  ],
+  "advancementToasts": [
+    {
+      "triggerSec": 6.3,
+      "durationSec": 2.35,
+      "title": "Advancement Made!",
+      "subtitle": "Like to save this IP!",
+      "iconSrc": "icons/mc/emerald.png"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1-hook-f5-fight",
+      "startSec": 0.0,
+      "durationSec": 1.73,
+      "footage": "footage/v14-live-f5-fight-flex.mp4",
+      "framing": "cover",
+      "objectPosition": "50% 50%",
+      "startFromSec": 0.25,
+      "playbackRate": 1.0,
+      "dim": 0.04,
+      "zoomFrom": 1.0,
+      "zoomAmount": 0.05,
+      "enterStyle": "hook-slam",
+      "exitStyle": "whip-left",
+      "impactShake": true,
+      "sfx": "sfx/user-vineboom.wav",
+      "sfxVolume": 0.46,
+      "extraSfx": [
+        {
+          "src": "sfx/whoosh.wav",
+          "delaySec": 0.02,
+          "durationSec": 0.35,
+          "volume": 0.46
+        },
+        {
+          "src": "sfx/user-shutter.wav",
+          "delaySec": 0.08,
+          "durationSec": 0.3,
+          "volume": 0.4
+        }
+      ],
+      "overlay": "none"
+    },
+    {
+      "id": "s2-fb-hero-orbit",
+      "startSec": 1.73,
+      "durationSec": 1.54,
+      "footage": "footage/v14-fb-hero-action.mp4",
+      "framing": "cover",
+      "objectPosition": "50% 50%",
+      "startFromSec": 0.15,
+      "playbackRate": 1.0,
+      "dim": 0.04,
+      "zoomFrom": 1.0,
+      "zoomAmount": 0.05,
+      "enterStyle": "whip-left",
+      "exitStyle": "zoom-punch",
+      "impactShake": true,
+      "preLapSfx": "sfx/whoosh.wav",
+      "preLapFrames": 5,
+      "preLapVolume": 0.42,
+      "sfx": "sfx/cash-zing.wav",
+      "sfxVolume": 0.46,
+      "extraSfx": [
+        {
+          "src": "sfx/mc-orb.wav",
+          "delaySec": 0.15,
+          "durationSec": 0.45,
+          "volume": 0.42
+        }
+      ],
+      "overlay": "none"
+    },
+    {
+      "id": "s3-money-callout",
+      "startSec": 3.27,
+      "durationSec": 2.99,
+      "footage": "footage/v14-fb-combat-outro.mp4",
+      "framing": "cover",
+      "objectPosition": "50% 50%",
+      "startFromSec": 0.1,
+      "playbackRate": 1.0,
+      "dim": 0.04,
+      "zoomFrom": 1.0,
+      "zoomAmount": 0.05,
+      "focusAtSec": 1.4,
+      "focusScale": 1.07,
+      "pixelPop": {
+        "iconSrc": "icons/mc-emoji/money-stack.png",
+        "triggerSec": 0.15,
+        "durationSec": 1.65,
+        "size": 164,
+        "topPx": 265
+      },
+      "enterStyle": "zoom-punch",
+      "exitStyle": "whip-up",
+      "preLapSfx": "sfx/whoosh.wav",
+      "preLapFrames": 5,
+      "preLapVolume": 0.42,
+      "sfx": "sfx/cash-zing.wav",
+      "sfxVolume": 0.46,
+      "extraSfx": [
+        {
+          "src": "sfx/mc-orb.wav",
+          "delaySec": 1.4,
+          "durationSec": 0.45,
+          "volume": 0.42
+        }
+      ],
+      "overlay": "none"
+    },
+    {
+      "id": "s4-like-npc-push",
+      "startSec": 6.26,
+      "durationSec": 2.42,
+      "footage": "footage/v14-fb-npc-push.mp4",
+      "framing": "cover",
+      "objectPosition": "50% 50%",
+      "startFromSec": 0.15,
+      "playbackRate": 1.0,
+      "dim": 0.04,
+      "zoomFrom": 1.0,
+      "zoomAmount": 0.05,
+      "enterStyle": "whip-up",
+      "exitStyle": "zoom-punch",
+      "preLapSfx": "sfx/whoosh.wav",
+      "preLapFrames": 5,
+      "preLapVolume": 0.42,
+      "sfx": "sfx/mc-levelup.wav",
+      "sfxVolume": 0.46,
+      "extraSfx": [
+        {
+          "src": "sfx/mc-orb.wav",
+          "delaySec": 0.22,
+          "durationSec": 0.5,
+          "volume": 0.44
+        }
+      ],
+      "overlay": "none"
+    },
+    {
+      "id": "s5-logo-topdown",
+      "startSec": 8.68,
+      "durationSec": 1.24,
+      "footage": "footage/v14-fb-topdown-logo.mp4",
+      "framing": "cover",
+      "objectPosition": "50% 50%",
+      "startFromSec": 0.2,
+      "playbackRate": 1.0,
+      "dim": 0.1,
+      "zoomFrom": 1.0,
+      "zoomAmount": 0.04,
+      "enterStyle": "zoom-punch",
+      "exitStyle": "whip-left",
+      "preLapSfx": "sfx/whoosh.wav",
+      "preLapFrames": 5,
+      "preLapVolume": 0.44,
+      "sfx": "sfx/chime.wav",
+      "sfxVolume": 0.48,
+      "extraSfx": [
+        {
+          "src": "sfx/user-pop.wav",
+          "delaySec": 0.04,
+          "durationSec": 0.4,
+          "volume": 0.44
+        }
+      ],
+      "overlay": "center-logo",
+      "logoStartSec": 0.02,
+      "logoEndSec": 1.21
+    },
+    {
+      "id": "s6-live-advent",
+      "startSec": 9.92,
+      "durationSec": 2.56,
+      "footage": "footage/v14-live-advent.mp4",
+      "framing": "gui-live",
+      "startFromSec": 2.42,
+      "playbackRate": 0.58,
+      "guiScaleWidth": 2040,
+      "guiCropHeight": 1000,
+      "guiShiftX": -175,
+      "zoomFrom": 1.0,
+      "zoomAmount": 0.03,
+      "checkmarkStamp": {
+        "triggerSec": 0.18,
+        "durationSec": 2.15,
+        "label": "$500,000 FREE CASH",
+        "iconSrc": "icons/mc-emoji/money-stack.png"
+      },
+      "enterStyle": "whip-left",
+      "exitStyle": "zoom-punch",
+      "sfx": "sfx/cash-zing.wav",
+      "sfxVolume": 0.46,
+      "extraSfx": [
+        {
+          "src": "sfx/mc-orb.wav",
+          "delaySec": 0.22,
+          "durationSec": 0.5,
+          "volume": 0.44
+        }
+      ],
+      "overlay": "none"
+    },
+    {
+      "id": "s6b-crate-key-pop",
+      "startSec": 12.48,
+      "durationSec": 1.17,
+      "footage": "footage/v14-live-f5-fight-flex.mp4",
+      "framing": "cover",
+      "objectPosition": "50% 50%",
+      "startFromSec": 2.6,
+      "playbackRate": 1.0,
+      "dim": 0.04,
+      "zoomFrom": 1.0,
+      "zoomAmount": 0.06,
+      "pixelPop": {
+        "iconSrc": "icons/mc-emoji/crate-key.png",
+        "triggerSec": 0.05,
+        "durationSec": 1.05,
+        "size": 168,
+        "topPx": 265
+      },
+      "enterStyle": "zoom-punch",
+      "exitStyle": "whip-right",
+      "impactShake": true,
+      "preLapSfx": "sfx/whoosh.wav",
+      "preLapFrames": 5,
+      "preLapVolume": 0.42,
+      "sfx": "sfx/mc-orb.wav",
+      "sfxVolume": 0.46,
+      "extraSfx": [
+        {
+          "src": "sfx/user-pop.wav",
+          "delaySec": 0.06,
+          "durationSec": 0.38,
+          "volume": 0.42
+        }
+      ],
+      "overlay": "none"
+    },
+    {
+      "id": "s7-live-weeklymeta",
+      "startSec": 13.65,
+      "durationSec": 2.26,
+      "footage": "footage/v14-live-weeklymeta.mp4",
+      "framing": "gui-live",
+      "startFromSec": 0.45,
+      "playbackRate": 1.0,
+      "guiScaleWidth": 2120,
+      "guiCropHeight": 1000,
+      "guiShiftX": -90,
+      "zoomFrom": 1.0,
+      "zoomAmount": 0.03,
+      "floatingMetric": {
+        "triggerSec": 0.2,
+        "durationSec": 1.8,
+        "text": "1.5X WEEKLY META",
+        "color": "#FACC15",
+        "iconSrc": "icons/mc-emoji/crown.png"
+      },
+      "enterStyle": "whip-right",
+      "exitStyle": "whip-left",
+      "preLapSfx": "sfx/whoosh.wav",
+      "preLapFrames": 5,
+      "preLapVolume": 0.4,
+      "sfx": "sfx/mc-click.wav",
+      "sfxVolume": 0.42,
+      "extraSfx": [
+        {
+          "src": "sfx/user-pop.wav",
+          "delaySec": 0.2,
+          "durationSec": 0.38,
+          "volume": 0.42
+        }
+      ],
+      "overlay": "none"
+    },
+    {
+      "id": "s8-live-daily",
+      "startSec": 15.91,
+      "durationSec": 1.74,
+      "footage": "footage/v14-live-daily.mp4",
+      "framing": "gui-live",
+      "startFromSec": 0.55,
+      "playbackRate": 1.0,
+      "guiScaleWidth": 2120,
+      "guiCropHeight": 1000,
+      "guiShiftX": -85,
+      "zoomFrom": 1.0,
+      "zoomAmount": 0.04,
+      "checkmarkStamp": {
+        "triggerSec": 0.18,
+        "durationSec": 1.38,
+        "label": "3 FREE DAILY REWARDS",
+        "iconSrc": "icons/mc-emoji/gift.png"
+      },
+      "enterStyle": "whip-left",
+      "exitStyle": "zoom-punch",
+      "preLapSfx": "sfx/whoosh.wav",
+      "preLapFrames": 5,
+      "preLapVolume": 0.4,
+      "sfx": "sfx/mc-click.wav",
+      "sfxVolume": 0.42,
+      "extraSfx": [
+        {
+          "src": "sfx/mc-orb.wav",
+          "delaySec": 0.18,
+          "durationSec": 0.5,
+          "volume": 0.44
+        }
+      ],
+      "overlay": "none"
+    },
+    {
+      "id": "s9-action-bridge",
+      "startSec": 17.65,
+      "durationSec": 0.68,
+      "footage": "footage/v14-fb-hero-action.mp4",
+      "framing": "cover",
+      "objectPosition": "50% 50%",
+      "startFromSec": 1.6,
+      "playbackRate": 1.0,
+      "dim": 0.04,
+      "zoomFrom": 1.0,
+      "zoomAmount": 0.06,
+      "enterStyle": "zoom-punch",
+      "exitStyle": "zoom-pull",
+      "impactShake": false,
+      "sfx": "sfx/whoosh.wav",
+      "sfxVolume": 0.36,
+      "extraSfx": [
+        {
+          "src": "sfx/mc-orb.wav",
+          "delaySec": 0.12,
+          "durationSec": 0.45,
+          "volume": 0.34
+        }
+      ],
+      "overlay": "none"
+    },
+    {
+      "id": "s10-outro-cta",
+      "startSec": 18.33,
+      "durationSec": 2.05,
+      "footage": "footage/v14-fb-combat-outro.mp4",
+      "framing": "cover",
+      "objectPosition": "50% 50%",
+      "startFromSec": 1.2,
+      "playbackRate": 1.0,
+      "blurPx": 16,
+      "dim": 0.22,
+      "zoomFrom": 1.02,
+      "zoomAmount": 0.05,
+      "enterStyle": "zoom-pull",
+      "exitStyle": "cut",
+      "preLapSfx": "sfx/user-riser.wav",
+      "preLapFrames": 24,
+      "preLapDurationFrames": 30,
+      "preLapVolume": 0.4,
+      "sfx": "sfx/chime.wav",
+      "sfxVolume": 0.46,
+      "extraSfx": [
+        {
+          "src": "sfx/user-pop.wav",
+          "delaySec": 0.08,
+          "durationSec": 0.45,
+          "volume": 0.42
+        }
+      ],
+      "overlay": "drive-blur-cta",
+      "ctaPrimary": "IP: CPVPNETWORK.NET",
+      "ctaSecondary": "PORT: 19132"
+    }
+  ]
+}

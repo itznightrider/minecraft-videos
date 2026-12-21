@@ -206,3 +206,20 @@ Distilled from multimodal analysis of 8 user-selected YouTube Shorts (`vcQXR9afH
    - **High-Energy Voiceover Default (`2026-12-21-v8`):** `scripts/generate-voice.mjs` (`gemini-live` & `gemini`) now prompts for **high-energy, punchy, genuinely hyped creator delivery starting immediately on syllable 1** (write exclamation-driven hooks like *"Stop scrolling!"* / *"EVERYTHING in sixty seconds!"* — never flat, sleepy, or monotone).
    - Note: Use the `Server Selector` End Crystal (`row 1 col 4`) to join Survival even if the lobby NPC hologram temporarily reads `Maintenance`. Always pass `-update 1` to FFmpeg `9.1` single-frame PNG extraction.
 
+---
+
+## 14. Video 15 — Story Format, New Engine Blocks & Filming Setup
+
+1. **Story over list:** one question, one persistent number (`moneyTracks`), punchline, answer. Grey scenes (`saturation`) return to colour at the payoff.
+2. **New `ShortsEngine` JSON options:** `framing: "gui-push"` + `guiViews` (real menu fills the frame, no bars, no blurred copy), `moneyTracks`, `commandLabels`, `saturation` (with `brightness`), `pixelCta`, `ctaFontScale`.
+3. **Only show what happened:** a one-time claim can be refused. Check the result on screen before writing it into the script, and never simulate a payout.
+4. **Borderless instead of exclusive fullscreen**, otherwise computer use sees a frozen picture and Flashback cannot export.
+5. **Flashback export:** hide other players and `minecraft:text_display` (floating name tags) before exporting. Screenshots look stretched in 9:16, exports are correct.
+6. **Word timings:** start VoiceStudio before `generate-voice.mjs`; without it the timings are only estimated and drift by up to a second.
+
+## 15. Video 16 (2026-12-21)
+- Voice first: no click, whoosh or level-up on the first 0.3s of a key word. A click on the B turned "boom" into "pull". Always transcribe the final mix and compare it with the voice alone.
+- Re-encode Flashback exports (`libx264 -g 30 -bf 0`) before Remotion, otherwise "No frame found at position".
+- Close Minecraft and OBS before rendering: draft 127s with them open, full final about 80s without.
+- New engine options: `captionWordColors`, `captionShifts` (keep captions off menu text), `commandLabels[].plain` (steady IP/PORT line).
+- Cut voice pauses over 0.2s to 0.14s instead of speeding up a lot.

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "mcpfabric": {
+      "command": "node",
+      "args": ["${APPDATA}/npm/node_modules/mcpfabric-mcp-server/dist/index.js"]
+    },
+    "flashback-director": {
+      "command": "node",
+      "args": ["mcp/flashback/flashback-director-mcp.mjs"]
+    }
+  }
+}

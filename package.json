@@ -6,6 +6,7 @@
   "scripts": {
     "studio": "remotion studio",
     "voice": "node scripts/generate-voice.mjs",
+    "voices": "node scripts/audition-voices.mjs",
     "sfx": "node scripts/generate-sfx.mjs",
     "icons": "node scripts/extract-mc-icons.mjs",
     "bgm": "node scripts/generate-bgm.mjs",

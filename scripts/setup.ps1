@@ -8,7 +8,7 @@ $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 Write-Host "Setting up minecraft-videos factory at $RepoRoot" -ForegroundColor Cyan
 
 # 1. Ensure directories exist
-$dirs = @("mods-26.3", "mcp\flashback", "installers", "public\footage", "public\audio", "public\sfx", "out")
+$dirs = @("mods-26.3", "mcp\flashback", "installers", "public\footage", "public\audio", "public\sfx", "out", "local")
 foreach ($d in $dirs) {
   New-Item -ItemType Directory -Path (Join-Path $RepoRoot $d) -Force | Out-Null
 }
@@ -81,7 +81,7 @@ if (Test-Path $skillsRoot) {
   }
 }
 
-# Check OBS Studio (for live GUI/gameplay capture) and Python 3 (for mc-desktop-bridge.py)
+# Check OBS Studio (for live GUI/gameplay capture)
 if (-not $SkipObs) {
   $obsExe = @("$env:ProgramFiles\obs-studio\bin\64bit\obs64.exe", "${env:ProgramFiles(x86)}\obs-studio\bin\64bit\obs64.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
   if (-not $obsExe) {
@@ -89,18 +89,11 @@ if (-not $SkipObs) {
       Write-Host "Installing OBS Studio via winget..." -ForegroundColor Yellow
       & winget install --id OBSProject.OBSStudio --accept-package-agreements --accept-source-agreements
     } else {
-      Write-Warning "OBS Studio not found and winget unavailable. Install OBS Studio manually for live mc-mouse/obs-record capture."
+      Write-Warning "OBS Studio not found and winget unavailable. Install OBS Studio manually for live capture."
     }
   } else {
     Write-Host "OBS Studio found: $obsExe" -ForegroundColor Green
   }
-}
-
-$pyCmd = if (Get-Command py -ErrorAction SilentlyContinue) { "py -3" } elseif (Get-Command python -ErrorAction SilentlyContinue) { "python" } else { $null }
-if (-not $pyCmd) {
-  Write-Warning "Python 3 not found in PATH. Install Python 3 for scripts/mc-desktop-bridge.py (Windows mouse/window bridge)."
-} else {
-  Write-Host "Python found ($pyCmd)" -ForegroundColor Green
 }
 
 # 5. Optional VoiceStudio installer
@@ -183,7 +176,7 @@ if ($mcpfabricEntry) {
 }
 "@
 }
-Write-Host "`nNext Steps:" -ForegroundColor Cyan
+Write-Host "`nNext Steps (full guide: START-HERE.md):" -ForegroundColor Cyan
 Write-Host "  1. API Key: copy .env.example to .env and set GEMINI_API_KEY (used by --engine gemini-live & analyze-video.mjs)." -ForegroundColor Cyan
 Write-Host "  2. Prism Launcher: create a Fabric 26.3 instance -> copy the JARs from mods-26.3\ into its mods\ folder." -ForegroundColor Cyan
 Write-Host "     In <instance>/minecraft/config/ set:" -ForegroundColor Cyan
@@ -192,4 +185,4 @@ Write-Host "       - flashback/flashback.json: automaticallyStart=true, automati
 Write-Host "       - flashback-director-mcp.json: {`"autoStart`": true}" -ForegroundColor Cyan
 Write-Host "  3. OBS Studio: enable Tools -> WebSocket Server Settings (port 4455, auth OFF or matching OBS_WS_PASSWORD), create Scene 'record' with Game Capture source 'Minecraft', 1080x1920 vertical canvas (or 16:9 cropped to 9:16 in Remotion)." -ForegroundColor Cyan
 Write-Host "  4. Launch Minecraft in windowed mode (F11) + press F3+P (Pause on Lost Focus OFF)." -ForegroundColor Cyan
-Write-Host "  5. Start the live desktop mouse bridge: .\scripts\start-factory.ps1" -ForegroundColor Cyan
+Write-Host "  5. Start OBS and Minecraft: .\scripts\start-factory.ps1 (-Instance and -Account to change the defaults)" -ForegroundColor Cyan
