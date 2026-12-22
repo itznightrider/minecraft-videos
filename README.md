@@ -7,8 +7,8 @@ One Claude Code skill plus a small Remotion engine. Together they script, film, 
 ## Start
 Paste this into Claude Code:
 ```text
-Clone https://github.com/itznightrider/minecraft-videos.git (or git pull if I already have it) and work inside that folder.
-Read .claude/skills/minecraft-videos/SKILL.md, set everything up on my PC, then make my first video with me.
+Clone https://github.com/itznightrider/minecraft-videos.git (or update it if I already have it, without losing my own files) and work inside that folder.
+Read .claude/skills/minecraft-videos/SKILL.md, set everything up on my PC and test it, then make my first video with me.
 Ask before you install something. Never ask for my API key in the chat.
 Show me 3 ideas and one script, and start filming after I say yes. Talk to me in my language.
 ```

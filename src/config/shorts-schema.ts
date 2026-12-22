@@ -108,6 +108,8 @@ export interface ShortsCommandLabel {
   color?: string;
   /** No quotes, no fly-out: a line that simply stays on screen. */
   plain?: boolean;
+  /** No pop-in, for numbers that change many times a second. */
+  still?: boolean;
 }
 
 /** Camera view on a 1920x1080 capture: centre in source pixels + scale. */

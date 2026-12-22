@@ -57,7 +57,7 @@ export const CommandLabel: React.FC<{ label: ShortsCommandLabel }> = ({ label })
   const local = frame - Math.round(label.triggerSec * fps);
   const total = Math.round((label.durationSec ?? 0.8) * fps);
   if (local < 0 || local >= total) return null;
-  const pop = spring({ frame: local, fps, config: { damping: 13, stiffness: 320, mass: 0.45 } });
+  const pop = label.still ? 1 : spring({ frame: local, fps, config: { damping: 13, stiffness: 320, mass: 0.45 } });
   const exit = label.plain ? 0 : interpolate(local, [total - 9, total], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
   return (
     <AbsoluteFill style={{ alignItems: "center", paddingTop: label.topPx ?? 230, pointerEvents: "none", zIndex: 75 }}>

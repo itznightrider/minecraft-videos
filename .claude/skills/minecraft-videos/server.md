@@ -10,8 +10,9 @@ Last checked 2026-12-22. Prices, events and kit contents change: check live befo
 
 ## Kits
 - `/kit`: MEMBER KIT (row 1, col 3), free for every player, 15 min cooldown. Left-click claims, right-click edits the layout. Full diamond armor, Sharpness V sword, 22 totems, 64 crystals, 64 obsidian, 64 respawn anchors, 64 glowstone, pearls, golden apples, XP.
+- The crystal icon in `/kit` switches **every kit to its Mace version**. Mace MEMBER KIT: diamond armor and sword, mace (Density IV, Unbreaking III, Mending), axe, shield, spear, 64 wind charges, pearls, 32 golden apples, totems. Also 15 min.
 - **Needs all 36 inventory slots free**, otherwise "Make room first" and nothing is used up.
-- RESPAWN KIT comes automatically after every death: iron armor, 11 totems, 32 crystals, 8 anchors, 16 glowstone. Clear it before using `/kit` again.
+- RESPAWN KIT comes automatically after every death: iron armor, 11 totems, 32 crystals, 8 anchors, 16 glowstone. Clear it before using `/kit` again. It is always the crystal kit, so never promise a mace after death.
 - Without armor one crystal or anchor next to the player uses exactly one totem: 23 explosions until death. With kit armor a crystal takes about 3 HP, an anchor about 15.
 - End crystals on obsidian leave no crater; respawn anchors do, and they throw the player into the air.
 
@@ -31,6 +32,9 @@ Last checked 2026-12-22. Prices, events and kit contents change: check live befo
 ## Other
 - `/rtp` or the globe at spawn: overworld (50k x 50k), nether, end, 5s warmup. `/spawn` goes back.
 - `/duel`: gamemodes Crystal, Sword, Mace, and ELO leaderboards.
+- Lootdrops are announced server-wide and land in the PvP arena. Contents and timing not checked.
+- Build limit: last block at y 319. A fall from there to y 77 takes 5.3s; a totem saves it.
+- `/shop` purchases need the real mouse. `/sethome` does not exist, `/home` cannot be set at y 272-320.
 - `/bounty`, `/cf` (coinflip): were empty when checked. `/team` creates a team.
 - **Do not exist or are unverified:** `/tools`, `/warp ffa`, `/koth`, `/queue`.
 - Staff accounts see `[AC]` messages in chat; keep chat out of the picture.
