@@ -20,7 +20,6 @@ export const BRAND = {
   },
   assets: {
     logo: staticFile("brand/logo.png"),
-    banner: staticFile("brand/banner.png"),
   },
   sfx: {
     click: staticFile("sfx/click.wav"),

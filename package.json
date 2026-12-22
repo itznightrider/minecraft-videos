@@ -2,25 +2,10 @@
   "name": "minecraft-videos",
   "version": "1.0.0",
   "private": true,
-  "description": "Automated Minecraft short-form ad video factory using Remotion, Flashback Director MCP, MCP Fabric, and VoiceStudio/Edge TTS.",
+  "description": "Claude Code skill and Remotion engine for vertical Minecraft Shorts.",
   "scripts": {
     "studio": "remotion studio",
-    "voice": "node scripts/generate-voice.mjs",
-    "voices": "node scripts/audition-voices.mjs",
-    "sfx": "node scripts/generate-sfx.mjs",
-    "icons": "node scripts/extract-mc-icons.mjs",
-    "bgm": "node scripts/generate-bgm.mjs",
-    "catalog": "node scripts/catalog-footage.mjs",
-    "analyze": "node scripts/analyze-video.mjs",
-    "render:draft": "node scripts/render-fast.mjs --draft",
-    "render:final": "node scripts/render-fast.mjs --final --analyze",
-    "prep:footage": "node scripts/prep-footage.mjs",
-    "ingest:ref": "node scripts/ingest-reference.mjs",
-    "analyze:yt": "node scripts/analyze-youtube-refs.mjs",
-    "render:join": "remotion render HowToJoinAd out/cpvp-how-to-join.mp4 --gl=angle",
-    "render:tierlist": "remotion render TierListAd out/cpvp-tier-list.mp4 --gl=angle",
-    "render:progression": "remotion render ProgressionAd out/cpvp-progression.mp4 --gl=angle",
-    "render:custom": "remotion render CustomScriptAd out/cpvp-custom.mp4 --gl=angle"
+    "check": "tsc --noEmit"
   },
   "dependencies": {
     "@google/genai": "^3.9.0",
