@@ -133,7 +133,7 @@ interface RadialWarpBlurEntryProps {
 }
 
 /**
- * Matches vault/references/5.mp4 00:18 radial speed-warp zoom streak ramping smoothly
+ * Radial speed-warp zoom streak ramping smoothly
  * into heavy backdrop blur right as the final IP/PORT CTA snaps onto center screen.
  */
 export const RadialWarpBlurEntry: React.FC<RadialWarpBlurEntryProps> = ({

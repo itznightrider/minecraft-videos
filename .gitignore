@@ -5,12 +5,13 @@ out/*
 !out/.gitkeep
 local/
 HANDOFF.md
+src/config/video-*.json
+.claude/settings.local.json
+.claude/worktrees/
 *.log
 public/audio/*/
 public/footage/*.mp4
-vault/references/*.mp4
 public/footage/*.png
-public/footage/catalog.json
 public/audio/*.mp3
 public/audio/*.wav
 public/audio/*.timings.json
@@ -20,6 +21,5 @@ mods-26.3/*.jar
 installers/*.exe
 mcp/flashback/*.mjs
 scratch/
-scripts/__pycache__/
 .DS_Store
 Thumbs.db
