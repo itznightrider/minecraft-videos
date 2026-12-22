@@ -50,7 +50,7 @@ foreach ($slug in $slugs) {
   }
 }
 
-# 4. Download MCP mods + Flashback MCP server + skill
+# 4. Download MCP mods + Flashback MCP server
 $ghAssets = @(
   @{ url = "https://github.com/seetch/flashback-director-mcp/releases/download/v0.2.0/flashback-director-mcp-0.2.0%2Bmc26.3.jar"; dest = (Join-Path $modsDir "flashback-director-mcp-0.2.0+mc26.3.jar") },
   @{ url = "https://github.com/denfry/mcpfabric/releases/download/v1.1.0/mcpfabric-1.1.0%2B26.3.jar"; dest = (Join-Path $modsDir "mcpfabric-1.1.0+26.3.jar") },
@@ -61,23 +61,6 @@ foreach ($item in $ghAssets) {
     Write-Host "Downloading $($item.url)..."
     curl.exe -L --fail --retry 3 -o $item.dest $item.url
     if ($LASTEXITCODE -ne 0) { throw "Failed downloading $($item.url)" }
-  }
-}
-
-$flashbackSkillDir = Join-Path $env:USERPROFILE ".gemini\config\skills\flashback-director"
-New-Item -ItemType Directory -Path $flashbackSkillDir -Force | Out-Null
-curl.exe -L --fail -o (Join-Path $flashbackSkillDir "SKILL.md") "https://raw.githubusercontent.com/seetch/flashback-director-mcp/main/skills/flashback-director/SKILL.md"
-
-$skillsRoot = Join-Path $RepoRoot ".agents\skills"
-if (Test-Path $skillsRoot) {
-  Get-ChildItem $skillsRoot -Directory | ForEach-Object {
-    $localSkill = Join-Path $_.FullName "SKILL.md"
-    if (Test-Path $localSkill) {
-      $globalSkillDir = Join-Path $env:USERPROFILE (".gemini\config\skills\" + $_.Name)
-      New-Item -ItemType Directory -Path $globalSkillDir -Force | Out-Null
-      Copy-Item $localSkill (Join-Path $globalSkillDir "SKILL.md") -Force
-      Write-Host "Mirrored skill '$($_.Name)' to $globalSkillDir" -ForegroundColor Green
-    }
   }
 }
 
@@ -131,58 +114,4 @@ try {
   Pop-Location
 }
 
-# 7. Print ready-to-paste MCP config (using direct node.exe paths for reliable stdio startup)
-$nodeCmd = (Get-Command node -ErrorAction SilentlyContinue).Source
-if (-not $nodeCmd) { $nodeCmd = "node" }
-$nodeJson = $nodeCmd.Replace("\", "\\")
-$mcpPath = (Join-Path $RepoRoot "mcp\flashback\flashback-director-mcp.mjs").Replace("\", "\\")
-$globalNpmRoot = (& npm.cmd root -g 2>$null | Out-String).Trim()
-$mcpfabricEntry = if ($globalNpmRoot -and (Test-Path (Join-Path $globalNpmRoot "mcpfabric-mcp-server\dist\index.js"))) {
-  (Join-Path $globalNpmRoot "mcpfabric-mcp-server\dist\index.js").Replace("\", "\\")
-} else {
-  $null
-}
-Write-Host "`n=== Setup complete! Add this to your MCP config (~/.gemini/config/mcp_config.json, .mcp.json, or .cursor/mcp.json): ===" -ForegroundColor Green
-if ($mcpfabricEntry) {
-  Write-Output @"
-{
-  "mcpServers": {
-    "flashback-director": {
-      "command": "$nodeJson",
-      "args": ["$mcpPath"],
-      "timeoutSeconds": 1200
-    },
-    "mcpfabric": {
-      "command": "$nodeJson",
-      "args": ["$mcpfabricEntry"]
-    }
-  }
-}
-"@
-} else {
-  Write-Output @"
-{
-  "mcpServers": {
-    "flashback-director": {
-      "command": "$nodeJson",
-      "args": ["$mcpPath"],
-      "timeoutSeconds": 1200
-    },
-    "mcpfabric": {
-      "command": "cmd.exe",
-      "args": ["/c", "npx", "-y", "mcpfabric-mcp-server"]
-    }
-  }
-}
-"@
-}
-Write-Host "`nNext Steps (full guide: START-HERE.md):" -ForegroundColor Cyan
-Write-Host "  1. API Key: copy .env.example to .env and set GEMINI_API_KEY (used by --engine gemini-live & analyze-video.mjs)." -ForegroundColor Cyan
-Write-Host "  2. Prism Launcher: create a Fabric 26.3 instance -> copy the JARs from mods-26.3\ into its mods\ folder." -ForegroundColor Cyan
-Write-Host "     In <instance>/minecraft/config/ set:" -ForegroundColor Cyan
-Write-Host "       - mcpfabric.config.json: enableUiControl=true, enableMenuUiControl=true, enableSupervisedControl=true" -ForegroundColor Cyan
-Write-Host "       - flashback/flashback.json: automaticallyStart=true, automaticallyFinish=true" -ForegroundColor Cyan
-Write-Host "       - flashback-director-mcp.json: {`"autoStart`": true}" -ForegroundColor Cyan
-Write-Host "  3. OBS Studio: enable Tools -> WebSocket Server Settings (port 4455, auth OFF or matching OBS_WS_PASSWORD), create Scene 'record' with Game Capture source 'Minecraft', 1080x1920 vertical canvas (or 16:9 cropped to 9:16 in Remotion)." -ForegroundColor Cyan
-Write-Host "  4. Launch Minecraft in windowed mode (F11) + press F3+P (Pause on Lost Focus OFF)." -ForegroundColor Cyan
-Write-Host "  5. Start OBS and Minecraft: .\scripts\start-factory.ps1 (-Instance and -Account to change the defaults)" -ForegroundColor Cyan
+Write-Host "`nInstalled. Next: API key, Minecraft and OBS, see .claude\skills\minecraft-videos\setup.md" -ForegroundColor Green
