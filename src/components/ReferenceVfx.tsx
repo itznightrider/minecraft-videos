@@ -612,7 +612,7 @@ export const PixelEmojiPop: React.FC<PixelEmojiPopProps> = ({
   );
 };
 
-export type ScreenFlashColor = "green" | "red" | "gold" | "white";
+export type ScreenFlashColor = "green" | "red" | "gold" | "white" | "purple";
 
 interface ScreenTintFlashProps {
   triggerSec: number;
@@ -628,6 +628,7 @@ const EDGE_COLORS: Record<ScreenFlashColor, string> = {
   red: "255,30,50",
   gold: "255,200,20",
   white: "255,255,255",
+  purple: "170,60,255",
 };
 
 const FLASH_GRADIENTS: Record<ScreenFlashColor, string> = {
@@ -639,6 +640,8 @@ const FLASH_GRADIENTS: Record<ScreenFlashColor, string> = {
     "radial-gradient(circle at 50% 50%, rgba(250,204,21,0.22) 15%, rgba(234,179,8,0.58) 72%, rgba(202,138,4,0.88) 100%)",
   white:
     "radial-gradient(circle at 50% 50%, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0.88) 60%, rgba(255,255,255,0.98) 100%)",
+  purple:
+    "radial-gradient(circle at 50% 50%, rgba(170,60,255,0.60) 0%, rgba(140,40,240,0.80) 60%, rgba(90,20,180,0.95) 100%)",
 };
 
 /**

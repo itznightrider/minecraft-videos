@@ -29,7 +29,9 @@ First-person stories with a loss and a turn did best so far. Other formats that 
 
 Being tested (competitor Shorts with 30k-1M views do this, our own numbers are still open): the first sentence is a claim about **the server**, not the player, and the YouTube title tells the same story instead of "The best server".
 
-### 2. Script (55-75 words, 19-22s)
+### 2. Script (50-65 words, 15-18s, about 240 words a minute)
+From 15 server ads the user picked as references (2026-12-23): median 16s and 249 words a minute, ours were 22s and 195. Cut every word that adds nothing; the join line is one short sentence. Openings they use: a rule of the server ("This server gives you one month"), a question the viewer can only answer by joining ("Which country is missing?"), a loss everyone knows ("you probably lost a world before"). Never copy their fake news about real players.
+
 1. Claim with stakes, about 2.5s, that leaves a question open
 2. "You see...", told like gossip
 3. Complication
@@ -51,8 +53,12 @@ Start with `powershell -ExecutionPolicy Bypass -File .\scripts\start-factory.ps1
 - Solo on one account. No other players needed. A real kill or event found in an old replay is a strong hook (hide the names).
 - **Never hunt for a place with `/rtp`** (one at most). Walk a few steps, clear the ground and build a small set there: logs, one light block and a rock wall are enough.
 - Show the player in the key moment of the story, not a first-person view.
-- Player large and centred, about half the frame height, daylight, camera always moving slowly. New shot every 1.1-1.7s, never the same clip or gesture twice, and at least one change of place.
-- Show the spoken word literally with a staged gag in the game: items raining, podium, armor appearing in the same framing.
+- Player large and centred, about half the frame height, daylight, camera always moving slowly. New shot every 1.0-1.5s, never the same clip or gesture twice, and at least one change of place.
+- **Every noun gets its own picture:** show the spoken word literally with a staged gag in the game: items raining, podium, armor appearing in the same framing, a pixel icon popping in. Prefer an acting player facing the camera over another fight.
+- **Check the shot list before filming (Video 25 had good numbers and still failed on this):** menus and text screens together at most 2s, and the mouse always moving to a new item; at least one real action or fight in the first half; no place in more than 2 shots; armor or skin changes at least once and stands out from the background (diamond on snow or grass, never iron on birch); 3-4 objects pop in big on their word (item, number, heart, cross); one thing runs through to the end (scoreboard, countdown, stakes). A topic that mostly lives in menus (prices, `/sell`, `/weeklymeta`) is a side line, not a whole video.
+- **Explosions at most twice per video,** and no white cloud filling more than a third of the frame for longer than 0.3s. V23 and V24 were 15-18% white, most references 0-2%. Film them at sunset (`time: 12300`): the blast stands out against the dark sky, on snow in daylight it drowns everything.
+- **Weak video, good voice and song?** Keep the sound and swap the pictures. Video 25 went from "weak topic" to approved with 12 of 18 new shots: other armor, more places, two blasts on "BOOM" and "GONE", big numbers. An old replay gives new shots from another angle and time of day without playing again.
+- Change the place or background about every 2 shots (spawn, arena, forest, water, night, menu), not one arena for the whole video.
 - At most one dark or grey shot; film deaths and mining in sunlight too. No empty flyovers, no two similar menu shots.
 - Only show what really happened. Real menus, real sale, real death.
 
@@ -91,26 +97,29 @@ node scripts/generate-voice.mjs --engine gemini-live --voice "Puck" --instruct "
 ```
 - **One uncut take.** Never splice sentences or cut pauses; ask for a faster delivery instead. Keep `--instruct` to a few words. For a list or guessing game: "very fast, hyped game show host". Puck was picked by the user; monotone voices were rejected.
 - Write it as spoken: "see pee vee pee Network" ("C P V P" made the voice stop mid-sentence), "slash kit". Fix the caption words afterwards.
-- Speed the whole file up to about 1.12x (`ffmpeg -af atempo=1.12`), then make the word times from that file. One request at a time (free tier).
+- Speed the whole file up until it has about 240 words a minute, usually 1.2-1.3x (`ffmpeg -af atempo=1.25`), check that every word is still understood, then make the word times from that file. One request at a time (free tier).
 - Start VoiceStudio first; without it the word times are estimated and drift by up to a second.
-- Song: never used before, no comedy or circus songs, no explicit words. Phonk or trap works. The drop goes on the payoff word. Ask before downloading. Famous songs in a promo can get muted; tell the user.
+- Song: next one from "Song queue" in the log; NCS songs need their credit line in the description. Never used before, no comedy or circus songs, no explicit words. Phonk or trap works. The drop goes on the payoff word. Ask before downloading. Famous songs in a promo can get muted; tell the user.
 - **Let the user hear voice and song together before the final render.**
 - `node scripts/listen.mjs "question" file-or-url` lets Gemini listen. It is a hint; the user's ear decides.
 
 ### 5. Edit
 Build `src/config/video-XX.engine.json` for the `ShortsEngine` composition with a small script. [examples/build-video.mjs](../../../examples/build-video.mjs) ties every shot and sound to a spoken word; [example.engine.json](../../../src/config/example.engine.json) is its result. All options: `src/config/shorts-schema.ts`. The example's footage, audio and song are not in the repo.
 
-- Captions: one white Montserrat word dead centre, natural case. At most one red bad word and one green good word (`captionWordColors`). Never over menu text (`captionShifts`) or the logo (`captionHideWindows`).
+- Captions: one white Montserrat word in the middle of the frame (45-55% height, not at 72% like V23 and V24), thick black outline, small pop on each word, natural case. At most one red bad word and one green good word (`captionWordColors`). Never over menu text (`captionShifts`) or the logo (`captionHideWindows`).
 - Logo pop on "CPVP Network", over action footage, above the player and never covering them.
 - `IP: CPVPNETWORK.NET` and `PORT: 19132` visible for the last 4s+, ending on a blurred card.
-- Menus: `framing: "gui-push"` with `guiViews`, framed right from the first frame, tooltips not cut off. As few menu shots as possible, and they must not look alike.
+- Menus: `framing: "gui-push"` with `guiViews`, framed right from the first frame, tooltips not cut off. Show the window **exactly centred, left-right and up-down**, over a dark blurred background with a slow zoom, caption below it. A tooltip that sticks out to one side gets its own centred shot (cut the window and the tooltip out with `ffmpeg crop` + `overlay`), while the mouse moves to a new item every 0.3-0.5s. As few menu shots as possible, and they must not look alike.
 - Numbers that change many times a second (height, clock): `commandLabels` with `plain` and `still`.
-- **Effects that carry meaning (approved in Video 24), each tied to a spoken word:** good = big green check (`verdicts`) + green edge glow (`screenFlashes` with `edge`) + level-up sound; bad = red cross + red edge glow + buzzer; special moment = short white flash. A list or guessing format gets a `factBoard`.
+- **Effects that carry meaning (approved in Video 24), each tied to a spoken word:** good = big green check (`verdicts`) + green flash + level-up sound; bad = red cross + red flash + buzzer; special moment = short white flash; server name = short purple flash over the whole screen; loss = the shot turns black and white. Flashes cover the whole screen and are gone after 0.1-0.25s (`durationFrames` 6-14, no `edge`); a long glow on the edges looked weak. A list or guessing format gets a `factBoard`.
+- **Pop-ins on their word (approved in Video 25):** `pixelPop` for an item icon (size 330-460, above the player's head, time counts from the start of the shot), `commandLabels` with `plain` for big numbers ("+50%", "+$405.00", "?") in green, white or yellow at `topPx` 230-430. A countdown 3-2-1-0 runs on the words before the blast, 0 in red. An icon that gets crossed out needs about 0.2s alone before the cross. Item icons come from your own Minecraft jar (`assets/minecraft/textures/item`) into `public/icons/mc/`.
 - **Transitions:** `push-left`, `push-up` or `spin`, same style as exit of one shot and entry of the next, with a button or pressure plate click plus swoosh. `zoom-punch` for payoffs.
 - No like request, toast, emoji or badge without a meaning for the story. No pulsing zooms. Never mirror footage with readable text.
 - Music about 0.085-0.11 (loud masters need the lower value), lower under key words. Effects only from `public/sfx/even/` (all equally loud; run `node scripts/level-sfx.mjs` after adding a sound) at 0.25-0.42, an explosion on a spoken word at most 0.2. No effect on the first 0.3s of a key word, and no explosion over a line that has nothing to do with it.
 
 ### 6. Render and check
+Before the final render: draft with `--scale=0.25`, make a picture strip (`ffmpeg -vf "fps=2.5,scale=150:-1,tile=15x3"`) and hold it next to a strip of a good reference. Pace and brightness numbers alone say nothing about whether a video is good.
+
 Close Minecraft and OBS first (ask the user if they are in use).
 ```bash
 node scripts/render-fast.mjs --comp ShortsEngine --config src/config/video-XX.engine.json --out out/video-XX-draft.mp4 --draft

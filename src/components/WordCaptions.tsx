@@ -116,8 +116,8 @@ export const WordCaptions: React.FC<WordCaptionsProps> = ({
         ? 74
         : 90
       : cleanWord.length > 12
-        ? 68
-        : 82;
+        ? 88
+        : 114;
     const textColor = semanticColors ? getSemanticCenterColor(cleanWord) : wordColors?.[cleanWord.toLowerCase()] ?? "#FFFFFF";
 
     return (
@@ -140,7 +140,7 @@ export const WordCaptions: React.FC<WordCaptionsProps> = ({
             color: textColor,
             transform: `translateY(${shifts?.find((s) => currentSec >= s.startSec && currentSec < s.endSec)?.offsetPx ?? 0}px) scale(${scale})`,
             padding: "8px 24px",
-            WebkitTextStroke: pixelFont ? "12px #000000" : "10px #000000",
+            WebkitTextStroke: pixelFont ? "12px #000000" : "18px #000000",
             paintOrder: "stroke fill",
             textShadow: pixelFont
               ? "5px 6px 0 #000000, 0 10px 24px rgba(0,0,0,0.85)"
