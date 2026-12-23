@@ -94,10 +94,19 @@ const sounds = [
       "-af", "asetrate=44100*0.48,aresample=44100,afade=t=in:ss=0:d=0.008,afade=t=out:st=0.14:d=0.40,volume=0.9",
     ],
   },
+  {
+    name: "error-buzz.wav",
+    // Two short low buzzes for a wrong answer
+    args: [
+      "-f", "lavfi", "-i", "aevalsrc='0.35*sgn(sin(2*PI*140*t))*(lt(t,0.14)+gt(t,0.19))':d=0.38",
+      "-af", "lowpass=f=1800,afade=t=out:st=0.3:d=0.08",
+    ],
+  },
 ];
 
 for (const s of sounds) {
   const outFile = path.join(sfxDir, s.name);
+  if (fs.existsSync(outFile)) continue; // keep the user's own version
   execFileSync(
     ffmpeg,
     ["-y", ...s.args, "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", outFile],

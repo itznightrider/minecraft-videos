@@ -29,7 +29,7 @@ import {
   ScreenTintFlash,
 } from "../components/ReferenceVfx";
 import { SmoothCrossWrapper } from "../components/SmoothTransition";
-import { CommandLabel, GuiPushLayer, MoneyTrack, SaturationRamp } from "../components/StoryOverlays";
+import { CommandLabel, FactBoard, GuiPushLayer, MoneyTrack, SaturationRamp, Verdict } from "../components/StoryOverlays";
 import { WordCaptions } from "../components/WordCaptions";
 
 interface LiveGuiLayerProps {
@@ -284,6 +284,8 @@ export const ShortsEngine: React.FC<ShortsEngineProps> = ({
   impactFlashes = [],
   screenFlashes = [],
   advancementToasts = [],
+  verdicts = [],
+  factBoard,
   scenes = [],
   words = [],
 }) => {
@@ -325,7 +327,7 @@ export const ShortsEngine: React.FC<ShortsEngineProps> = ({
       {scenes.map((scene, index) => {
         const isLast = index === scenes.length - 1;
         const from = Math.round(scene.startSec * fps);
-        const baseDur = Math.max(20, Math.round(scene.durationSec * fps));
+        const baseDur = Math.max(20, Math.round((scene.startSec + scene.durationSec) * fps) - from);
         const seqDur = isLast ? baseDur : baseDur + overlapFrames;
 
         const rawMedia =
@@ -511,7 +513,14 @@ export const ShortsEngine: React.FC<ShortsEngineProps> = ({
           color={flash.color}
           durationFrames={flash.durationFrames}
           peakOpacity={flash.peakOpacity}
+          edge={flash.edge}
         />
+      ))}
+
+      {factBoard ? <FactBoard board={factBoard} /> : null}
+
+      {verdicts.map((verdict, idx) => (
+        <Verdict key={`verdict-${idx}`} verdict={verdict} />
       ))}
 
       {moneyTracks.map((track, idx) => (

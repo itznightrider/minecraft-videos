@@ -2,6 +2,7 @@
 import {spawn} from "node:child_process"; import fs from "node:fs"; import path from "node:path"; import readline from "node:readline";
 const me=JSON.parse(fs.readFileSync("local/factory.json","utf8")).account; // player in the replay
 const src=path.resolve(process.argv[2]), d=path.dirname(src); const shots=JSON.parse(fs.readFileSync(src,"utf8")); const k=Number(process.argv[3]||1);
+for(const s of shots) if(!(s.start>=0&&s.end>s.start)) throw Error(`${s.name}: bad start/end tick (would freeze Minecraft)`);
 const p=spawn(process.execPath,[path.resolve("mcp/flashback/flashback-director-mcp.mjs")],{stdio:["pipe","pipe","inherit"]}); let id=0; const w=new Map();
 readline.createInterface({input:p.stdout}).on("line",l=>{try{const m=JSON.parse(l);w.get(m.id)?.(m)}catch{}});
 const rpc=(m,q)=>new Promise(r=>{const i=++id;w.set(i,r);p.stdin.write(JSON.stringify({jsonrpc:"2.0",id:i,method:m,params:q})+"\n")});

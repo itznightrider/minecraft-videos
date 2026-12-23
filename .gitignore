@@ -16,7 +16,7 @@ public/audio/*.mp3
 public/audio/*.wav
 public/audio/*.timings.json
 public/audio/*.transcribe.json
-public/sfx/*.wav
+public/sfx/**
 mods-26.3/*.jar
 installers/*.exe
 mcp/flashback/*.mjs

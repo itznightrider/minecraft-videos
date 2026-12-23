@@ -3,14 +3,14 @@
 Last checked 2026-12-22. Prices, events and kit contents change: check live before using one. Replace outdated lines instead of adding a changelog.
 
 - Java and Bedrock IP `cpvpnetwork.net`, Bedrock port `19132`, `discord.gg/cpvpnetwork`, `store.cpvpnetwork.net`
-- Modes: DonutSMP-style shop survival and a Crystal PvP arena that resets on a timer
+- Modes: DonutSMP-style shop survival and a Crystal PvP arena that resets on a timer (often 30 min apart, but on 2026-12-23 two expected resets did not come: never promise the interval)
 - Scoreboard: money, playtime, kills, deaths, Shards, team
 - If the lobby NPC says "Maintenance", join Survival through the Server Selector (End Crystal, row 1 col 4)
 - Rows and columns below count from 0
 
 ## Kits
 - `/kit`: MEMBER KIT (row 1, col 3), free for every player, 15 min cooldown. Left-click claims, right-click edits the layout. Full diamond armor, Sharpness V sword, 22 totems, 64 crystals, 64 obsidian, 64 respawn anchors, 64 glowstone, pearls, golden apples, XP.
-- The crystal icon in `/kit` switches **every kit to its Mace version**. Mace MEMBER KIT: diamond armor and sword, mace (Density IV, Unbreaking III, Mending), axe, shield, spear, 64 wind charges, pearls, 32 golden apples, totems. Also 15 min.
+- The crystal icon in `/kit` switches **every kit to its Mace version**. **Never show that one, this is a Crystal PvP server.** Mace MEMBER KIT, only to recognise it: diamond armor and sword, mace (Density IV, Unbreaking III, Mending), axe, shield, spear, 64 wind charges, pearls, 32 golden apples, totems. Also 15 min.
 - **Needs all 36 inventory slots free**, otherwise "Make room first" and nothing is used up.
 - RESPAWN KIT comes automatically after every death: iron armor, 11 totems, 32 crystals, 8 anchors, 16 glowstone. Clear it before using `/kit` again. It is always the crystal kit, so never promise a mace after death.
 - Without armor one crystal or anchor next to the player uses exactly one totem: 23 explosions until death. With kit armor a crystal takes about 3 HP, an anchor about 15.

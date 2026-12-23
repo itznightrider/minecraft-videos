@@ -74,14 +74,15 @@ export const RemotionRoot: React.FC = () => {
       width={WIDTH}
       height={HEIGHT}
       defaultProps={{
-        ...(exampleConfig as unknown as ShortsEngineProps),
-        hasAudio: false,
-        words: fallbackWords("CPVP Network", 15.84),
+        audioPath: "",
+        scenes: [],
       } satisfies ShortsEngineProps}
       calculateMetadata={async ({ props }) => {
-        const typed = props as unknown as ShortsEngineProps;
+        const given = props as unknown as ShortsEngineProps;
+        // The example must not be in defaultProps: Remotion would mix its options into every other video
+        const typed = given.scenes.length > 0 ? given : (exampleConfig as unknown as ShortsEngineProps);
         const engineFps = typed.fps ?? 60;
-        const audioPath = typed.audioPath || exampleConfig.audioPath;
+        const audioPath = typed.audioPath;
         const timingsPath =
           typed.timingsPath || audioPath.replace(/\.(mp3|wav)$/i, ".timings.json");
         const sceneTotal = (typed.scenes || []).reduce(

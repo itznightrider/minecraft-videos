@@ -24,7 +24,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1 -IncludeVoiceStudio
    - `flashback/flashback.json`: `automaticallyStart`, `automaticallyFinish`, `quicksave` = `true`
    - `flashback-director-mcp.json`: `{"autoStart": true}`
 3. In game: windowed (`F11`), `F3+P` so it does not pause without focus, GUI scale 3.
-4. Run `node scripts/extract-mc-sfx.mjs` again, now that the game sounds exist.
+4. Run `node scripts/extract-mc-sfx.mjs` and `node scripts/level-sfx.mjs` again, now that the game sounds exist.
 
 ## 4. OBS
 Tools -> WebSocket Server Settings: on, port `4455`, authentication off or `OBS_WS_PASSWORD` set. Scene `record` with a Game Capture source `Minecraft`, 1920x1080, 60 fps.

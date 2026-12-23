@@ -20,8 +20,15 @@ export type SmoothCrossStyle =
   | "slide-right"
   | "slide-up"
   | "zoom-cross"
+  | "push-left"
+  | "push-right"
+  | "push-up"
+  | "spin"
   | "crossfade"
   | "cut";
+
+/** Both shots move together. Use the same style for the exit of one shot and the entry of the next. */
+const isMotionStyle = (style: SmoothCrossStyle) => style.startsWith("push-") || style === "spin";
 
 interface SmoothCrossWrapperProps {
   children: React.ReactNode;
@@ -46,6 +53,7 @@ export const SmoothCrossWrapper: React.FC<SmoothCrossWrapperProps> = ({
   impactShake = false,
 }) => {
   const frame = useCurrentFrame();
+  const blurId = React.useId().replace(/:/g, "");
   const { fps, durationInFrames: seqDuration } = useVideoConfig();
   const totalFrames = propDuration ?? useSequenceDuration() ?? seqDuration;
 
@@ -58,6 +66,8 @@ export const SmoothCrossWrapper: React.FC<SmoothCrossWrapperProps> = ({
   let blurPx = 0;
   let brightness = 1;
   let opacity = 1;
+  let motionBlurX = 0;
+  let motionBlurY = 0;
 
   // Flashy Frame-0 hook slam entry over [0, 10] frames (non-periodic single hit)
   if (enterStyle === "hook-slam" && frame < 10) {
@@ -71,8 +81,34 @@ export const SmoothCrossWrapper: React.FC<SmoothCrossWrapperProps> = ({
     brightness = interpolate(t, [0, 1], [1.55, 1.0]);
   }
 
+  // Camera-like moves: from -1 (still to come) over 0 (in place) to 1 (gone), blurred along the movement
+  const motion =
+    isMotionStyle(enterStyle) && frame < overlap
+      ? { style: enterStyle, t: frame / overlap, offset: -1 }
+      : isMotionStyle(exitStyle) && frame > totalFrames - overlap
+        ? { style: exitStyle, t: (frame - totalFrames + overlap) / overlap, offset: 0 }
+        : null;
+  if (motion) {
+    const place = Easing.inOut(Easing.cubic)(motion.t) + motion.offset;
+    const speed = Math.sin(Math.PI * motion.t);
+    // Blurred edges are see-through: overlap both shots a little so no black seam shows
+    scale = 1 + speed * 0.12;
+    if (motion.style === "push-up") {
+      ty = -place * 1920;
+      motionBlurY = speed * 46;
+    } else if (motion.style === "spin") {
+      rotateDeg = place * 50;
+      scale = 1 + Math.abs(place) * 0.9;
+      blurPx = speed * 9;
+      if (motion.offset < 0) opacity = interpolate(motion.t, [0.35, 0.65], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    } else {
+      tx = place * 1080 * (motion.style === "push-left" ? -1 : 1);
+      motionBlurX = speed * 46;
+    }
+  }
+
   // Kinetic entry over [0, overlap]
-  if (enterStyle !== "cut" && enterStyle !== "hook-slam" && frame < overlap) {
+  if (enterStyle !== "cut" && enterStyle !== "hook-slam" && !isMotionStyle(enterStyle) && frame < overlap) {
     if (enterStyle === "whip-left" || enterStyle === "whip-right" || enterStyle === "whip-up") {
       const t = interpolate(frame, [0, overlap], [0, 1], {
         extrapolateLeft: "clamp",
@@ -156,7 +192,7 @@ export const SmoothCrossWrapper: React.FC<SmoothCrossWrapperProps> = ({
 
   // Kinetic exit over [totalFrames - overlap, totalFrames]
   const exitStart = totalFrames - overlap;
-  if (exitStyle !== "cut" && frame > exitStart) {
+  if (exitStyle !== "cut" && !isMotionStyle(exitStyle) && frame > exitStart) {
     if (exitStyle === "whip-left" || exitStyle === "whip-right" || exitStyle === "whip-up") {
       const t = interpolate(frame, [exitStart, totalFrames], [0, 1], {
         extrapolateLeft: "clamp",
@@ -216,6 +252,8 @@ export const SmoothCrossWrapper: React.FC<SmoothCrossWrapperProps> = ({
   }
 
   const filters: string[] = [];
+  const directional = motionBlurX > 0.5 || motionBlurY > 0.5;
+  if (directional) filters.push(`url(#${blurId})`);
   if (blurPx > 0.2) filters.push(`blur(${blurPx.toFixed(1)}px)`);
   if (brightness > 1.01) filters.push(`brightness(${brightness.toFixed(2)})`);
 
@@ -229,6 +267,13 @@ export const SmoothCrossWrapper: React.FC<SmoothCrossWrapperProps> = ({
         transformOrigin: "center center",
       }}
     >
+      {directional ? (
+        <svg width={0} height={0} style={{ position: "absolute" }}>
+          <filter id={blurId} x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation={`${motionBlurX.toFixed(1)} ${motionBlurY.toFixed(1)}`} />
+          </filter>
+        </svg>
+      ) : null}
       {children}
     </AbsoluteFill>
   );

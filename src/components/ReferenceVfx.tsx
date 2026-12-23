@@ -619,7 +619,16 @@ interface ScreenTintFlashProps {
   color: ScreenFlashColor;
   durationFrames?: number;
   peakOpacity?: number;
+  /** Glow only around the screen edges, the middle stays clear. */
+  edge?: boolean;
 }
+
+const EDGE_COLORS: Record<ScreenFlashColor, string> = {
+  green: "34,255,110",
+  red: "255,30,50",
+  gold: "255,200,20",
+  white: "255,255,255",
+};
 
 const FLASH_GRADIENTS: Record<ScreenFlashColor, string> = {
   green:
@@ -641,6 +650,7 @@ export const ScreenTintFlash: React.FC<ScreenTintFlashProps> = ({
   color,
   durationFrames = 9,
   peakOpacity = 0.55,
+  edge = false,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -663,7 +673,9 @@ export const ScreenTintFlash: React.FC<ScreenTintFlashProps> = ({
         pointerEvents: "none",
         zIndex: 72,
         opacity,
-        background: FLASH_GRADIENTS[color],
+        ...(edge
+          ? { boxShadow: `inset 0 0 150px 55px rgba(${EDGE_COLORS[color]},0.95), inset 0 0 330px 90px rgba(${EDGE_COLORS[color]},0.55)` }
+          : { background: FLASH_GRADIENTS[color] }),
       }}
     />
   );

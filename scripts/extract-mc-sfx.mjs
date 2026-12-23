@@ -28,6 +28,82 @@ const SOUND_MAP = [
     key: "minecraft/sounds/random/glass1.ogg",
     out: "mc-glass.wav",
   },
+  {
+    key: "minecraft/sounds/random/click.ogg",
+    out: "mc-plate.wav",
+  },
+  {
+    key: "minecraft/sounds/random/wood_click.ogg",
+    out: "mc-button.wav",
+  },
+  {
+    key: "minecraft/sounds/random/click_stereo.ogg",
+    out: "mc-click.wav",
+  },
+  {
+    key: "minecraft/sounds/random/levelup.ogg",
+    out: "mc-levelup.wav",
+  },
+  {
+    key: "minecraft/sounds/random/pop.ogg",
+    out: "mc-pop.wav",
+  },
+  {
+    key: "minecraft/sounds/random/explode2.ogg",
+    out: "mc-explode2.wav",
+  },
+  {
+    key: "minecraft/sounds/random/explode3.ogg",
+    out: "mc-explode3.wav",
+  },
+  {
+    key: "minecraft/sounds/random/explode4.ogg",
+    out: "mc-explode4.wav",
+  },
+  {
+    key: "minecraft/sounds/block/respawn_anchor/charge1.ogg",
+    out: "mc-anchor-charge.wav",
+  },
+  {
+    key: "minecraft/sounds/damage/hit1.ogg",
+    out: "mc-hurt.wav",
+  },
+  {
+    key: "minecraft/sounds/entity/player/attack/crit1.ogg",
+    out: "mc-crit.wav",
+  },
+  {
+    key: "minecraft/sounds/entity/player/attack/strong1.ogg",
+    out: "mc-strong.wav",
+  },
+  {
+    key: "minecraft/sounds/item/armor/equip_diamond1.ogg",
+    out: "mc-equip-diamond.wav",
+  },
+  {
+    key: "minecraft/sounds/dig/stone1.ogg",
+    out: "mc-obsidian.wav",
+  },
+  {
+    key: "minecraft/sounds/random/bow.ogg",
+    out: "mc-pearl.wav",
+  },
+  {
+    key: "minecraft/sounds/ui/toast/challenge_complete.ogg",
+    out: "mc-challenge.wav",
+  },
+  {
+    key: "minecraft/sounds/mob/villager/yes1.ogg",
+    out: "mc-villager-yes.wav",
+  },
+  {
+    key: "minecraft/sounds/mob/villager/no3.ogg",
+    out: "mc-villager-no.wav",
+  },
+  {
+    key: "minecraft/sounds/mob/warden/heartbeat_3.ogg",
+    out: "mc-heartbeat.wav",
+  },
 ];
 
 function getCandidateAssetRoots() {
@@ -91,13 +167,17 @@ function main() {
   let extracted = 0;
 
   for (const item of SOUND_MAP) {
+    const outPath = path.join(SFX_DIR, item.out);
+    if (fs.existsSync(outPath)) {
+      extracted += 1; // keep the user's own version
+      continue;
+    }
     const match = findObjectHash(assetRoots, item.key);
     if (!match) {
       console.warn(`[extract-mc-sfx] Missing asset key ${item.key} (skipping ${item.out})`);
       continue;
     }
 
-    const outPath = path.join(SFX_DIR, item.out);
     execFileSync("ffmpeg", [...FF_ARGS_PREFIX, "-i", match.objectPath, "-ar", "48000", "-ac", "2", outPath], {
       stdio: "inherit",
     });

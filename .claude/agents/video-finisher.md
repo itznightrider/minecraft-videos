@@ -25,4 +25,4 @@ grep -E 'Audio|Stream|PASS|FAIL|WARN' $S/analysis.txt | cut -c1-140; cat $S/mix.
 ```
 3. Compare the transcript with `text` in `public/audio/video-$N.timings.json`. Digits versus number words, spelling of "armor" and "/kit" versus "slash kit" are the same.
 
-Report in at most 12 lines: PASS or FAIL per check with mean and peak dB, every word that differs, file sizes (phone copy must be under 30 MB), the full contact sheet paths. An empty transcript means VoiceStudio is not running: say so, never call it passed. Do not judge the pictures, the main session looks at them.
+Report in at most 12 lines: PASS or FAIL per check with mean and peak dB, every word that differs, file sizes (phone copy must be under 30 MB), the full contact sheet paths. A WARN only about cut cadence is fine: soft transitions are not counted. An empty transcript means VoiceStudio is not running: say so, never call it passed. Do not judge the pictures, the main session looks at them.

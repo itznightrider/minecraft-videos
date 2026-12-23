@@ -107,6 +107,10 @@ try {
   & node scripts/extract-mc-sfx.mjs
   if ($LASTEXITCODE -ne 0) { throw "extract-mc-sfx failed" }
 
+  Write-Host "Levelling all SFX to the same loudness..." -ForegroundColor Yellow
+  & node scripts/level-sfx.mjs
+  if ($LASTEXITCODE -ne 0) { throw "level-sfx failed" }
+
   Write-Host "Generating 128 BPM background music..." -ForegroundColor Yellow
   & node scripts/generate-bgm.mjs
   if ($LASTEXITCODE -ne 0) { throw "generate-bgm failed" }

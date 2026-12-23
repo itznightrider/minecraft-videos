@@ -65,6 +65,24 @@ export interface ShortsScreenFlash {
   color: ScreenFlashColor;
   durationFrames?: number;
   peakOpacity?: number;
+  /** Glow only around the screen edges, the middle stays clear. */
+  edge?: boolean;
+}
+
+/** Big green check or red cross slamming into the middle of the screen. */
+export interface ShortsVerdict {
+  triggerSec: number;
+  durationSec?: number;
+  good: boolean;
+  topPx?: number;
+}
+
+/** Row of numbered Minecraft slots; each one turns into a check or cross at its reveal. */
+export interface ShortsFactBoard {
+  startSec: number;
+  endSec: number;
+  topPx?: number;
+  facts: Array<{ showSec: number; revealSec: number; good: boolean }>;
 }
 
 export interface ShortsCheckmarkStamp {
@@ -195,6 +213,8 @@ export interface ShortsEngineProps {
   impactFlashes?: ShortsImpactFlash[];
   screenFlashes?: ShortsScreenFlash[];
   advancementToasts?: ShortsAdvancementToast[];
+  verdicts?: ShortsVerdict[];
+  factBoard?: ShortsFactBoard;
   scenes: ShortsSceneConfig[];
   hasAudio?: boolean;
   words?: WordTiming[];
