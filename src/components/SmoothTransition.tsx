@@ -143,7 +143,7 @@ export const SmoothCrossWrapper: React.FC<SmoothCrossWrapperProps> = ({
       blurPx = interpolate(t, [0, 1], [7, 0]);
       scale =
         frame <= overlap
-          ? interpolate(t, [0, 1], [0.85, 1.015])
+          ? interpolate(t, [0, 1], [1.15, 1.015])
           : interpolate(frame, [overlap, settleFrames], [1.015, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",

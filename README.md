@@ -20,7 +20,8 @@ After that, open the folder in Claude Code and say "make a new video".
 | `.claude/skills/minecraft-videos/` | The skill: workflow and style, setup, server facts |
 | `.claude/agents/video-finisher.md` | Subagent that renders, masters and checks the final video |
 | `src/` | `ShortsEngine`: turns one JSON file into a video |
-| `examples/build-video.mjs` | How a finished video was cut to the voice |
+| `examples/build-server-ad.mjs`, `server-ad-shots.mjs` | Edit and camera paths of a video in the current style |
+| `examples/build-video.mjs` | An older video, cut to the voice |
 | `scripts/` | Setup, recording, voice, sounds, render, checks |
 | `public/` | Logo, fonts, icons |
 

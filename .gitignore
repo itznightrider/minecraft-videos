@@ -4,6 +4,7 @@ node_modules/
 out/*
 !out/.gitkeep
 local/
+/edits/
 HANDOFF.md
 src/config/video-*.json
 .claude/settings.local.json
@@ -11,6 +12,7 @@ src/config/video-*.json
 *.log
 public/audio/*/
 public/footage/*.mp4
+public/footage/*.mov
 public/footage/*.png
 public/audio/*.mp3
 public/audio/*.wav
