@@ -1,6 +1,6 @@
 # CPVP Network video factory
 
-One Claude Code skill plus a small Remotion engine. Together they script, film, voice, edit and check vertical Minecraft Shorts for [CPVP Network](https://cpvpnetwork.net).
+One Claude Code skill plus a small Remotion engine. Together they script, film, voice, edit and check vertical Minecraft Shorts and long 16:9 documentaries for [CPVP Network](https://cpvpnetwork.net).
 
 **You need:** Windows, [Claude Code](https://claude.com/claude-code), a Minecraft Java account, a free [Gemini API key](https://aistudio.google.com/apikey) for the voice.
 
@@ -19,7 +19,7 @@ After that, open the folder in Claude Code and say "make a new video".
 | :-- | :-- |
 | `.claude/skills/minecraft-videos/` | The skill: workflow and style, setup, server facts |
 | `.claude/agents/video-finisher.md` | Subagent that renders, masters and checks the final video |
-| `src/` | `ShortsEngine`: turns one JSON file into a video |
+| `src/` | `ShortsEngine` (Shorts) and `DocVideo` (16:9 documentaries): turn one JSON file into a video |
 | `examples/build-server-ad.mjs`, `server-ad-shots.mjs` | Edit and camera paths of a video in the current style |
 | `examples/build-video.mjs` | An older video, cut to the voice |
 | `scripts/` | Setup, recording, voice, sounds, render, checks |

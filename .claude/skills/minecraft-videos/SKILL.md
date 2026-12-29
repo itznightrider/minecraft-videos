@@ -1,6 +1,6 @@
 ---
 name: minecraft-videos
-description: Plan, film, voice, edit, render and check vertical Minecraft Shorts/TikToks for CPVP Network. Use for every new video, script, hook, song choice or fix in this repo, and for setting the factory up on a new PC.
+description: Plan, film, voice, edit, render and check vertical Minecraft Shorts/TikToks and long 16:9 documentaries for CPVP Network. Use for every new video, script, hook, song choice or fix in this repo, and for setting the factory up on a new PC.
 ---
 
 # Minecraft videos for CPVP Network
@@ -30,6 +30,21 @@ The user approved Video 51 v3 on 2026-12-27 and Videos 53-55 with the new player
 - **Voice:** Fenrir, hyped, key words in CAPITALS. **Menus:** `smooth-mouse.ps1` or a frozen frame with an engine zoom.
 - **Names:** readable on the own leaderboard (user decision), blurred on other servers.
 - **What changes each time:** the question, the comparison, the feature shown, the places and the song. Never the same question or the same shots again, otherwise it looks like spam.
+
+## Long documentaries (16:9): Video 57
+The user approved "How 1 Item Changed Minecraft PvP Forever" (13:11, 1920x1080, 60 fps) on 2026-12-29 as the style for long videos. The model is TheMisterEpic's info videos: copy the way they are built, never their lines or pictures. Composition `DocVideo`, all options in [DocVideo.tsx](../../../src/compositions/DocVideo.tsx). The rules for Shorts (captions, hyped voice, 20s, effects) do not apply here.
+
+- **Script:** open with something the viewer already knows, then a question, 2-3 teasers, "today we're going to look at". Long connected sentences, full dates, the context before each event, a mild own opinion, short thanks at the end. No punchy one-liners. One claim = one real source; check every number again before the upload.
+- **Structure:** intro of about 50s, then 5-9 chapters, each opening with a date title and a fade from black. One dry subscribe line that fits the story early on (2:11, `subscribe`) and again at the end, one server ad of at most 20s after the middle (`/kit` with the Crystal kit, free, Java and Bedrock, IP on screen), about 6s of calm picture at the end for YouTube's end screen.
+- **Voice:** Charon (Gemini TTS), "calm, curious documentary YouTuber, natural and conversational, steady brisk pace", about 195 words a minute, not sped up, one file per chapter. No word captions.
+- **Picture:** a new one about every 3s, cut on the measured word, always showing exactly what is said ("people still play 1.8" = Hypixel). Mix real YouTube clips, source pages with one line lit (`img` + `rects`), number cards, damage bars, the recipe, own Flashback and first-person shots. Short labels where a beginner would get lost ("1. Obsidian", "2. Crystal", "3. Hit").
+- **Real clips first:** muted, own voice over them, `Source: ...` in the picture and the link in the description. Stage only what nobody filmed, label it "Recreation", never in the intro. Foreign clips can still get a copyright claim: tell the user.
+- **Blur only insults, slurs and chat.** Never blur the name of a mod, tool, server or source the video talks about: the user saw a blurred mod name and asked why. If a name seems risky, ask before the render. Look at every foreign clip and fan wiki page at full size, first and last frame too (item names, player tags, crossfades of the source).
+- **No lag:** set Minecraft's "Reduce FPS when" to Minimized before recording (AFK throttles after a minute without real input) and never play a clip slower than normal.
+- **Sound:** calm music of its own per chapter, about 17 dB under the voice, stopped only at 2-3 key moments; whoosh on source pages, quiet hits on cards. Master at -14 LUFS, peak -1.5 dBFS.
+- **Thumbnail:** one huge item or character, at most 3 words that add to the title, bright blurred background, white outline, bottom right corner free, still clear at 130 px wide. Make 2-3 different ideas for YouTube's test.
+- **Description:** chapters with times, thanks to the channel that inspired it, every clip link, sources, music credits.
+- After a change render only the changed shots and join them again, the whole video takes far too long.
 
 ## Workflow
 

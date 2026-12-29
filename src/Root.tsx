@@ -4,6 +4,7 @@ import { VoiceTimings, WordTiming } from "./config/brand";
 import exampleConfig from "./config/example.engine.json";
 import type { ShortsEngineProps } from "./config/shorts-schema";
 import { ShortsEngine } from "./compositions/ShortsEngine";
+import { DocVideo, type DocVideoProps } from "./compositions/DocVideo";
 
 const FPS = 30;
 const WIDTH = 1080;
@@ -66,6 +67,17 @@ async function resolveAudioAndTimings(
 
 export const RemotionRoot: React.FC = () => {
   return (
+    <>
+    <Composition
+      id="DocVideo"
+      component={DocVideo as unknown as React.FC<Record<string, unknown>>}
+      durationInFrames={600}
+      fps={60}
+      width={1920}
+      height={1080}
+      defaultProps={{ durationSec: 10, voices: [], shots: [] } satisfies DocVideoProps}
+      calculateMetadata={({ props }) => ({ durationInFrames: Math.round((props as unknown as DocVideoProps).durationSec * 60) })}
+    />
     <Composition
       id="ShortsEngine"
       component={ShortsEngine as unknown as React.FC<Record<string, unknown>>}
@@ -109,5 +121,6 @@ export const RemotionRoot: React.FC = () => {
         };
       }}
     />
+    </>
   );
 };
